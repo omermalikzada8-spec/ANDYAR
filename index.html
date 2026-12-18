@@ -1,12 +1,171 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ANDYAR</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANDYAR | آموزش آنلاین</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f5f8fc;
+  color: #17243b;
+}
+header {
+  background: #101d35;
+  color: white;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.logo { font-size: 28px; font-weight: bold; color: #35d5ca; }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-size: 14px;
+}
+.hero {
+  background: linear-gradient(135deg,#101d35,#174c65);
+  color: white;
+  text-align: center;
+  padding: 85px 20px;
+}
+.hero h1 { font-size: 36px; margin-bottom: 20px; }
+.hero p { color: #d2e5ef; line-height: 2; }
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  background: #25c7bb;
+  color: #10243b;
+  padding: 14px 30px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: bold;
+}
+section { padding: 55px 8%; }
+.section-title { text-align: center; margin-bottom: 35px; }
+.section-title h2 { font-size: 27px; color: #142b49; }
+.section-title p { color: #718096; margin-top: 12px; }
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+.course {
+  background: white;
+  padding: 28px 20px;
+  border-radius: 15px;
+  box-shadow: 0 5px 22px #17243b12;
+  text-align: center;
+  transition: .2s;
+}
+.course:hover { transform: translateY(-5px); }
+.course .icon { font-size: 42px; margin-bottom: 15px; }
+.course h3 { margin-bottom: 12px; }
+.course p { color: #718096; line-height: 1.8; font-size: 14px; }
+.about {
+  background: #eaf4f6;
+  text-align: center;
+  line-height: 2.2;
+}
+footer {
+  background: #101d35;
+  color: white;
+  text-align: center;
+  padding: 28px;
+  line-height: 2;
+}
+@media(max-width:600px) {
+  header { justify-content: center; }
+  nav { text-align: center; }
+  nav a { display: inline-block; margin: 8px; }
+  .hero h1 { font-size: 27px; }
+}
+</style>
 </head>
 <body>
-    <h1>به ANDYAR خوش آمدید</h1>
-    <p>همراه شما برای ساختن آینده بهتر</p>
+
+<header>
+  <div class="logo">ANDYAR</div>
+  <nav>
+    <a href="#home">خانه</a>
+    <a href="#courses">دوره‌ها</a>
+    <a href="#about">درباره ما</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>به دنیای یادگیری ANDYAR خوش آمدید</h1>
+  <p>مهارت‌های جدید بیاموزید، توانایی‌های خود را رشد دهید و آینده‌ای بهتر بسازید.</p>
+  <a href="#courses" class="btn">مشاهده دوره‌های آموزشی</a>
+</div>
+
+<section id="courses">
+  <div class="section-title">
+    <h2>دوره‌های آموزشی ما</h2>
+    <p>مهارت مورد علاقه‌ات را انتخاب کن و یادگیری را شروع کن.</p>
+  </div>
+
+  <div class="courses">
+    <div class="course">
+      <div class="icon">🇬🇧</div>
+      <h3>زبان انگلیسی</h3>
+      <p>یادگیری مکالمه، گرامر و لغات انگلیسی.</p>
+    </div>
+
+    <div class="course">
+      <div class="icon">💻</div>
+      <h3>آموزش کمپیوتر</h3>
+      <p>یادگیری مهارت‌های اساسی و کاربردی کمپیوتر.</p>
+    </div>
+
+    <div class="course">
+      <div class="icon">👨‍💻</div>
+      <h3>برنامه‌نویسی</h3>
+      <p>آشنایی با HTML، CSS، JavaScript و Coding.</p>
+    </div>
+
+    <div class="course">
+      <div class="icon">🎨</div>
+      <h3>گرافیک دیزاین</h3>
+      <p>یادگیری اصول طراحی و خلق آثار گرافیکی.</p>
+    </div>
+
+    <div class="course">
+      <div class="icon">🖌️</div>
+      <h3>Photoshop</h3>
+      <p>ویرایش عکس و طراحی حرفه‌ای با فتوشاپ.</p>
+    </div>
+
+    <div class="course">
+      <div class="icon">📚</div>
+      <h3>مهارت‌های دیگر</h3>
+      <p>کشف مهارت‌های تازه و توسعه توانایی‌های فردی.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-title">
+    <h2>درباره ANDYAR</h2>
+  </div>
+  <p>
+    هدف ما فراهم کردن فرصت یادگیری برای همه است.
+    در ANDYAR می‌توانی دانش و مهارت‌های خود را افزایش بدهی
+    و برای آینده‌ای روشن‌تر آماده شوی.
+  </p>
+</section>
+
+<footer>
+  <h2>ANDYAR</h2>
+  <p>یاد بگیر، رشد کن و آینده‌ات را بساز.</p>
+  <p>© 2026 ANDYAR - All Rights Reserved</p>
+</footer>
+
 </body>
 </html>
