@@ -1,410 +1,135 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANDYAR | Learn Beyond Limits</title>
-<meta name="description" content="ANDYAR is a modern learning platform for English, computer skills, programming and graphic design.">
-
+<title>ANDYAR FINDER | پیدا کردن خدمات</title>
 <style>
-:root{
- --bg:#050d19;
- --panel:#0c1a2c;
- --blue:#258cff;
- --gold:#e9bd67;
- --white:#f5f8ff;
- --muted:#a8b8ce;
- --line:rgba(255,255,255,.1);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;background:var(--bg);color:var(--white);
- font-family:Arial,Helvetica,sans-serif;line-height:1.6;
-}
-a{text-decoration:none;color:inherit}
-button{font:inherit}
-header{
- position:sticky;top:0;z-index:50;
- background:rgba(5,13,25,.94);
- backdrop-filter:blur(15px);
- border-bottom:1px solid var(--line);
-}
-.nav{
- max-width:1250px;margin:auto;padding:13px 24px;
- display:flex;align-items:center;justify-content:space-between;gap:20px;
-}
-.brand{display:flex;align-items:center;gap:11px}
-.brand-logo{
- width:43px;height:43px;border-radius:13px;
- background:linear-gradient(145deg,#278dff,#102e5c);
- display:grid;place-items:center;
- box-shadow:0 0 25px rgba(37,140,255,.3);
- border:1px solid rgba(255,255,255,.2);
-}
-.brand-logo svg{width:29px;height:29px}
-.brand-name{font-size:24px;font-weight:900;letter-spacing:2px}
-.brand-name span{color:var(--gold)}
-.nav-links{display:flex;align-items:center;gap:24px}
-.nav-links a{font-size:14px;color:#c4d0e0;transition:.2s}
-.nav-links a:hover{color:var(--gold)}
-.nav-cta{
- padding:10px 17px;border-radius:8px;
- background:var(--blue);color:white!important;font-weight:bold;
-}
-.menu-btn{display:none;background:none;border:0;color:white;font-size:25px;cursor:pointer}
-
-.hero{
- min-height:650px;position:relative;overflow:hidden;
- display:flex;align-items:center;
- background:
- linear-gradient(90deg,rgba(4,12,25,.98) 0%,rgba(4,12,25,.88) 42%,rgba(4,12,25,.25) 100%),
- url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=2000&q=90") center/cover;
-}
-.hero:before{
- content:"";position:absolute;width:480px;height:480px;
- right:4%;top:12%;border-radius:50%;
- background:rgba(27,117,255,.15);filter:blur(100px);
-}
-.hero-inner{
- position:relative;z-index:2;max-width:1250px;width:100%;
- margin:auto;padding:90px 24px;
-}
-.eyebrow{
- display:inline-flex;align-items:center;gap:10px;
- border:1px solid rgba(233,189,103,.4);
- background:rgba(233,189,103,.08);
- color:var(--gold);padding:8px 15px;border-radius:30px;
- font-size:12px;letter-spacing:2px;font-weight:bold;
-}
-.hero h1{
- max-width:760px;font-size:clamp(44px,7vw,78px);
- line-height:1.08;margin:25px 0 18px;font-weight:900;
- letter-spacing:-2px;
-}
-.hero h1 span{
- background:linear-gradient(90deg,#fff,var(--gold));
- -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero p{max-width:610px;color:#c1cede;font-size:18px;line-height:1.8}
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.btn{
- display:inline-flex;align-items:center;justify-content:center;
- padding:14px 23px;border-radius:9px;font-weight:bold;
- transition:.25s;border:1px solid transparent;
-}
-.btn-primary{
- background:linear-gradient(100deg,#1678ef,#319aff);
- color:white;box-shadow:0 8px 28px rgba(37,140,255,.23);
-}
-.btn-secondary{
- background:rgba(255,255,255,.06);
- border-color:rgba(255,255,255,.25);color:white;
-}
-.btn:hover{transform:translateY(-3px);filter:brightness(1.13)}
-.hero-note{margin-top:27px;color:#9eafc5;font-size:13px}
-
-.stats{
- max-width:1100px;margin:-42px auto 0;position:relative;z-index:4;
- padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
-}
-.stat{
- background:linear-gradient(145deg,#10233b,#0b1728);
- border:1px solid var(--line);border-radius:13px;padding:23px;text-align:center;
- box-shadow:0 15px 35px rgba(0,0,0,.2);
-}
-.stat strong{display:block;color:var(--gold);font-size:27px}
-.stat span{font-size:13px;color:var(--muted)}
-
-section{max-width:1250px;margin:auto;padding:85px 24px}
-.section-heading{text-align:center;margin-bottom:38px}
-.section-heading small{color:var(--gold);letter-spacing:3px;font-weight:bold}
-.section-heading h2{font-size:clamp(29px,4vw,42px);margin:9px 0}
-.section-heading p{color:var(--muted);max-width:650px;margin:auto}
-
-.courses{
- display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
-}
-.course{
- position:relative;overflow:hidden;border:1px solid var(--line);
- background:var(--panel);border-radius:15px;transition:.3s;
-}
-.course:hover{transform:translateY(-7px);border-color:rgba(37,140,255,.7);box-shadow:0 15px 35px rgba(0,0,0,.25)}
-.course-img{height:205px;overflow:hidden;background:#13253c}
-.course-img img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}
-.course:hover .course-img img{transform:scale(1.06)}
-.course-body{padding:22px}
-.course-number{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:2px}
-.course h3{font-size:23px;margin:7px 0}
-.course p{font-size:14px;color:var(--muted);min-height:48px}
-.course-link{
- display:inline-flex;align-items:center;
- color:var(--gold);font-weight:bold;font-size:14px;margin-top:8px;
-}
-
-.about{
- display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px;
-}
-.about-image{position:relative;min-height:370px}
-.about-image img{
- width:100%;height:370px;object-fit:cover;border-radius:18px;
- border:1px solid var(--line);
-}
-.about-copy small{color:var(--gold);letter-spacing:3px;font-weight:bold}
-.about-copy h2{font-size:clamp(30px,4vw,43px);line-height:1.2;margin:13px 0}
-.about-copy p{color:var(--muted)}
-.features{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:25px}
-.feature{
- background:var(--panel);border:1px solid var(--line);
- padding:13px;border-radius:9px;font-size:14px;
-}
-
-.banner{
- margin:10px 24px 70px;padding:55px 25px;text-align:center;
- border-radius:20px;border:1px solid rgba(37,140,255,.25);
- background:linear-gradient(110deg,#10284a,#0c1a2c 65%,#172b3e);
-}
-.banner h2{font-size:clamp(28px,4vw,40px);margin:0 0 10px}
-.banner p{color:var(--muted);margin:0 auto 15px;max-width:600px}
-
-footer{background:#030914;border-top:1px solid var(--line);padding:38px 24px}
-.footer-inner{
- max-width:1250px;margin:auto;display:flex;justify-content:space-between;
- align-items:center;gap:20px;flex-wrap:wrap;
-}
-.footer-copy{color:var(--muted);font-size:13px}
-.footer-links{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px}
-.footer-links a:hover{color:var(--gold)}
-
-@media(max-width:850px){
- .nav-links{gap:13px}
- .courses{grid-template-columns:repeat(2,1fr)}
- .about{gap:30px}
-}
-@media(max-width:650px){
- .menu-btn{display:block}
- .nav-links{
-  display:none;position:absolute;top:70px;left:0;right:0;
-  background:#081426;padding:22px;flex-direction:column;align-items:stretch;
-  border-bottom:1px solid var(--line);
- }
- .nav-links.open{display:flex}
- .nav-links a{padding:8px}
- .hero{min-height:600px;background-position:60% center}
- .hero-inner{padding:75px 22px}
- .stats{grid-template-columns:1fr;margin-top:20px}
- .courses{grid-template-columns:1fr}
- .about{grid-template-columns:1fr}
- .about-image{min-height:250px}
- .about-image img{height:270px}
- .features{grid-template-columns:1fr}
- section{padding:60px 20px}
- .banner{margin:0 15px 50px}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:#081321;color:#fff;line-height:1.8}
+header{background:#101f34;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold;color:#e9bd57}
+nav a{color:#fff;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{text-align:center;padding:85px 20px;background:linear-gradient(#071321dc,#071321dc),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1600') center/cover}
+.hero h1{font-size:42px;color:#f0c65a}
+.hero p{margin:12px auto 25px;color:#d0d9e6;max-width:650px}
+.search{display:flex;max-width:600px;margin:auto;background:#fff;border-radius:10px;overflow:hidden}
+.search input{flex:1;min-width:0;padding:15px;border:0;outline:0;font-size:15px}
+.search button{background:#e9bd57;border:0;padding:0 23px;font-weight:bold;cursor:pointer}
+.container{max-width:1150px;margin:auto;padding:55px 20px}
+h2{text-align:center;color:#f0c65a;font-size:29px;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#14243a;border:1px solid #263c5b;border-radius:13px;padding:25px;text-align:center;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:#e9bd57}
+.card .symbol{font-size:38px;margin-bottom:10px}
+.card h3{color:#f0c65a;margin-bottom:7px}
+.card p{font-size:14px;color:#c4cede}
+.button{display:inline-block;background:#e9bd57;color:#101827;text-decoration:none;padding:10px 20px;border-radius:7px;font-weight:bold;margin-top:15px;border:0;cursor:pointer}
+.about{text-align:center;max-width:750px;margin:auto;color:#c4cede}
+.cta{text-align:center;background:#14243a;padding:45px 20px;border-radius:15px}
+footer{text-align:center;padding:25px;background:#101f34;color:#aebbd0;margin-top:40px}
+@media(max-width:600px){header{justify-content:center;gap:12px}nav a{margin:0 5px}.hero h1{font-size:31px}.search button{padding:0 12px}}
 </style>
 </head>
-
 <body>
 
 <header>
- <nav class="nav">
-  <a class="brand" href="index.html" aria-label="ANDYAR Home">
-   <span class="brand-logo">
-    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-     <path d="M20 4L36 33H28L20 17L12 33H4L20 4Z" fill="white"/>
-     <path d="M15 27H25" stroke="#E9BD67" stroke-width="3" stroke-linecap="round"/>
-     <path d="M20 23V34" stroke="#E9BD67" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
-   </span>
-   <span class="brand-name">AND<span>YAR</span></span>
-  </a>
-
-  <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
-
-  <div class="nav-links" id="navLinks">
-   <a href="#home">Home</a>
-   <a href="#courses">Courses</a>
-   <a href="#about">About</a>
-   <a href="skills.html">Skills</a>
-   <a class="nav-cta" href="#courses">Start Learning</a>
-  </div>
- </nav>
+<div class="logo">◆ ANDYAR FINDER</div>
+<nav>
+<a href="index.html">خانه</a>
+<a href="#categories">دسته‌بندی خدمات</a>
+<a href="#about">درباره ما</a>
+<a href="#contact">تماس</a>
+</nav>
 </header>
 
-<main>
-<div class="hero" id="home">
- <div class="hero-inner">
-  <div class="eyebrow">THE FUTURE OF LEARNING</div>
-  <h1>Learn Beyond<br><span>Your Limits.</span></h1>
-  <p>
-   Discover your potential with ANDYAR. Explore English, technology,
-   programming and creative skills through a modern learning experience.
-  </p>
-  <div class="hero-actions">
-   <a class="btn btn-primary" href="#courses">Explore Courses</a>
-   <a class="btn btn-secondary" href="#about">Discover ANDYAR</a>
-  </div>
-  <div class="hero-note">Learn something new. Build something great.</div>
- </div>
+<section class="hero">
+<h1>خدمات مورد نیازت را آسان پیدا کن</h1>
+<p>استادکار، متخصص، طراح و ارائه‌دهندگان خدمات را در یک مکان پیدا کن.</p>
+<div class="search">
+<input id="searchInput" type="text" placeholder="نام خدمت مورد نظر را بنویس...">
+<button onclick="searchServices()">جستجو</button>
 </div>
-
-<div class="stats">
- <div class="stat"><strong>01</strong><span>Learn at Your Own Pace</span></div>
- <div class="stat"><strong>04+</strong><span>Learning Categories</span></div>
- <div class="stat"><strong>∞</strong><span>Possibilities to Grow</span></div>
-</div>
-
-<section id="courses">
- <div class="section-heading">
-  <small>EXPLORE YOUR POTENTIAL</small>
-  <h2>Choose Your Learning Path</h2>
-  <p>Start with an interest, develop a skill and take the next step toward your future.</p>
- </div>
-
- <div class="courses">
-
-  <article class="course">
-   <div class="course-img">
-    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=85" alt="English books">
-   </div>
-   <div class="course-body">
-    <span class="course-number">01 / LANGUAGE</span>
-    <h3>English Academy</h3>
-    <p>Improve grammar, vocabulary, reading, listening, speaking and writing.</p>
-    <a class="course-link" href="english.html">Explore English</a>
-   </div>
-  </article>
-
-  <article class="course">
-   <div class="course-img">
-    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Computer technology">
-   </div>
-   <div class="course-body">
-    <span class="course-number">02 / TECHNOLOGY</span>
-    <h3>Computer Skills</h3>
-    <p>Develop essential computer knowledge and practical digital skills.</p>
-    <a class="course-link" href="computer.html">Explore Computer</a>
-   </div>
-  </article>
-
-  <article class="course">
-   <div class="course-img">
-    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="Programming technology">
-   </div>
-   <div class="course-body">
-    <span class="course-number">03 / DEVELOPMENT</span>
-    <h3>Programming</h3>
-    <p>Discover coding, logical thinking and the world of software development.</p>
-    <a class="course-link" href="programming.html">Explore Programming</a>
-   </div>
-  </article>
-
-  <article class="course">
-   <div class="course-img">
-    <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=85" alt="Graphic design workspace">
-   </div>
-   <div class="course-body">
-    <span class="course-number">04 / CREATIVITY</span>
-    <h3>Graphic Design</h3>
-    <p>Explore visual creativity, design principles and digital artwork.</p>
-    <a class="course-link" href="graphic.html">Explore Design</a>
-   </div>
-  </article>
-
-  <article class="course">
-   <div class="course-img">
-    <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=85" alt="Creative video editing">
-   </div>
-   <div class="course-body">
-    <span class="course-number">05 / CREATIVE TOOLS</span>
-    <h3>Photoshop</h3>
-    <p>Learn image editing, creative composition and visual techniques.</p>
-    <a class="course-link" href="photoshop.html">Explore Photoshop</a>
-   </div>
-  </article>
-
-  <article class="course">
-   <div class="course-img">
-    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85" alt="Students learning together">
-   </div>
-   <div class="course-body">
-    <span class="course-number">06 / PERSONAL GROWTH</span>
-    <h3>More Skills</h3>
-    <p>Discover useful abilities and continue building your knowledge.</p>
-    <a class="course-link" href="skills.html">Explore Skills</a>
-   </div>
-  </article>
-
- </div>
 </section>
 
-<section id="about">
- <div class="about">
-  <div class="about-image">
-   <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1100&q=85" alt="Students learning together">
-  </div>
-  <div class="about-copy">
-   <small>ABOUT ANDYAR</small>
-   <h2>Knowledge Opens New Doors.</h2>
-   <p>
-    ANDYAR is a learning platform designed to help people explore knowledge,
-    develop practical abilities and move toward a brighter future.
-   </p>
-   <p>
-    From language learning to technology and creativity, our goal is to make
-    learning clear, accessible and inspiring.
-   </p>
-   <div class="features">
-    <div class="feature">Modern learning experience</div>
-    <div class="feature">Practical knowledge</div>
-    <div class="feature">Learn at your own pace</div>
-    <div class="feature">Build your future</div>
-   </div>
-  </div>
- </div>
+<section class="container" id="categories">
+<h2>دسته‌بندی خدمات</h2>
+<div class="grid" id="serviceGrid">
+
+<div class="card">
+<div class="symbol">🔧</div>
+<h3>تعمیرات</h3>
+<p>تعمیرکاران و خدمات فنی</p>
+</div>
+
+<div class="card">
+<div class="symbol">💻</div>
+<h3>کمپیوتر و تکنالوژی</h3>
+<p>خدمات کمپیوتر و برنامه‌نویسی</p>
+</div>
+
+<div class="card">
+<div class="symbol">🎨</div>
+<h3>طراحی و گرافیک</h3>
+<p>طراحان و تولیدکنندگان محتوا</p>
+</div>
+
+<div class="card">
+<div class="symbol">📚</div>
+<h3>آموزش</h3>
+<p>استادان و آموزگاران خصوصی</p>
+</div>
+
+<div class="card">
+<div class="symbol">🏗️</div>
+<h3>ساختمان</h3>
+<p>خدمات ساختمانی و معماری</p>
+</div>
+
+<div class="card">
+<div class="symbol">🚗</div>
+<h3>حمل و نقل</h3>
+<p>خدمات انتقال و موتر</p>
+</div>
+
+</div>
 </section>
 
-<div class="banner">
- <h2>Your Future Starts With Learning.</h2>
- <p>Every expert was once a beginner. Take your first step with ANDYAR.</p>
- <a class="btn btn-primary" href="#courses">Start Your Journey</a>
-</div>
-</main>
+<section class="container" id="about">
+<h2>درباره ANDYAR FINDER</h2>
+<p class="about">
+هدف ما ایجاد یک پل ارتباطی میان مردم و ارائه‌دهندگان خدمات است.
+با این پلتفرم می‌توانی خدمات مورد نیازت را راحت‌تر پیدا کنی.
+</p>
+</section>
 
-<footer>
- <div class="footer-inner">
-  <div>
-   <a class="brand" href="#home">
-    <span class="brand-logo">
-     <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M20 4L36 33H28L20 17L12 33H4L20 4Z" fill="white"/>
-      <path d="M15 27H25" stroke="#E9BD67" stroke-width="3" stroke-linecap="round"/>
-      <path d="M20 23V34" stroke="#E9BD67" stroke-width="2.5" stroke-linecap="round"/>
-     </svg>
-    </span>
-    <span class="brand-name">AND<span>YAR</span></span>
-   </a>
-   <p class="footer-copy">Learn today. Lead tomorrow.</p>
-  </div>
-  <div class="footer-links">
-   <a href="#home">Home</a>
-   <a href="#courses">Courses</a>
-   <a href="#about">About</a>
-  </div>
-  <div class="footer-copy">© 2026 ANDYAR. All rights reserved.</div>
- </div>
-</footer>
+<section class="container" id="contact">
+<div class="cta">
+<h2>یک خدمت ارائه می‌کنی؟</h2>
+<p>در آینده می‌توانی خدمات خود را در ANDYAR معرفی کنی.</p>
+<a class="button" href="mailto:contact@example.com">تماس با ما</a>
+</div>
+</section>
+
+<footer>© 2026 ANDYAR FINDER | تمامی حقوق محفوظ است.</footer>
 
 <script>
-function toggleMenu(){
- document.getElementById("navLinks").classList.toggle("open");
-}
-document.querySelectorAll(".nav-links a").forEach(link=>{
- link.addEventListener("click",()=>{
-  document.getElementById("navLinks").classList.remove("open");
- });
+function searchServices(){
+const input=document.getElementById("searchInput").value.trim().toLowerCase();
+const cards=document.querySelectorAll("#serviceGrid .card");
+let found=0;
+cards.forEach(card=>{
+const text=card.innerText.toLowerCase();
+const match=text.includes(input);
+card.style.display=match?"block":"none";
+if(match)found++;
 });
+if(!input){
+cards.forEach(card=>card.style.display="block");
+return;
+}
+if(!found)alert("خدمتی با این نام پیدا نشد.");
+}
 </script>
 
 </body>
