@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورود کاربران | ANDYAR FINDER</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;font-family:Tahoma,Arial;color:white;
+ display:flex;align-items:center;justify-content:center;padding:20px;
+ background:linear-gradient(135deg,#06152df2,#102c49e8),
+ url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85') center/cover;
+}
+.box{
+ width:100%;max-width:430px;padding:30px;
+ background:#0b2039f5;border:1px solid #c9a34a;
+ border-radius:18px;box-shadow:0 10px 35px #0007
+}
+.logo{text-align:center;color:#e6bd61;font-size:25px;font-weight:bold}
+h2{text-align:center;color:#f0ce7c}
+.tabs{display:flex;gap:10px;margin:20px 0}
+.tabs button,.submit{
+ flex:1;padding:12px;border:0;border-radius:8px;
+ cursor:pointer;font-weight:bold;background:#263d59;color:white
+}
+.tabs button.active,.submit{background:#d4ad58;color:#101c2e}
+input{
+ width:100%;padding:13px;margin:9px 0;
+ border:1px solid #52627b;border-radius:8px;
+ background:#10233e;color:white;font-size:15px
+}
+input::placeholder{color:#aab5c5}
+.submit{width:100%;margin-top:15px;font-size:15px}
+.message{text-align:center;color:#a8e6b5;margin-top:15px}
+.back{text-align:center;margin-top:22px}
+a{color:#f0ce7c;text-decoration:none}
+.note{color:#b9c4d3;font-size:12px;line-height:1.8;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+
+<div class="box">
+ <div class="logo">ANDYAR FINDER</div>
+ <h2 id="heading">ورود به حساب</h2>
+
+ <div class="tabs">
+  <button id="loginTab" class="active" onclick="showForm('login')">ورود</button>
+  <button id="registerTab" onclick="showForm('register')">ثبت‌نام</button>
+ </div>
+
+ <form id="userForm">
+  <div id="nameField" style="display:none">
+   <input id="name" type="text" placeholder="نام کامل">
+  </div>
+
+  <input id="phone" type="tel" inputmode="tel"
+   placeholder="شماره تماس" pattern="[0-9+]{7,16}" maxlength="16" required>
+
+  <input id="password" type="password"
+   placeholder="رمز عبور" minlength="6" required>
+
+  <button class="submit" id="submitBtn" type="submit">ورود</button>
+ </form>
+
+ <div class="message" id="message"></div>
+
+ <p class="note">
+  این نسخه فقط ظاهر صفحه را آماده می‌کند. اطلاعات ورود واقعی
+  و حساب مشترک هنوز فعال نیست.
+ </p>
+
+ <div class="back">
+  <a href="index.html">بازگشت به صفحه اصلی</a>
+ </div>
+</div>
+
+<script>
+let mode="login";
+
+const form=document.getElementById("userForm");
+const heading=document.getElementById("heading");
+const nameField=document.getElementById("nameField");
+const submitBtn=document.getElementById("submitBtn");
+const message=document.getElementById("message");
+
+function showForm(type){
+ mode=type;
+ message.textContent="";
+
+ const login=type==="login";
+ heading.textContent=login?"ورود به حساب":"ساخت حساب جدید";
+ nameField.style.display=login?"none":"block";
+ document.getElementById("name").required=!login;
+ submitBtn.textContent=login?"ورود":"ثبت‌نام";
+
+ document.getElementById("loginTab").classList.toggle("active",login);
+ document.getElementById("registerTab").classList.toggle("active",!login);
+}
+
+document.getElementById("phone").addEventListener("input",function(){
+ this.value=this.value.replace(/[^0-9+]/g,"").slice(0,16);
+});
+
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+ message.textContent="";
+
+ if(!form.reportValidity())return;
+
+ message.textContent=mode==="login"
+ ? "سیستم ورود واقعی هنوز وصل نشده است."
+ : "سیستم ثبت‌نام واقعی هنوز وصل نشده است.";
+});
+</script>
+
+</body>
+</html>
