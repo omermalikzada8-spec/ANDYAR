@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدمات و متخصصان | ANDYAR</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:#081321;color:white;line-height:1.8}
+header{background:#101f34;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:25px;color:#e9bd57;font-weight:bold}
+nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(#071321d9,#071321d9),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1500') center/cover}
+.hero h1{color:#f0c65a;font-size:35px}
+.hero p{color:#d1dbea;margin-top:12px}
+.container{max-width:1150px;margin:auto;padding:45px 20px}
+.search{max-width:650px;margin:25px auto;display:flex;gap:8px}
+input,select{padding:13px;border-radius:8px;border:1px solid #344966;background:#14243a;color:white;min-width:0}
+input{flex:1}
+button{padding:12px 20px;border:0;border-radius:8px;background:#e9bd57;color:#101827;font-weight:bold;cursor:pointer}
+h2{text-align:center;color:#f0c65a;margin-bottom:25px}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{background:#192d48;color:white}
+.filters button.active{background:#e9bd57;color:#101827}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#14243a;border:1px solid #2b405d;border-radius:13px;overflow:hidden}
+.card img{width:100%;height:165px;object-fit:cover}
+.info{padding:18px}
+.info h3{color:#f0c65a;margin-bottom:8px}
+.info p{font-size:14px;color:#c6d1e0;margin:5px 0}
+.tag{display:inline-block;background:#203c5d;color:#e8c66d;padding:3px 10px;border-radius:15px;font-size:12px;margin-bottom:8px}
+.contact{display:inline-block;margin-top:12px;background:#e9bd57;color:#101827;padding:8px 15px;border-radius:7px;text-decoration:none;font-weight:bold}
+.empty{text-align:center;color:#c6d1e0;padding:30px;display:none}
+footer{text-align:center;padding:25px;background:#101f34;color:#aebbd0;margin-top:40px}
+@media(max-width:600px){header{justify-content:center;gap:12px}.hero h1{font-size:27px}.search{flex-wrap:wrap}.search input{width:100%;flex:auto}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ANDYAR FINDER</div>
+<nav>
+<a href="index.html">خانه</a>
+<a href="services.html">خدمات</a>
+<a href="#providers">متخصصان</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>متخصص مورد نیازت را پیدا کن</h1>
+<p>خدمات مختلف را جستجو کن و با متخصصان ارتباط بگیر.</p>
+</section>
+
+<main class="container" id="providers">
+
+<h2>جستجوی خدمات</h2>
+
+<div class="search">
+<input id="search" type="search" placeholder="نام متخصص یا خدمت را بنویس">
+<select id="city">
+<option value="">همه شهرها</option>
+<option value="کابل">کابل</option>
+<option value="هرات">هرات</option>
+<option value="مزار">مزار شریف</option>
+<option value="قندهار">قندهار</option>
+</select>
+<button onclick="filterServices()">جستجو</button>
+</div>
+
+<div class="filters">
+<button class="active" onclick="chooseCategory('all',this)">همه</button>
+<button onclick="chooseCategory('repair',this)">تعمیرات</button>
+<button onclick="chooseCategory('computer',this)">کمپیوتر</button>
+<button onclick="chooseCategory('design',this)">طراحی</button>
+<button onclick="chooseCategory('education',this)">آموزش</button>
+<button onclick="chooseCategory('construction',this)">ساختمان</button>
+</div>
+
+<h2>فهرست خدمات</h2>
+
+<div class="grid" id="serviceGrid">
+
+<div class="card" data-category="repair" data-city="کابل">
+<img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=700" alt="تعمیرات">
+<div class="info">
+<span class="tag">تعمیرات</span>
+<h3>خدمات برق‌کاری</h3>
+<p>شهر: کابل</p>
+<p>توضیحات: نمونه معرفی خدمات برق‌کاری.</p>
+</div>
+</div>
+
+<div class="card" data-category="computer" data-city="هرات">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700" alt="کمپیوتر">
+<div class="info">
+<span class="tag">کمپیوتر</span>
+<h3>خدمات کمپیوتر</h3>
+<p>شهر: هرات</p>
+<p>توضیحات: نمونه معرفی خدمات کمپیوتر.</p>
+</div>
+</div>
+
+<div class="card" data-category="design" data-city="کابل">
+<img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=700" alt="طراحی">
+<div class="info">
+<span class="tag">طراحی</span>
+<h3>طراحی گرافیک</h3>
+<p>شهر: کابل</p>
+<p>توضیحات: نمونه معرفی خدمات طراحی.</p>
+</div>
+</div>
+
+<div class="card" data-category="education" data-city="مزار">
+<img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=700" alt="آموزش">
+<div class="info">
+<span class="tag">آموزش</span>
+<h3>آموزش زبان انگلیسی</h3>
+<p>شهر: مزار</p>
+<p>توضیحات: نمونه معرفی خدمات آموزشی.</p>
+</div>
+</div>
+
+<div class="card" data-category="construction" data-city="قندهار">
+<img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700" alt="ساختمان">
+<div class="info">
+<span class="tag">ساختمان</span>
+<h3>خدمات ساختمانی</h3>
+<p>شهر: قندهار</p>
+<p>توضیحات: نمونه معرفی خدمات ساختمانی.</p>
+</div>
+</div>
+
+</div>
+
+<div class="empty" id="empty">خدمتی با این مشخصات پیدا نشد.</div>
+
+</main>
+
+<footer>
+© 2026 ANDYAR FINDER
+</footer>
+
+<script>
+let selectedCategory="all";
+
+function chooseCategory(category,button){
+selectedCategory=category;
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+filterServices();
+}
+
+function filterServices(){
+const query=document.getElementById("search").value.trim().toLowerCase();
+const city=document.getElementById("city").value;
+const cards=document.querySelectorAll(".card");
+let count=0;
+
+cards.forEach(card=>{
+const text=card.innerText.toLowerCase();
+const category=card.dataset.category;
+const cardCity=card.dataset.city;
+
+const matchText=text.includes(query);
+const matchCity=!city||cardCity===city;
+const matchCategory=selectedCategory==="all"||category===selectedCategory;
+
+card.style.display=matchText&&matchCity&&matchCategory?"block":"none";
+
+if(matchText&&matchCity&&matchCategory)count++;
+});
+
+document.getElementById("empty").style.display=count===0?"block":"none";
+}
+
+document.getElementById("search").addEventListener("input",filterServices);
+document.getElementById("city").addEventListener("change",filterServices);
+</script>
+
+</body>
+</html>
