@@ -1,398 +1,161 @@
 
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANDYAR | مرکز آموزش آنلاین</title>
-<meta name="description" content="در ANDYAR مهارت‌های جدید بیاموزید و آینده خود را بسازید.">
-
+<title>ANDYAR | Online Learning</title>
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: Tahoma, Arial, sans-serif;
-  background: #f7faff;
-  color: #172b4d;
-  line-height: 1.8;
-}
-
-header {
-  background: rgba(255,255,255,.96);
-  padding: 17px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 3px 20px #142c4b12;
-}
-
-.logo {
-  font-size: 29px;
-  font-weight: 900;
-  color: #1264d8;
-  letter-spacing: 1px;
-}
-
-nav {
-  display: flex;
-  gap: 28px;
-}
-
-nav a {
-  text-decoration: none;
-  color: #344761;
-  font-size: 14px;
-  font-weight: bold;
-  transition: .3s;
-}
-
-nav a:hover { color: #1264d8; }
-
-.hero {
-  background:
-    radial-gradient(circle at 15% 20%, #3989ee55, transparent 30%),
-    linear-gradient(135deg,#102b55,#1264c5);
-  color: white;
-  padding: 105px 8%;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-content {
-  max-width: 850px;
-  margin: auto;
-}
-
-.hero-tag {
-  display: inline-block;
-  padding: 7px 19px;
-  background: #ffffff20;
-  border: 1px solid #ffffff40;
-  border-radius: 30px;
-  margin-bottom: 23px;
-  font-size: 13px;
-}
-
-.hero h1 {
-  font-size: clamp(30px,5vw,48px);
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-.hero p {
-  color: #dceaff;
-  font-size: 17px;
-  max-width: 650px;
-  margin: auto;
-}
-
-.btn {
-  display: inline-block;
-  background: white;
-  color: #1259b5;
-  padding: 13px 30px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: bold;
-  margin-top: 30px;
-  transition: .3s;
-}
-
-.btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px #0003;
-}
-
-.stats {
-  max-width: 950px;
-  margin: -35px auto 0;
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 15px;
-  padding: 0 15px;
-}
-
-.stat {
-  background: white;
-  text-align: center;
-  padding: 22px 10px;
-  border-radius: 15px;
-  box-shadow: 0 8px 30px #142c4b12;
-}
-
-.stat h2 {
-  color: #1264d8;
-  font-size: 25px;
-}
-
-.stat p {
-  color: #75849a;
-  font-size: 13px;
-}
-
-section { padding: 85px 8%; }
-
-.section-title {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.section-title h2 {
-  font-size: 30px;
-  color: #142e55;
-}
-
-.section-title p {
-  color: #78879b;
-  margin-top: 10px;
-}
-
-.courses {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 24px;
-}
-
-.course {
-  background: white;
-  padding: 30px 23px;
-  border-radius: 17px;
-  border: 1px solid #e8eff8;
-  box-shadow: 0 7px 25px #193b6610;
-  transition: .3s;
-  text-align: center;
-}
-
-.course:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 35px #193b6620;
-  border-color: #9dc8ff;
-}
-
-.icon {
-  width: 72px;
-  height: 72px;
-  background: #edf5ff;
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 35px;
-  margin: 0 auto 20px;
-}
-
-.course h3 {
-  margin-bottom: 10px;
-  color: #19375f;
-  font-size: 19px;
-}
-
-.course p {
-  color: #7a899e;
-  font-size: 14px;
-}
-
-.about {
-  background: #eaf3ff;
-  text-align: center;
-}
-
-.about-content {
-  max-width: 750px;
-  margin: auto;
-}
-
-.about p {
-  color: #526984;
-  font-size: 16px;
-}
-
-.contact {
-  text-align: center;
-  background: white;
-}
-
-.contact p {
-  color: #718096;
-  margin-top: 10px;
-}
-
-footer {
-  background: #102748;
-  color: white;
-  text-align: center;
-  padding: 40px 20px;
-}
-
-footer h2 {
-  color: #68b4ff;
-  font-size: 29px;
-}
-
-footer p {
-  color: #c2d1e5;
-  font-size: 13px;
-  margin-top: 8px;
-}
-
-@media(max-width:650px) {
-  header {
-    padding: 15px 5%;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  nav {
-    justify-content: center;
-    gap: 17px;
-    flex-wrap: wrap;
-  }
-
-  nav a { font-size: 13px; }
-
-  .hero { padding: 75px 6%; }
-
-  .hero p { font-size: 14px; }
-
-  .stats { gap: 8px; }
-
-  .stat { padding: 16px 5px; }
-
-  .stat h2 { font-size: 19px; }
-
-  section { padding: 65px 6%; }
-
-  .section-title h2 { font-size: 25px; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Tahoma,sans-serif;background:#f6f9ff;color:#172b4d;line-height:1.8}
+header{background:white;padding:16px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;box-shadow:0 3px 20px #142c4b12;position:sticky;top:0;z-index:10}
+.logo{font-size:29px;font-weight:900;color:#1264d8}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;color:#344761;font-weight:bold;font-size:14px}
+nav a:hover{color:#1264d8}
+select{padding:10px;border:1px solid #d9e5f5;border-radius:9px;background:white;color:#1264d8;font-weight:bold;cursor:pointer}
+.hero{background:linear-gradient(135deg,#102b55,#1264c5);color:white;text-align:center;padding:100px 7%}
+.hero h1{font-size:clamp(30px,5vw,47px);margin-bottom:20px}
+.hero p{color:#dceaff;max-width:700px;margin:auto}
+.btn{display:inline-block;background:white;color:#1259b5;padding:13px 28px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:27px}
+section{padding:75px 7%}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title h2{font-size:29px;color:#142e55}
+.section-title p{color:#78879b;margin-top:8px}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:23px}
+.course{background:white;padding:30px 20px;border-radius:17px;text-align:center;border:1px solid #e8eff8;box-shadow:0 7px 25px #193b6610;transition:.3s}
+.course:hover{transform:translateY(-7px);box-shadow:0 14px 30px #193b6620}
+.icon{font-size:43px;margin-bottom:12px}
+.course h3{margin-bottom:10px;color:#19375f}
+.course p{color:#7a899e;font-size:14px}
+.about{background:#eaf3ff;text-align:center}
+.about p{max-width:750px;margin:auto;color:#526984}
+footer{background:#102748;color:white;text-align:center;padding:35px 15px}
+footer h2{color:#68b4ff}
+footer p{color:#c2d1e5;font-size:13px;margin-top:8px}
+@media(max-width:650px){
+header{justify-content:center}
+nav{justify-content:center;gap:13px}
+.hero{padding:70px 6%}
+section{padding:60px 6%}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">ANDYAR.</div>
-  <nav>
-    <a href="#home">خانه</a>
-    <a href="#courses">دوره‌ها</a>
-    <a href="#about">درباره ما</a>
-    <a href="#contact">تماس با ما</a>
-  </nav>
+<div class="logo">ANDYAR.</div>
+<nav>
+<a href="#home" data-i="home">Home</a>
+<a href="#courses" data-i="courses">Courses</a>
+<a href="#about" data-i="about">About Us</a>
+<select id="language" aria-label="Select language">
+<option value="en">🇬🇧 English</option>
+<option value="fa">🇦🇫 دری</option>
+<option value="ps">🇦🇫 پښتو</option>
+</select>
+</nav>
 </header>
 
 <div class="hero" id="home">
-  <div class="hero-content">
-    <span class="hero-tag">آینده از یادگیری شروع می‌شود</span>
-    <h1>دانش امروز، موفقیت فردا</h1>
-    <p>
-      به ANDYAR خوش آمدید؛ جایی برای یادگیری مهارت‌های جدید،
-      کشف استعدادها و ساختن آینده‌ای روشن‌تر.
-    </p>
-    <a href="#courses" class="btn">شروع یادگیری ←</a>
-  </div>
-</div>
-
-<div class="stats">
-  <div class="stat">
-    <h2>آموزش</h2>
-    <p>یادگیری آسان</p>
-  </div>
-  <div class="stat">
-    <h2>مهارت</h2>
-    <p>رشد توانایی‌ها</p>
-  </div>
-  <div class="stat">
-    <h2>آینده</h2>
-    <p>فرصت‌های بهتر</p>
-  </div>
+<h1 data-i="heroTitle">Learn Today, Lead Tomorrow</h1>
+<p data-i="heroText">Discover new skills, improve your knowledge and build a brighter future with ANDYAR.</p>
+<a href="#courses" class="btn" data-i="heroBtn">Explore Courses</a>
 </div>
 
 <section id="courses">
-  <div class="section-title">
-    <h2>دوره‌های آموزشی</h2>
-    <p>مسیر مورد علاقه خود را انتخاب کنید.</p>
-  </div>
-
-  <div class="courses">
-
-    <div class="course">
-      <div class="icon">🇬🇧</div>
-      <h3>زبان انگلیسی</h3>
-      <p>گرامر، مکالمه، لغات و مهارت‌های زبان انگلیسی.</p>
-    </div>
-
-    <div class="course">
-      <div class="icon">💻</div>
-      <h3>آموزش کمپیوتر</h3>
-      <p>مهارت‌های اساسی و کاربردی کمپیوتر.</p>
-    </div>
-
-    <div class="course">
-      <div class="icon">👨‍💻</div>
-      <h3>برنامه‌نویسی</h3>
-      <p>HTML، CSS، JavaScript و دنیای کدنویسی.</p>
-    </div>
-
-    <div class="course">
-      <div class="icon">🎨</div>
-      <h3>گرافیک دیزاین</h3>
-      <p>اصول طراحی، خلاقیت و ساخت آثار گرافیکی.</p>
-    </div>
-
-    <div class="course">
-      <div class="icon">🖌️</div>
-      <h3>Photoshop</h3>
-      <p>ویرایش تصاویر و طراحی با فتوشاپ.</p>
-    </div>
-
-    <div class="course">
-      <div class="icon">📚</div>
-      <h3>مهارت‌های دیگر</h3>
-      <p>کشف مهارت‌های تازه و توسعه توانایی‌های فردی.</p>
-    </div>
-
-  </div>
+<div class="section-title">
+<h2 data-i="courseTitle">Our Learning Programs</h2>
+<p data-i="courseText">Choose your favorite subject and start learning.</p>
+</div>
+<div class="courses">
+<div class="course"><div class="icon">🇬🇧</div><h3 data-i="english">English Language</h3><p data-i="englishText">Grammar, vocabulary and communication skills.</p></div>
+<div class="course"><div class="icon">💻</div><h3 data-i="computer">Computer Skills</h3><p data-i="computerText">Learn essential computer skills.</p></div>
+<div class="course"><div class="icon">👨‍💻</div><h3 data-i="coding">Programming</h3><p data-i="codingText">Explore HTML, CSS and JavaScript.</p></div>
+<div class="course"><div class="icon">🎨</div><h3 data-i="design">Graphic Design</h3><p data-i="designText">Learn creativity and digital design.</p></div>
+<div class="course"><div class="icon">🖌️</div><h3 data-i="photoshop">Photoshop</h3><p data-i="photoshopText">Edit photos and create designs.</p></div>
+<div class="course"><div class="icon">📚</div><h3 data-i="other">Other Skills</h3><p data-i="otherText">Discover new skills and opportunities.</p></div>
+</div>
 </section>
 
 <section class="about" id="about">
-  <div class="about-content">
-    <div class="section-title">
-      <h2>درباره ANDYAR</h2>
-    </div>
-    <p>
-      ANDYAR با هدف فراهم کردن فرصت‌های یادگیری برای همه ایجاد شده است.
-      ما باور داریم که آموزش و دانش می‌تواند زندگی انسان‌ها را تغییر دهد.
-      هدف ما کمک به رشد علمی، افزایش مهارت‌ها و ساختن آینده‌ای بهتر است.
-    </p>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="section-title">
-    <h2>به جمع ANDYAR بپیوندید</h2>
-    <p>یادگیری را امروز شروع کنید و برای فردای بهتر قدم بردارید.</p>
-    <a href="#courses" class="btn"
-       style="background:#1264d8;color:white;">
-       مشاهده آموزش‌ها
-    </a>
-  </div>
+<div class="section-title"><h2 data-i="aboutTitle">About ANDYAR</h2></div>
+<p data-i="aboutText">Our mission is to make learning accessible to everyone. Learn new skills and prepare for a brighter future.</p>
 </section>
 
 <footer>
-  <h2>ANDYAR.</h2>
-  <p>یاد بگیر، رشد کن و آینده‌ات را بساز.</p>
-  <p>© 2026 ANDYAR - All Rights Reserved</p>
+<h2>ANDYAR.</h2>
+<p data-i="footerText">Learn, Grow and Build Your Future.</p>
+<p>© 2026 ANDYAR - All Rights Reserved</p>
 </footer>
 
+<script>
+const translations = {
+en:{
+home:"Home",courses:"Courses",about:"About Us",
+heroTitle:"Learn Today, Lead Tomorrow",
+heroText:"Discover new skills, improve your knowledge and build a brighter future with ANDYAR.",
+heroBtn:"Explore Courses",courseTitle:"Our Learning Programs",
+courseText:"Choose your favorite subject and start learning.",
+english:"English Language",englishText:"Grammar, vocabulary and communication skills.",
+computer:"Computer Skills",computerText:"Learn essential computer skills.",
+coding:"Programming",codingText:"Explore HTML, CSS and JavaScript.",
+design:"Graphic Design",designText:"Learn creativity and digital design.",
+photoshop:"Photoshop",photoshopText:"Edit photos and create designs.",
+other:"Other Skills",otherText:"Discover new skills and opportunities.",
+aboutTitle:"About ANDYAR",
+aboutText:"Our mission is to make learning accessible to everyone. Learn new skills and prepare for a brighter future.",
+footerText:"Learn, Grow and Build Your Future."
+},
+fa:{
+home:"خانه",courses:"دوره‌ها",about:"درباره ما",
+heroTitle:"امروز یاد بگیر، فردا پیشرو باش",
+heroText:"با ANDYAR مهارت‌های جدید بیاموزید، دانش خود را افزایش دهید و آینده‌ای روشن بسازید.",
+heroBtn:"مشاهده دوره‌ها",courseTitle:"برنامه‌های آموزشی ما",
+courseText:"موضوع مورد علاقه خود را انتخاب کنید و یادگیری را آغاز کنید.",
+english:"زبان انگلیسی",englishText:"گرامر، لغات و مهارت‌های مکالمه.",
+computer:"مهارت‌های کمپیوتر",computerText:"مهارت‌های ضروری کمپیوتر را بیاموزید.",
+coding:"برنامه‌نویسی",codingText:"با HTML، CSS و JavaScript آشنا شوید.",
+design:"گرافیک دیزاین",designText:"خلاقیت و طراحی دیجیتال را بیاموزید.",
+photoshop:"فتوشاپ",photoshopText:"عکس‌ها را ویرایش و طرح‌های زیبا بسازید.",
+other:"مهارت‌های دیگر",otherText:"مهارت‌ها و فرصت‌های جدید را کشف کنید.",
+aboutTitle:"درباره ANDYAR",
+aboutText:"هدف ما فراهم کردن فرصت یادگیری برای همه است. مهارت‌های جدید بیاموزید و برای آینده‌ای روشن آماده شوید.",
+footerText:"یاد بگیر، رشد کن و آینده‌ات را بساز."
+},
+ps:{
+home:"کور",courses:"کورسونه",about:"زموږ په اړه",
+heroTitle:"نن زده کړه، سبا مخکښ شه",
+heroText:"د ANDYAR له لارې نوي مهارتونه زده کړئ، خپله پوهه زیاته کړئ او روښانه راتلونکی جوړ کړئ.",
+heroBtn:"کورسونه وګورئ",courseTitle:"زموږ ښوونیز پروګرامونه",
+courseText:"خپله خوښه موضوع وټاکئ او زده کړه پیل کړئ.",
+english:"انګلیسي ژبه",englishText:"ګرامر، لغتونه او د خبرو اترو مهارتونه.",
+computer:"د کمپیوټر مهارتونه",computerText:"د کمپیوټر اړین مهارتونه زده کړئ.",
+coding:"پروګرام جوړونه",codingText:"HTML، CSS او JavaScript زده کړئ.",
+design:"ګرافیک ډیزاین",designText:"خلاقیت او ډیجیټل ډیزاین زده کړئ.",
+photoshop:"فوتوشاپ",photoshopText:"انځورونه سم کړئ او ډیزاینونه جوړ کړئ.",
+other:"نور مهارتونه",otherText:"نوي مهارتونه او فرصتونه ومومئ.",
+aboutTitle:"د ANDYAR په اړه",
+aboutText:"زموږ موخه ټولو ته د زده کړې فرصت برابرول دي. نوي مهارتونه زده کړئ او روښانه راتلونکي ته چمتو شئ.",
+footerText:"زده کړه، پرمختګ وکړه او خپل راتلونکی جوړ کړه."
+}
+};
+
+function setLanguage(lang){
+const t=translations[lang];
+document.querySelectorAll("[data-i]").forEach(el=>{
+const key=el.getAttribute("data-i");
+if(t[key]) el.textContent=t[key];
+});
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="en"?"ltr":"rtl";
+document.title=lang==="en"?"ANDYAR | Online Learning":lang==="fa"?"ANDYAR | آموزش آنلاین":"ANDYAR | آنلاین زده کړه";
+}
+
+document.getElementById("language").addEventListener("change",function(){
+setLanguage(this.value);
+});
+setLanguage("en");
+</script>
 </body>
 </html>
