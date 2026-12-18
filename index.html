@@ -78,7 +78,6 @@ header{
  color:var(--gold);padding:8px 15px;border-radius:30px;
  font-size:12px;letter-spacing:2px;font-weight:bold;
 }
-.spark{font-size:18px}
 .hero h1{
  max-width:760px;font-size:clamp(44px,7vw,78px);
  line-height:1.08;margin:25px 0 18px;font-weight:900;
@@ -91,7 +90,7 @@ header{
 .hero p{max-width:610px;color:#c1cede;font-size:18px;line-height:1.8}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
 .btn{
- display:inline-flex;align-items:center;justify-content:center;gap:12px;
+ display:inline-flex;align-items:center;justify-content:center;
  padding:14px 23px;border-radius:9px;font-weight:bold;
  transition:.25s;border:1px solid transparent;
 }
@@ -104,10 +103,7 @@ header{
  border-color:rgba(255,255,255,.25);color:white;
 }
 .btn:hover{transform:translateY(-3px);filter:brightness(1.13)}
-.arrow{font-size:20px;transition:.2s}
-.btn:hover .arrow{transform:translateX(5px)}
 .hero-note{margin-top:27px;color:#9eafc5;font-size:13px}
-.hero-note span{color:var(--gold);margin-right:7px}
 
 .stats{
  max-width:1100px;margin:-42px auto 0;position:relative;z-index:4;
@@ -143,11 +139,9 @@ section{max-width:1250px;margin:auto;padding:85px 24px}
 .course h3{font-size:23px;margin:7px 0}
 .course p{font-size:14px;color:var(--muted);min-height:48px}
 .course-link{
- display:inline-flex;align-items:center;gap:10px;
+ display:inline-flex;align-items:center;
  color:var(--gold);font-weight:bold;font-size:14px;margin-top:8px;
 }
-.course-link span{font-size:20px;transition:.2s}
-.course-link:hover span{transform:translateX(6px)}
 
 .about{
  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px;
@@ -157,10 +151,6 @@ section{max-width:1250px;margin:auto;padding:85px 24px}
  width:100%;height:370px;object-fit:cover;border-radius:18px;
  border:1px solid var(--line);
 }
-.about-image:after{
- content:"✦";position:absolute;right:-15px;top:-18px;
- color:var(--gold);font-size:48px;text-shadow:0 0 20px var(--gold);
-}
 .about-copy small{color:var(--gold);letter-spacing:3px;font-weight:bold}
 .about-copy h2{font-size:clamp(30px,4vw,43px);line-height:1.2;margin:13px 0}
 .about-copy p{color:var(--muted)}
@@ -169,7 +159,6 @@ section{max-width:1250px;margin:auto;padding:85px 24px}
  background:var(--panel);border:1px solid var(--line);
  padding:13px;border-radius:9px;font-size:14px;
 }
-.feature span{color:var(--gold);margin-right:8px}
 
 .banner{
  margin:10px 24px 70px;padding:55px 25px;text-align:center;
@@ -238,7 +227,7 @@ footer{background:#030914;border-top:1px solid var(--line);padding:38px 24px}
    <a href="#courses">Courses</a>
    <a href="#about">About</a>
    <a href="skills.html">Skills</a>
-   <a class="nav-cta" href="#courses">Start Learning <span>↗</span></a>
+   <a class="nav-cta" href="#courses">Start Learning</a>
   </div>
  </nav>
 </header>
@@ -246,17 +235,17 @@ footer{background:#030914;border-top:1px solid var(--line);padding:38px 24px}
 <main>
 <div class="hero" id="home">
  <div class="hero-inner">
-  <div class="eyebrow"><span class="spark">✦</span> THE FUTURE OF LEARNING</div>
+  <div class="eyebrow">THE FUTURE OF LEARNING</div>
   <h1>Learn Beyond<br><span>Your Limits.</span></h1>
   <p>
    Discover your potential with ANDYAR. Explore English, technology,
    programming and creative skills through a modern learning experience.
   </p>
   <div class="hero-actions">
-   <a class="btn btn-primary" href="#courses">Explore Courses <span class="arrow"></span></a>
-   <a class="btn btn-secondary" href="#about">Discover ANDYAR <span class="arrow"></span></a>
+   <a class="btn btn-primary" href="#courses">Explore Courses</a>
+   <a class="btn btn-secondary" href="#about">Discover ANDYAR</a>
   </div>
-  <div class="hero-note"><span>✦</span> Learn something new. Build something great.</div>
+  <div class="hero-note">Learn something new. Build something great.</div>
  </div>
 </div>
 
@@ -283,7 +272,7 @@ footer{background:#030914;border-top:1px solid var(--line);padding:38px 24px}
     <span class="course-number">01 / LANGUAGE</span>
     <h3>English Academy</h3>
     <p>Improve grammar, vocabulary, reading, listening, speaking and writing.</p>
-    <a class="course-link" href="english.html">Explore English <span>→</span></a>
+    <a class="course-link" href="english.html">Explore English</a>
    </div>
   </article>
 
@@ -295,7 +284,7 @@ footer{background:#030914;border-top:1px solid var(--line);padding:38px 24px}
     <span class="course-number">02 / TECHNOLOGY</span>
     <h3>Computer Skills</h3>
     <p>Develop essential computer knowledge and practical digital skills.</p>
-    <a class="course-link" href="computer.html">Explore Computer <span>→</span></a>
+    <a class="course-link" href="computer.html">Explore Computer</a>
    </div>
   </article>
 
@@ -307,7 +296,7 @@ footer{background:#030914;border-top:1px solid var(--line);padding:38px 24px}
     <span class="course-number">03 / DEVELOPMENT</span>
     <h3>Programming</h3>
     <p>Discover coding, logical thinking and the world of software development.</p>
-    <a class="course-link" href="programming.html">Explore Programming <span>→</span></a>
+    <a class="course-link" href="programming.html">Explore Programming</a>
    </div>
   </article>
 
@@ -319,7 +308,7 @@ footer{background:#030914;border-top:1px solid var(--line);padding:38px 24px}
     <span class="course-number">04 / CREATIVITY</span>
     <h3>Graphic Design</h3>
     <p>Explore visual creativity, design principles and digital artwork.</p>
-    <a class="course-link" href="graphic.html">Explore Design <span>→</span></a>
+    <a class="course-link" href="graphic.html">Explore Design</a>
    </div>
   </article>
 
@@ -331,7 +320,7 @@ footer{background:#030914;border-top:1px solid var(--line);padding:38px 24px}
     <span class="course-number">05 / CREATIVE TOOLS</span>
     <h3>Photoshop</h3>
     <p>Learn image editing, creative composition and visual techniques.</p>
-    <a class="course-link" href="photoshop.html">Explore Photoshop <span>→</span></a>
+    <a class="course-link" href="photoshop.html">Explore Photoshop</a>
    </div>
   </article>
 
@@ -343,7 +332,7 @@ footer{background:#030914;border-top:1px solid var(--line);padding:38px 24px}
     <span class="course-number">06 / PERSONAL GROWTH</span>
     <h3>More Skills</h3>
     <p>Discover useful abilities and continue building your knowledge.</p>
-    <a class="course-link" href="skills.html">Explore Skills <span>→</span></a>
+    <a class="course-link" href="skills.html">Explore Skills</a>
    </div>
   </article>
 
@@ -367,10 +356,10 @@ footer{background:#030914;border-top:1px solid var(--line);padding:38px 24px}
     learning clear, accessible and inspiring.
    </p>
    <div class="features">
-    <div class="feature"><span>✦</span> Modern learning experience</div>
-    <div class="feature"><span>✓</span> Practical knowledge</div>
-    <div class="feature"><span>➜</span> Learn at your own pace</div>
-    <div class="feature"><span>★</span> Build your future</div>
+    <div class="feature">Modern learning experience</div>
+    <div class="feature">Practical knowledge</div>
+    <div class="feature">Learn at your own pace</div>
+    <div class="feature">Build your future</div>
    </div>
   </div>
  </div>
@@ -379,7 +368,7 @@ footer{background:#030914;border-top:1px solid var(--line);padding:38px 24px}
 <div class="banner">
  <h2>Your Future Starts With Learning.</h2>
  <p>Every expert was once a beginner. Take your first step with ANDYAR.</p>
- <a class="btn btn-primary" href="#courses">Start Your Journey <span class="arrow">↗</span></a>
+ <a class="btn btn-primary" href="#courses">Start Your Journey</a>
 </div>
 </main>
 
