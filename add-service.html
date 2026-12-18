@@ -1,123 +1,324 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081525">
 <title>ثبت خدمات | ANDYAR FINDER</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial;background:#081321;color:white;line-height:1.8}
-header{background:#101f34;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:24px;font-weight:bold;color:#e9bd57}
-nav a{color:white;text-decoration:none;margin:8px}
-.hero{text-align:center;padding:45px 15px}
-.hero h1{color:#f0c65a}
-.hero p{color:#c4cede}
-.container{max-width:750px;margin:20px auto;padding:25px}
-.form{background:#14243a;border:1px solid #304663;border-radius:15px;padding:28px}
-label{display:block;margin:15px 0 6px;color:#e9bd57}
-input,select,textarea{width:100%;padding:13px;border:1px solid #3b5270;border-radius:8px;background:#0b192b;color:white;font-family:inherit;font-size:14px}
-textarea{height:110px;resize:vertical}
-button{width:100%;padding:14px;background:#e9bd57;color:#101827;border:0;border-radius:8px;font-size:16px;font-weight:bold;margin-top:22px;cursor:pointer}
-.note{background:#203651;padding:12px;border-radius:8px;color:#d4dfed;font-size:13px;margin-top:18px}
-footer{text-align:center;padding:25px;background:#101f34;color:#aebbd0;margin-top:40px}
+body{
+margin:0;font-family:Tahoma,Arial,sans-serif;color:#fff;
+background:
+linear-gradient(120deg,rgba(5,17,31,.96),rgba(8,27,47,.88)),
+url("https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1800") center/cover fixed;
+min-height:100vh;line-height:1.8
+}
+header{
+background:rgba(7,19,34,.94);border-bottom:1px solid #ffffff18;
+padding:16px 6%;display:flex;align-items:center;
+justify-content:space-between;gap:15px;flex-wrap:wrap
+}
+.logo{font-size:23px;font-weight:bold;color:#fff;text-decoration:none}
+.logo span{color:#e9bd62}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#dce5ef;text-decoration:none;font-size:14px}
+nav a:hover{color:#e9bd62}
+select{
+background:#142b43;color:white;border:1px solid #ffffff25;
+padding:9px;border-radius:7px
+}
+.wrapper{max-width:1050px;margin:55px auto;padding:20px}
+.intro{text-align:center;margin-bottom:30px}
+.intro small{color:#e9bd62;font-weight:bold}
+.intro h1{font-size:35px;margin:10px 0;color:white}
+.intro p{color:#c0ccda;margin:auto;max-width:650px}
+.layout{
+display:grid;grid-template-columns:1fr 310px;
+gap:22px;align-items:start
+}
+.form-card,.side-card{
+background:rgba(13,34,55,.94);
+border:1px solid #ffffff19;
+border-radius:17px;padding:30px;
+box-shadow:0 20px 60px #0005
+}
+.form-card h2{color:#e9bd62;font-size:22px;margin:0 0 22px}
+.field{margin-bottom:19px}
+label{display:block;margin-bottom:8px;font-size:14px;color:#e3eaf2}
+input,textarea{
+width:100%;padding:14px 15px;
+border:1px solid #ffffff25;border-radius:9px;
+background:#0a1b2d;color:white;outline:none;
+font-size:14px;transition:.2s
+}
+input:focus,textarea:focus{
+border-color:#e9bd62;box-shadow:0 0 0 3px #e9bd6218
+}
+input::placeholder,textarea::placeholder{color:#718398}
+textarea{min-height:125px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+select.category{
+width:100%;padding:14px;border:1px solid #ffffff25;
+border-radius:9px;background:#0a1b2d;color:white;
+font-size:14px
+}
+.submit{
+width:100%;padding:15px;background:#e9bd62;
+color:#101b2a;border:0;border-radius:9px;
+font-weight:bold;font-size:16px;margin-top:8px
+}
+.submit:hover{background:#f5d58f}
+.side-card{position:sticky;top:100px}
+.side-icon{font-size:42px}
+.side-card h3{color:#e9bd62;font-size:20px}
+.side-card p{font-size:14px;color:#c0ccda}
+.benefit{padding:12px 0;border-bottom:1px solid #ffffff15;font-size:13px;color:#dce5ef}
+.notice{background:#ffffff0c;padding:13px;border-radius:8px;color:#b9c9d9;font-size:12px;margin-top:18px}
+footer{text-align:center;color:#9aadc1;padding:25px;font-size:12px}
+@media(max-width:800px){
+.layout{grid-template-columns:1fr}
+.side-card{position:static}
+}
+@media(max-width:550px){
+header{justify-content:center}
+nav{justify-content:center;gap:13px}
+.wrapper{margin:25px auto;padding:12px}
+.form-card,.side-card{padding:20px}
+.intro h1{font-size:27px}
+.row{grid-template-columns:1fr;gap:0}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">ANDYAR FINDER</div>
+<a href="index.html" class="logo">ANDYAR <span>FINDER</span></a>
 <nav>
-<a href="index.html">خانه</a>
-<a href="services.html">خدمات</a>
+<a href="index.html" data-t="home">خانه</a>
+<a href="services.html" data-t="services">خدمات</a>
+<a href="my-services.html" data-t="mine">آگهی‌های من</a>
 </nav>
+<select id="language" aria-label="Language">
+<option value="fa">دری</option>
+<option value="ps">پښتو</option>
+<option value="en">English</option>
+</select>
 </header>
 
-<section class="hero">
-<h1>خدمات خود را معرفی کنید</h1>
-<p>مشخصات خود را وارد کنید تا دیگران بتوانند خدمات شما را بشناسند.</p>
-</section>
-
-<main class="container">
-<form class="form" id="serviceForm">
-
-<label for="name">نام شما یا نام تجارت</label>
-<input id="name" required maxlength="70" placeholder="مثلاً احمد">
-
-<label for="title">عنوان خدمت</label>
-<input id="title" required maxlength="90" placeholder="مثلاً تعمیرات کمپیوتر">
-
-<label for="category">دسته‌بندی خدمت</label>
-<select id="category" required>
-<option value="">انتخاب کنید</option>
-<option>تعمیرات</option>
-<option>کمپیوتر و تکنالوژی</option>
-<option>طراحی و گرافیک</option>
-<option>آموزش</option>
-<option>ساختمان</option>
-<option>حمل و نقل</option>
-<option>سایر خدمات</option>
-</select>
-
-<label for="city">شهر</label>
-<select id="city" required>
-<option value="">انتخاب کنید</option>
-<option>کابل</option>
-<option>هرات</option>
-<option>مزار شریف</option>
-<option>قندهار</option>
-<option>جلال‌آباد</option>
-<option>غزنی</option>
-<option>شهر دیگر</option>
-</select>
-
-<label for="phone">شماره تماس</label>
-<input id="phone" type="tel" required maxlength="20" placeholder="شماره تماس">
-
-<label for="description">توضیحات خدمات</label>
-<textarea id="description" required maxlength="600" placeholder="درباره خدمات خود توضیح دهید..."></textarea>
-
-<button type="submit">ثبت اطلاعات</button>
-
-<div class="note">
-اطلاعات این فرم فعلاً فقط در همین مرورگر ذخیره می‌شود و هنوز برای عموم منتشر نمی‌شود.
+<main class="wrapper">
+<div class="intro">
+<small data-t="eyebrow">فرصت معرفی تخصص و کسب‌وکار</small>
+<h1 data-t="title">خدمات خود را به دیگران معرفی کنید</h1>
+<p data-t="subtitle">مشخصات خدمات خود را ثبت کنید تا مشتریان بتوانند با شما آشنا شوند و ارتباط بگیرند.</p>
 </div>
 
+<div class="layout">
+<section class="form-card">
+<h2 data-t="formTitle">مشخصات ارائه‌دهنده خدمات</h2>
+
+<form id="serviceForm">
+<div class="field">
+<label for="name" data-t="name">نام کامل ارائه‌دهنده</label>
+<input id="name" name="name" type="text" required maxlength="80" autocomplete="name">
+</div>
+
+<div class="field">
+<label for="title" data-t="serviceTitle">عنوان خدمت یا تخصص</label>
+<input id="title" name="title" type="text" required maxlength="100">
+</div>
+
+<div class="row">
+<div class="field">
+<label for="category" data-t="category">دسته‌بندی خدمات</label>
+<select class="category" id="category" name="category" required>
+<option value="" data-t="choose">انتخاب دسته‌بندی</option>
+<option value="تعمیرات" data-t="c1">تعمیرات و نگهداری</option>
+<option value="تکنالوژی" data-t="c2">تکنالوژی و کمپیوتر</option>
+<option value="ساختمان" data-t="c3">ساختمان و معماری</option>
+<option value="آموزش" data-t="c4">آموزش و تدریس</option>
+<option value="طراحی" data-t="c5">طراحی و خلاقیت</option>
+<option value="حمل و نقل" data-t="c6">حمل‌ونقل</option>
+<option value="تجارت" data-t="c7">تجارت و کسب‌وکار</option>
+<option value="سایر" data-t="c8">سایر خدمات</option>
+</select>
+</div>
+
+<div class="field">
+<label for="city" data-t="city">شهر یا ولایت</label>
+<select class="category" id="city" name="city" required>
+<option value="" data-t="chooseCity">انتخاب شهر</option>
+<option>کابل</option><option>هرات</option>
+<option>مزار شریف</option><option>قندهار</option>
+<option>جلال‌آباد</option><option>کندز</option>
+<option>بامیان</option><option>غزنی</option>
+<option>بلخ</option><option>تخار</option>
+<option>بدخشان</option><option>پروان</option>
+<option>فراه</option><option>ننگرهار</option>
+<option>لوگر</option><option>پکتیا</option>
+<option>سایر</option>
+</select>
+</div>
+</div>
+
+<div class="field">
+<label for="phone" data-t="phone">شماره تماس</label>
+<input id="phone" name="phone" type="tel"
+inputmode="tel" autocomplete="tel"
+pattern="[0-9+]{7,16}" maxlength="16"
+required>
+</div>
+
+<div class="field">
+<label for="description" data-t="description">شرح خدمات و مهارت‌ها</label>
+<textarea id="description" name="description" required maxlength="1000"></textarea>
+</div>
+
+<button type="submit" class="submit" data-t="submit">ثبت و معرفی خدمات</button>
 </form>
+</section>
+
+<aside class="side-card">
+<div class="side-icon">✦</div>
+<h3 data-t="sideTitle">اعتبار حرفه‌ای خود را بسازید</h3>
+<p data-t="sideText">معرفی دقیق خدمات، نخستین گام برای ایجاد ارتباط مؤثر با مشتریان است.</p>
+
+<div class="benefit" data-t="b1">✓ معرفی تخصص و مهارت‌های شما</div>
+<div class="benefit" data-t="b2">✓ نمایش اطلاعات تماس</div>
+<div class="benefit" data-t="b3">✓ دسترسی به صفحه اختصاصی خدمات</div>
+<div class="benefit" data-t="b4">✓ مدیریت آگهی‌های ثبت‌شده</div>
+
+<div class="notice" data-t="notice">
+اطلاعات این نسخه فعلاً در مرورگر همین دستگاه ذخیره می‌شود و هنوز به‌صورت عمومی در اختیار کاربران دیگر قرار نمی‌گیرد.
+</div>
+</aside>
+</div>
 </main>
 
 <footer>© 2026 ANDYAR FINDER</footer>
 
 <script>
+const translations={
+fa:{
+home:"خانه",services:"خدمات",mine:"آگهی‌های من",
+eyebrow:"فرصت معرفی تخصص و کسب‌وکار",
+title:"خدمات خود را به دیگران معرفی کنید",
+subtitle:"مشخصات خدمات خود را ثبت کنید تا مشتریان بتوانند با شما آشنا شوند و ارتباط بگیرند.",
+formTitle:"مشخصات ارائه‌دهنده خدمات",
+name:"نام کامل ارائه‌دهنده",serviceTitle:"عنوان خدمت یا تخصص",
+category:"دسته‌بندی خدمات",choose:"انتخاب دسته‌بندی",
+city:"شهر یا ولایت",chooseCity:"انتخاب شهر",
+phone:"شماره تماس",description:"شرح خدمات و مهارت‌ها",
+submit:"ثبت و معرفی خدمات",
+sideTitle:"اعتبار حرفه‌ای خود را بسازید",
+sideText:"معرفی دقیق خدمات، نخستین گام برای ایجاد ارتباط مؤثر با مشتریان است.",
+b1:"✓ معرفی تخصص و مهارت‌های شما",
+b2:"✓ نمایش اطلاعات تماس",
+b3:"✓ دسترسی به صفحه اختصاصی خدمات",
+b4:"✓ مدیریت آگهی‌های ثبت‌شده",
+notice:"اطلاعات این نسخه فعلاً در مرورگر همین دستگاه ذخیره می‌شود و هنوز به‌صورت عمومی در اختیار کاربران دیگر قرار نمی‌گیرد.",
+success:"اطلاعات خدمات با موفقیت در همین مرورگر ذخیره شد.",
+error:"ذخیره اطلاعات انجام نشد. دوباره تلاش کنید."
+},
+ps:{
+home:"کور",services:"خدمتونه",mine:"زما اعلانونه",
+eyebrow:"د خپل تخصص او کاروبار د معرفي کولو فرصت",
+title:"خپل خدمتونه نورو ته معرفي کړئ",
+subtitle:"د خپلو خدمتونو معلومات ثبت کړئ، څو پېرودونکي له تاسو سره بلد شي او اړیکه ونیسي.",
+formTitle:"د خدمت وړاندې کوونکي معلومات",
+name:"د وړاندې کوونکي بشپړ نوم",serviceTitle:"د خدمت یا تخصص نوم",
+category:"د خدمتونو برخه",choose:"برخه وټاکئ",
+city:"ښار یا ولایت",chooseCity:"ښار وټاکئ",
+phone:"د اړیکې شمېره",description:"د خدمتونو او مهارتونو تشریح",
+submit:"خدمتونه ثبت او معرفي کړئ",
+sideTitle:"خپل مسلکي اعتبار جوړ کړئ",
+sideText:"د خدمتونو روښانه پېژندنه له پېرودونکو سره د اړیکې لومړی ګام دی.",
+b1:"✓ ستاسو د تخصص او مهارتونو پېژندنه",
+b2:"✓ د اړیکې معلومات",
+b3:"✓ د خدمتونو ځانګړې پاڼه",
+b4:"✓ د ثبت شویو اعلانونو مدیریت",
+notice:"په دې نسخه کې معلومات یوازې د همدې وسیلې په براوزر کې ساتل کېږي او لا تر اوسه نورو کاروونکو ته په عام ډول نه ښودل کېږي.",
+success:"معلومات په همدې براوزر کې په بریالیتوب ثبت شول.",
+error:"د معلوماتو ثبت ممکن نه شو. بیا هڅه وکړئ.",
+c1:"ترمیم او ساتنه",c2:"ټکنالوژي او کمپیوټر",c3:"ودانیز چارې او معماري",c4:"ښوونه او روزنه",c5:"ډیزاین او نوښت",c6:"ترانسپورټ",c7:"سوداګري او کاروبار",c8:"نور خدمتونه"
+},
+en:{
+home:"Home",services:"Services",mine:"My Listings",
+eyebrow:"Showcase your expertise and business",
+title:"Introduce Your Services to Customers",
+subtitle:"Submit your service details so potential customers can discover and contact you.",
+formTitle:"Service Provider Information",
+name:"Full Name",serviceTitle:"Service or Profession Title",
+category:"Service Category",choose:"Select a category",
+city:"City or Province",chooseCity:"Select a city",
+phone:"Contact Number",description:"Describe Your Services and Skills",
+submit:"Submit Your Service",
+sideTitle:"Build Your Professional Presence",
+sideText:"A clear service profile is the first step toward meaningful customer connections.",
+b1:"✓ Showcase your expertise and skills",
+b2:"✓ Display contact information",
+b3:"✓ Access a dedicated service profile",
+b4:"✓ Manage your listings",
+notice:"In this version, information is stored only in this browser on this device. It is not yet publicly available to other users.",
+success:"Your service information has been saved in this browser.",
+error:"Unable to save your information. Please try again.",
+c1:"Repairs & Maintenance",c2:"Technology & IT",c3:"Construction & Architecture",c4:"Education & Training",c5:"Design & Creativity",c6:"Transportation",c7:"Business & Commerce",c8:"Other Services"
+}
+};
+
+function setLanguage(lang){
+const t=translations[lang]||translations.fa;
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="en"?"ltr":"rtl";
+document.querySelectorAll("[data-t]").forEach(el=>{
+if(t[el.dataset.t])el.textContent=t[el.dataset.t];
+});
+document.getElementById("language").value=lang;
+try{localStorage.setItem("andyar_language",lang)}catch(e){}
+}
+
+document.getElementById("language").addEventListener("change",e=>{
+setLanguage(e.target.value);
+});
+
+const phoneInput=document.getElementById("phone");
+phoneInput.addEventListener("input",()=>{
+phoneInput.value=phoneInput.value.replace(/[^0-9+]/g,"");
+});
+
 document.getElementById("serviceForm").addEventListener("submit",function(e){
 e.preventDefault();
+
+if(!this.reportValidity())return;
 
 const service={
 name:document.getElementById("name").value.trim(),
 title:document.getElementById("title").value.trim(),
 category:document.getElementById("category").value,
 city:document.getElementById("city").value,
-phone:document.getElementById("phone").value.trim(),
-description:document.getElementById("description").value.trim(),
-date:new Date().toISOString()
+phone:phoneInput.value.trim(),
+description:document.getElementById("description").value.trim()
 };
 
-if(Object.values(service).some(value=>!value)){
-alert("لطفاً تمام بخش‌ها را تکمیل کنید.");
-return;
-}
-
 try{
-const saved=JSON.parse(localStorage.getItem("andyar_services")||"[]");
-saved.push(service);
-localStorage.setItem("andyar_services",JSON.stringify(saved));
-alert("اطلاعات در همین دستگاه ذخیره شد.");
+const services=JSON.parse(localStorage.getItem("andyar_services")||"[]");
+if(!Array.isArray(services))throw new Error("Invalid data");
+services.push(service);
+localStorage.setItem("andyar_services",JSON.stringify(services));
+
+const lang=document.getElementById("language").value;
+alert(translations[lang].success);
 this.reset();
+location.href="my-services.html";
 }catch(error){
-alert("ذخیره اطلاعات انجام نشد.");
+alert(translations[document.getElementById("language").value].error);
 }
 });
-</script>
 
+let lang="fa";
+try{lang=localStorage.getItem("andyar_language")||"fa"}catch(e){}
+setLanguage(lang);
+</script>
 </body>
 </html>
