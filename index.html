@@ -4,142 +4,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANDYAR | آموزش آنلاین</title>
+<title>ANDYAR | مرکز آموزش آنلاین</title>
+<meta name="description" content="در ANDYAR مهارت‌های جدید بیاموزید و آینده خود را بسازید.">
+
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
 body {
   font-family: Tahoma, Arial, sans-serif;
-  background: #f5f8fc;
-  color: #17243b;
+  background: #f7faff;
+  color: #172b4d;
+  line-height: 1.8;
 }
+
 header {
-  background: #101d35;
-  color: white;
-  padding: 22px 8%;
+  background: rgba(255,255,255,.96);
+  padding: 17px 8%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 20px #142c4b12;
 }
-.logo { font-size: 28px; font-weight: bold; color: #35d5ca; }
+
+.logo {
+  font-size: 29px;
+  font-weight: 900;
+  color: #1264d8;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
 nav a {
-  color: white;
   text-decoration: none;
-  margin: 0 10px;
+  color: #344761;
   font-size: 14px;
+  font-weight: bold;
+  transition: .3s;
 }
+
+nav a:hover { color: #1264d8; }
+
 .hero {
-  background: linear-gradient(135deg,#101d35,#174c65);
+  background:
+    radial-gradient(circle at 15% 20%, #3989ee55, transparent 30%),
+    linear-gradient(135deg,#102b55,#1264c5);
   color: white;
+  padding: 105px 8%;
   text-align: center;
-  padding: 85px 20px;
+  position: relative;
+  overflow: hidden;
 }
-.hero h1 { font-size: 36px; margin-bottom: 20px; }
-.hero p { color: #d2e5ef; line-height: 2; }
+
+.hero-content {
+  max-width: 850px;
+  margin: auto;
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 7px 19px;
+  background: #ffffff20;
+  border: 1px solid #ffffff40;
+  border-radius: 30px;
+  margin-bottom: 23px;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-size: clamp(30px,5vw,48px);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: #dceaff;
+  font-size: 17px;
+  max-width: 650px;
+  margin: auto;
+}
+
 .btn {
   display: inline-block;
-  margin-top: 25px;
-  background: #25c7bb;
-  color: #10243b;
-  padding: 14px 30px;
-  border-radius: 9px;
+  background: white;
+  color: #1259b5;
+  padding: 13px 30px;
+  border-radius: 10px;
   text-decoration: none;
   font-weight: bold;
+  margin-top: 30px;
+  transition: .3s;
 }
-section { padding: 55px 8%; }
-.section-title { text-align: center; margin-bottom: 35px; }
-.section-title h2 { font-size: 27px; color: #142b49; }
-.section-title p { color: #718096; margin-top: 12px; }
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #0003;
+}
+
+.stats {
+  max-width: 950px;
+  margin: -35px auto 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  padding: 0 15px;
+}
+
+.stat {
+  background: white;
+  text-align: center;
+  padding: 22px 10px;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px #142c4b12;
+}
+
+.stat h2 {
+  color: #1264d8;
+  font-size: 25px;
+}
+
+.stat p {
+  color: #75849a;
+  font-size: 13px;
+}
+
+section { padding: 85px 8%; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title h2 {
+  font-size: 30px;
+  color: #142e55;
+}
+
+.section-title p {
+  color: #78879b;
+  margin-top: 10px;
+}
+
 .courses {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 24px;
 }
+
 .course {
   background: white;
-  padding: 28px 20px;
-  border-radius: 15px;
-  box-shadow: 0 5px 22px #17243b12;
+  padding: 30px 23px;
+  border-radius: 17px;
+  border: 1px solid #e8eff8;
+  box-shadow: 0 7px 25px #193b6610;
+  transition: .3s;
   text-align: center;
-  transition: .2s;
 }
-.course:hover { transform: translateY(-5px); }
-.course .icon { font-size: 42px; margin-bottom: 15px; }
-.course h3 { margin-bottom: 12px; }
-.course p { color: #718096; line-height: 1.8; font-size: 14px; }
+
+.course:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px #193b6620;
+  border-color: #9dc8ff;
+}
+
+.icon {
+  width: 72px;
+  height: 72px;
+  background: #edf5ff;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  margin: 0 auto 20px;
+}
+
+.course h3 {
+  margin-bottom: 10px;
+  color: #19375f;
+  font-size: 19px;
+}
+
+.course p {
+  color: #7a899e;
+  font-size: 14px;
+}
+
 .about {
-  background: #eaf4f6;
+  background: #eaf3ff;
   text-align: center;
-  line-height: 2.2;
 }
+
+.about-content {
+  max-width: 750px;
+  margin: auto;
+}
+
+.about p {
+  color: #526984;
+  font-size: 16px;
+}
+
+.contact {
+  text-align: center;
+  background: white;
+}
+
+.contact p {
+  color: #718096;
+  margin-top: 10px;
+}
+
 footer {
-  background: #101d35;
+  background: #102748;
   color: white;
   text-align: center;
-  padding: 28px;
-  line-height: 2;
+  padding: 40px 20px;
 }
-@media(max-width:600px) {
-  header { justify-content: center; }
-  nav { text-align: center; }
-  nav a { display: inline-block; margin: 8px; }
-  .hero h1 { font-size: 27px; }
+
+footer h2 {
+  color: #68b4ff;
+  font-size: 29px;
+}
+
+footer p {
+  color: #c2d1e5;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+@media(max-width:650px) {
+  header {
+    padding: 15px 5%;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 17px;
+    flex-wrap: wrap;
+  }
+
+  nav a { font-size: 13px; }
+
+  .hero { padding: 75px 6%; }
+
+  .hero p { font-size: 14px; }
+
+  .stats { gap: 8px; }
+
+  .stat { padding: 16px 5px; }
+
+  .stat h2 { font-size: 19px; }
+
+  section { padding: 65px 6%; }
+
+  .section-title h2 { font-size: 25px; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">ANDYAR</div>
+  <div class="logo">ANDYAR.</div>
   <nav>
     <a href="#home">خانه</a>
     <a href="#courses">دوره‌ها</a>
     <a href="#about">درباره ما</a>
+    <a href="#contact">تماس با ما</a>
   </nav>
 </header>
 
 <div class="hero" id="home">
-  <h1>به دنیای یادگیری ANDYAR خوش آمدید</h1>
-  <p>مهارت‌های جدید بیاموزید، توانایی‌های خود را رشد دهید و آینده‌ای بهتر بسازید.</p>
-  <a href="#courses" class="btn">مشاهده دوره‌های آموزشی</a>
+  <div class="hero-content">
+    <span class="hero-tag">آینده از یادگیری شروع می‌شود</span>
+    <h1>دانش امروز، موفقیت فردا</h1>
+    <p>
+      به ANDYAR خوش آمدید؛ جایی برای یادگیری مهارت‌های جدید،
+      کشف استعدادها و ساختن آینده‌ای روشن‌تر.
+    </p>
+    <a href="#courses" class="btn">شروع یادگیری ←</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <h2>آموزش</h2>
+    <p>یادگیری آسان</p>
+  </div>
+  <div class="stat">
+    <h2>مهارت</h2>
+    <p>رشد توانایی‌ها</p>
+  </div>
+  <div class="stat">
+    <h2>آینده</h2>
+    <p>فرصت‌های بهتر</p>
+  </div>
 </div>
 
 <section id="courses">
   <div class="section-title">
-    <h2>دوره‌های آموزشی ما</h2>
-    <p>مهارت مورد علاقه‌ات را انتخاب کن و یادگیری را شروع کن.</p>
+    <h2>دوره‌های آموزشی</h2>
+    <p>مسیر مورد علاقه خود را انتخاب کنید.</p>
   </div>
 
   <div class="courses">
+
     <div class="course">
       <div class="icon">🇬🇧</div>
       <h3>زبان انگلیسی</h3>
-      <p>یادگیری مکالمه، گرامر و لغات انگلیسی.</p>
+      <p>گرامر، مکالمه، لغات و مهارت‌های زبان انگلیسی.</p>
     </div>
 
     <div class="course">
       <div class="icon">💻</div>
       <h3>آموزش کمپیوتر</h3>
-      <p>یادگیری مهارت‌های اساسی و کاربردی کمپیوتر.</p>
+      <p>مهارت‌های اساسی و کاربردی کمپیوتر.</p>
     </div>
 
     <div class="course">
       <div class="icon">👨‍💻</div>
       <h3>برنامه‌نویسی</h3>
-      <p>آشنایی با HTML، CSS، JavaScript و Coding.</p>
+      <p>HTML، CSS، JavaScript و دنیای کدنویسی.</p>
     </div>
 
     <div class="course">
       <div class="icon">🎨</div>
       <h3>گرافیک دیزاین</h3>
-      <p>یادگیری اصول طراحی و خلق آثار گرافیکی.</p>
+      <p>اصول طراحی، خلاقیت و ساخت آثار گرافیکی.</p>
     </div>
 
     <div class="course">
       <div class="icon">🖌️</div>
       <h3>Photoshop</h3>
-      <p>ویرایش عکس و طراحی حرفه‌ای با فتوشاپ.</p>
+      <p>ویرایش تصاویر و طراحی با فتوشاپ.</p>
     </div>
 
     <div class="course">
@@ -147,22 +360,36 @@ footer {
       <h3>مهارت‌های دیگر</h3>
       <p>کشف مهارت‌های تازه و توسعه توانایی‌های فردی.</p>
     </div>
+
   </div>
 </section>
 
 <section class="about" id="about">
-  <div class="section-title">
-    <h2>درباره ANDYAR</h2>
+  <div class="about-content">
+    <div class="section-title">
+      <h2>درباره ANDYAR</h2>
+    </div>
+    <p>
+      ANDYAR با هدف فراهم کردن فرصت‌های یادگیری برای همه ایجاد شده است.
+      ما باور داریم که آموزش و دانش می‌تواند زندگی انسان‌ها را تغییر دهد.
+      هدف ما کمک به رشد علمی، افزایش مهارت‌ها و ساختن آینده‌ای بهتر است.
+    </p>
   </div>
-  <p>
-    هدف ما فراهم کردن فرصت یادگیری برای همه است.
-    در ANDYAR می‌توانی دانش و مهارت‌های خود را افزایش بدهی
-    و برای آینده‌ای روشن‌تر آماده شوی.
-  </p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-title">
+    <h2>به جمع ANDYAR بپیوندید</h2>
+    <p>یادگیری را امروز شروع کنید و برای فردای بهتر قدم بردارید.</p>
+    <a href="#courses" class="btn"
+       style="background:#1264d8;color:white;">
+       مشاهده آموزش‌ها
+    </a>
+  </div>
 </section>
 
 <footer>
-  <h2>ANDYAR</h2>
+  <h2>ANDYAR.</h2>
   <p>یاد بگیر، رشد کن و آینده‌ات را بساز.</p>
   <p>© 2026 ANDYAR - All Rights Reserved</p>
 </footer>
