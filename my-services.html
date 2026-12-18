@@ -3,28 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>آگهی‌های ثبت‌شده | ANDYAR</title>
+<title>خدمات | ANDYAR FINDER</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial;background:#081321;color:white;line-height:1.8}
-header{background:#101f34;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:24px;font-weight:bold;color:#e9bd57}
-nav a{color:white;text-decoration:none;margin:8px}
-.container{max-width:1100px;margin:auto;padding:45px 20px}
-h1,h2{color:#f0c65a;text-align:center}
-.subtitle{text-align:center;color:#c4cede;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{background:#14243a;border:1px solid #304663;border-radius:13px;padding:22px}
-.card h3{color:#f0c65a}
+body{margin:0;background:#081321;color:white;font-family:Tahoma,Arial;line-height:1.8}
+header{background:#101f34;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{color:#e9bd57;font-size:22px;font-weight:bold}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:#e9bd57}
+.container{max-width:1100px;margin:auto;padding:35px 18px}
+h1,h2{color:#e9bd57;text-align:center}
+.search{display:flex;gap:8px;margin:25px auto;max-width:650px}
+input,select{padding:13px;border:1px solid #304663;border-radius:7px;background:#14243a;color:white;min-width:0}
+input{flex:1}
+button{background:#e9bd57;border:0;border-radius:7px;padding:12px 20px;cursor:pointer;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#14243a;border:1px solid #304663;padding:22px;border-radius:12px}
+.card h3{color:#e9bd57}
 .card p{color:#d0dbea;font-size:14px}
-.tag{display:inline-block;background:#203c5d;color:#f0c65a;padding:3px 12px;border-radius:15px;font-size:12px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.actions a,.actions button{padding:9px 14px;border:0;border-radius:7px;text-decoration:none;font-weight:bold;cursor:pointer}
-.contact{background:#e9bd57;color:#101827}
-.delete{background:#8f303b;color:white}
-.empty{text-align:center;background:#14243a;padding:35px;border-radius:12px;color:#c4cede}
-.main-btn{display:inline-block;background:#e9bd57;color:#101827;padding:11px 18px;border-radius:7px;text-decoration:none;font-weight:bold;margin-bottom:25px}
-footer{text-align:center;padding:25px;background:#101f34;color:#aebbd0;margin-top:40px}
+.tag{color:#e9bd57;font-size:13px}
+.phone{display:inline-block;background:#e9bd57;color:#101827;padding:8px 15px;border-radius:6px;text-decoration:none;font-weight:bold}
+.empty{text-align:center;color:#c4cede;padding:30px}
+footer{text-align:center;background:#101f34;padding:20px;color:#aebbd0;margin-top:40px}
 </style>
 </head>
 <body>
@@ -35,94 +36,80 @@ footer{text-align:center;padding:25px;background:#101f34;color:#aebbd0;margin-to
 <a href="index.html">خانه</a>
 <a href="services.html">خدمات</a>
 <a href="add-service.html">ثبت آگهی</a>
+<a href="my-services.html">آگهی‌های من</a>
 </nav>
 </header>
 
 <main class="container">
-<h1>آگهی‌های ثبت‌شده</h1>
-<p class="subtitle">مدیریت خدماتی که در این مرورگر ثبت کرده‌اید.</p>
+<h1>فهرست خدمات</h1>
+<p style="text-align:center;color:#c4cede">خدمات مورد نیاز خود را جستجو کنید.</p>
 
-<center>
-<a class="main-btn" href="add-service.html">ثبت آگهی جدید</a>
-</center>
-
-<div class="grid" id="serviceList"></div>
-<div class="empty" id="empty" style="display:none">
-هنوز هیچ آگهی ثبت نشده است.
+<div class="search">
+<input id="search" placeholder="نام خدمت یا متخصص...">
+<button onclick="showServices()">جستجو</button>
 </div>
+
+<div class="grid" id="services"></div>
 </main>
 
 <footer>© 2026 ANDYAR FINDER</footer>
 
 <script>
-function loadServices(){
-const list=document.getElementById("serviceList");
-const empty=document.getElementById("empty");
+const samples = [
+{title:"تعمیر موبایل",name:"نمونه خدمات",category:"تعمیرات",city:"کابل",phone:""},
+{title:"طراحی گرافیک",name:"نمونه خدمات",category:"طراحی",city:"هرات",phone:""},
+{title:"آموزش کمپیوتر",name:"نمونه خدمات",category:"آموزش",city:"مزار شریف",phone:""},
+{title:"خدمات برق‌کاری",name:"نمونه خدمات",category:"تعمیرات",city:"کابل",phone:""}
+];
 
-let services=[];
-
-try{
-services=JSON.parse(localStorage.getItem("andyar_services")||"[]");
-}catch(e){
-services=[];
-}
-
-list.innerHTML="";
-
-if(!services.length){
-empty.style.display="block";
-return;
-}
-
-empty.style.display="none";
-
-services.forEach((service,index)=>{
-const card=document.createElement("article");
-card.className="card";
-
-const tag=document.createElement("span");
-tag.className="tag";
-tag.textContent=service.category;
-
-const title=document.createElement("h3");
-title.textContent=service.title;
-
-const name=document.createElement("p");
-name.textContent="نام: "+service.name;
-
-const city=document.createElement("p");
-city.textContent="شهر: "+service.city;
-
-const description=document.createElement("p");
-description.textContent=service.description;
-
-const actions=document.createElement("div");
-actions.className="actions";
-
-const contact=document.createElement("a");
-contact.className="contact";
-contact.textContent="تماس";
-contact.href="tel:"+service.phone;
-
-const remove=document.createElement("button");
-remove.className="delete";
-remove.textContent="حذف آگهی";
-remove.onclick=()=>{
-if(confirm("این آگهی حذف شود؟")){
-const updated=JSON.parse(localStorage.getItem("andyar_services")||"[]");
-updated.splice(index,1);
-localStorage.setItem("andyar_services",JSON.stringify(updated));
-loadServices();
-}
-};
-
-actions.append(contact,remove);
-card.append(tag,title,name,city,description,actions);
-list.appendChild(card);
+function safe(value){
+return String(value ?? "").replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
 });
 }
 
-loadServices();
+function showServices(){
+const query=document.getElementById("search").value.trim().toLowerCase();
+let saved=[];
+try{
+saved=JSON.parse(localStorage.getItem("andyar_services")||"[]");
+if(!Array.isArray(saved)) saved=[];
+}catch(e){saved=[];}
+
+const all=[
+...saved.map((s,i)=>({...s,real:true,index:i})),
+...samples.map(s=>({...s,real:false}))
+];
+
+const filtered=all.filter(s=>
+[s.title,s.name,s.category,s.city,s.description]
+.join(" ").toLowerCase().includes(query)
+);
+
+const area=document.getElementById("services");
+
+if(filtered.length===0){
+area.innerHTML='<div class="empty">هیچ خدمتی پیدا نشد.</div>';
+return;
+}
+
+area.innerHTML=filtered.map(s=>`
+<div class="card">
+<span class="tag">${safe(s.category||"خدمات")}</span>
+<h3>${safe(s.title||"بدون عنوان")}</h3>
+<p>نام ارائه‌دهنده: ${safe(s.name||"ثبت نشده")}</p>
+<p>شهر: ${safe(s.city||"ثبت نشده")}</p>
+<p>${safe(s.description||"توضیحی ثبت نشده است.")}</p>
+${s.real ? `
+<a class="phone" href="profile.html?id=${s.index}">مشاهده پروفایل</a>
+` : `<span class="tag">آگهی نمونه</span>`}
+</div>
+`).join("");
+}
+
+const params=new URLSearchParams(location.search);
+document.getElementById("search").value=params.get("search")||"";
+showServices();
 </script>
 
 </body>
