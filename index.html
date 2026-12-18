@@ -2,82 +2,93 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANDYAR FINDER | پیدا کردن خدمات</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANDYAR FINDER | بازار خدمات افغانستان</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Tahoma,Arial,sans-serif;background:#081321;color:#fff;line-height:1.8}
-header{background:#101f34;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.logo{font-size:27px;font-weight:bold;color:#e9bd57}
-nav a{color:#fff;text-decoration:none;margin:0 10px;font-size:14px}
-.hero{text-align:center;padding:85px 20px;background:linear-gradient(#071321dc,#071321dc),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1600') center/cover}
-.hero h1{font-size:42px;color:#f0c65a}
-.hero p{margin:12px auto 25px;color:#d0d9e6;max-width:650px}
-.search{display:flex;max-width:600px;margin:auto;background:#fff;border-radius:10px;overflow:hidden}
+body{font-family:Tahoma,Arial;background:#081321;color:#fff;line-height:1.9}
+header{background:#101f34;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:bold;color:#e9bd57}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:14px}
+nav a:hover{color:#e9bd57}
+.hero{text-align:center;padding:100px 20px;background:linear-gradient(#071321d9,#071321d9),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1600') center/cover}
+.hero h1{font-size:43px;color:#f0c65a}
+.hero p{max-width:650px;margin:15px auto;color:#d0dbea}
+.search{max-width:600px;margin:28px auto;display:flex;background:white;border-radius:9px;overflow:hidden}
 .search input{flex:1;min-width:0;padding:15px;border:0;outline:0;font-size:15px}
-.search button{background:#e9bd57;border:0;padding:0 23px;font-weight:bold;cursor:pointer}
-.container{max-width:1150px;margin:auto;padding:55px 20px}
+.search button{background:#e9bd57;border:0;padding:0 22px;font-weight:bold;cursor:pointer}
+.btn{display:inline-block;background:#e9bd57;color:#101827;text-decoration:none;padding:11px 22px;border-radius:7px;font-weight:bold;margin:8px}
+.container{max-width:1150px;margin:auto;padding:60px 20px}
 h2{text-align:center;color:#f0c65a;font-size:29px;margin-bottom:30px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#14243a;border:1px solid #263c5b;border-radius:13px;padding:25px;text-align:center;transition:.3s}
+.card{background:#14243a;border:1px solid #304663;border-radius:13px;padding:25px;text-align:center;transition:.3s}
 .card:hover{transform:translateY(-5px);border-color:#e9bd57}
-.card .symbol{font-size:38px;margin-bottom:10px}
-.card h3{color:#f0c65a;margin-bottom:7px}
-.card p{font-size:14px;color:#c4cede}
-.button{display:inline-block;background:#e9bd57;color:#101827;text-decoration:none;padding:10px 20px;border-radius:7px;font-weight:bold;margin-top:15px;border:0;cursor:pointer}
+.symbol{font-size:40px;margin-bottom:10px}
+.card h3{color:#f0c65a;margin-bottom:8px}
+.card p{color:#c4cede;font-size:14px}
 .about{text-align:center;max-width:750px;margin:auto;color:#c4cede}
-.cta{text-align:center;background:#14243a;padding:45px 20px;border-radius:15px}
+.cta{text-align:center;background:#14243a;border-radius:15px;padding:45px 20px}
 footer{text-align:center;padding:25px;background:#101f34;color:#aebbd0;margin-top:40px}
-@media(max-width:600px){header{justify-content:center;gap:12px}nav a{margin:0 5px}.hero h1{font-size:31px}.search button{padding:0 12px}}
+@media(max-width:600px){
+header{justify-content:center;gap:15px}
+nav{justify-content:center;gap:12px}
+.hero h1{font-size:30px}
+.search button{padding:0 12px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">◆ ANDYAR FINDER</div>
+<div class="logo">ANDYAR FINDER</div>
 <nav>
 <a href="index.html">خانه</a>
-<a href="#categories">دسته‌بندی خدمات</a>
-<a href="#about">درباره ما</a>
-<a href="#contact">تماس</a>
+<a href="services.html">خدمات</a>
+<a href="add-service.html">ثبت آگهی</a>
+<a href="my-services.html">آگهی‌های من</a>
 </nav>
 </header>
 
 <section class="hero">
-<h1>خدمات مورد نیازت را آسان پیدا کن</h1>
-<p>استادکار، متخصص، طراح و ارائه‌دهندگان خدمات را در یک مکان پیدا کن.</p>
+<h1>هر خدمتی، یک جستجو فاصله دارد</h1>
+<p>متخصصان، استادکاران و ارائه‌دهندگان خدمات را در افغانستان پیدا کنید.</p>
+
 <div class="search">
-<input id="searchInput" type="text" placeholder="نام خدمت مورد نظر را بنویس...">
+<input id="searchInput" placeholder="چه خدمتی نیاز دارید؟">
 <button onclick="searchServices()">جستجو</button>
 </div>
+
+<a class="btn" href="services.html">مشاهده خدمات</a>
+<a class="btn" href="add-service.html">ثبت آگهی رایگان</a>
 </section>
 
-<section class="container" id="categories">
+<section class="container">
 <h2>دسته‌بندی خدمات</h2>
-<div class="grid" id="serviceGrid">
+<div class="grid">
 
 <div class="card">
 <div class="symbol">🔧</div>
 <h3>تعمیرات</h3>
-<p>تعمیرکاران و خدمات فنی</p>
+<p>تعمیرات فنی و خدمات برقی</p>
 </div>
 
 <div class="card">
 <div class="symbol">💻</div>
-<h3>کمپیوتر و تکنالوژی</h3>
-<p>خدمات کمپیوتر و برنامه‌نویسی</p>
+<h3>تکنالوژی</h3>
+<p>کمپیوتر و خدمات دیجیتالی</p>
 </div>
 
 <div class="card">
 <div class="symbol">🎨</div>
-<h3>طراحی و گرافیک</h3>
-<p>طراحان و تولیدکنندگان محتوا</p>
+<h3>طراحی</h3>
+<p>گرافیک و طراحی تبلیغاتی</p>
 </div>
 
 <div class="card">
 <div class="symbol">📚</div>
 <h3>آموزش</h3>
-<p>استادان و آموزگاران خصوصی</p>
+<p>استادان و آموزش خصوصی</p>
 </div>
 
 <div class="card">
@@ -95,40 +106,47 @@ footer{text-align:center;padding:25px;background:#101f34;color:#aebbd0;margin-to
 </div>
 </section>
 
-<section class="container" id="about">
-<h2>درباره ANDYAR FINDER</h2>
-<p class="about">
-هدف ما ایجاد یک پل ارتباطی میان مردم و ارائه‌دهندگان خدمات است.
-با این پلتفرم می‌توانی خدمات مورد نیازت را راحت‌تر پیدا کنی.
-</p>
-</section>
-
-<section class="container" id="contact">
-<div class="cta">
-<h2>یک خدمت ارائه می‌کنی؟</h2>
-<p>در آینده می‌توانی خدمات خود را در ANDYAR معرفی کنی.</p>
-<a class="button" href="mailto:contact@example.com">تماس با ما</a>
+<section class="container">
+<h2>چگونه کار می‌کند؟</h2>
+<div class="grid">
+<div class="card">
+<h3>۱. جستجو کنید</h3>
+<p>خدمت مورد نیاز خود را پیدا کنید.</p>
+</div>
+<div class="card">
+<h3>۲. متخصص را انتخاب کنید</h3>
+<p>مشخصات و توضیحات خدمات را ببینید.</p>
+</div>
+<div class="card">
+<h3>۳. ارتباط بگیرید</h3>
+<p>با ارائه‌دهنده خدمات تماس بگیرید.</p>
+</div>
 </div>
 </section>
 
-<footer>© 2026 ANDYAR FINDER | تمامی حقوق محفوظ است.</footer>
+<section class="container">
+<div class="cta">
+<h2>خدماتی ارائه می‌کنید؟</h2>
+<p>خدمات خود را معرفی کنید تا مشتریان شما را پیدا کنند.</p>
+<a class="btn" href="add-service.html">ثبت آگهی رایگان</a>
+</div>
+</section>
+
+<section class="container">
+<h2>درباره ANDYAR FINDER</h2>
+<p class="about">
+ANDYAR FINDER یک پلتفرم برای ارتباط میان مشتریان و ارائه‌دهندگان خدمات است. هدف ما آسان‌تر کردن پیدا کردن خدمات و معرفی متخصصان در افغانستان است.
+</p>
+</section>
+
+<footer>
+© 2026 ANDYAR FINDER | تمامی حقوق محفوظ است.
+</footer>
 
 <script>
 function searchServices(){
-const input=document.getElementById("searchInput").value.trim().toLowerCase();
-const cards=document.querySelectorAll("#serviceGrid .card");
-let found=0;
-cards.forEach(card=>{
-const text=card.innerText.toLowerCase();
-const match=text.includes(input);
-card.style.display=match?"block":"none";
-if(match)found++;
-});
-if(!input){
-cards.forEach(card=>card.style.display="block");
-return;
-}
-if(!found)alert("خدمتی با این نام پیدا نشد.");
+const query=document.getElementById("searchInput").value.trim();
+location.href="services.html?search="+encodeURIComponent(query);
 }
 </script>
 
