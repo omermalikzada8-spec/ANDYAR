@@ -2,85 +2,183 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>پروفایل متخصص | ANDYAR FINDER</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#081321;color:white;font-family:Tahoma,Arial;line-height:2}
-header{background:#101f34;padding:18px 6%;display:flex;justify-content:space-between;flex-wrap:wrap}
-.logo{color:#e9bd57;font-size:22px;font-weight:bold}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
-nav a:hover{color:#e9bd57}
-.container{max-width:750px;margin:50px auto;padding:20px}
-.profile{background:#14243a;border:1px solid #304663;border-radius:15px;padding:30px}
-.avatar{text-align:center;font-size:65px}
-h1{text-align:center;color:#e9bd57}
-h3{color:#e9bd57}
-p{color:#d0dbea}
-.info{border-bottom:1px solid #304663;padding:12px 0}
-.phone{display:inline-block;background:#e9bd57;color:#101827;text-decoration:none;padding:10px 22px;border-radius:7px;font-weight:bold;margin-top:20px}
-.back{display:inline-block;color:#e9bd57;margin-top:20px;text-decoration:none}
-.message{text-align:center;color:#ffcc77;padding:30px}
-footer{text-align:center;padding:20px;background:#101f34;color:#aebbd0}
+body{
+ margin:0;font-family:Tahoma,Arial;color:white;min-height:100vh;
+ background:linear-gradient(135deg,#06152df0,#102c49e8),
+ url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85') center/cover fixed;
+}
+header{
+ background:#061326ed;border-bottom:1px solid #c9a34a;
+ padding:18px 6%;display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap
+}
+.logo{font-size:23px;color:#e6bd61;font-weight:bold}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+a{color:#f0ce7c;text-decoration:none}
+a:hover{color:white}
+select{
+ padding:11px;border-radius:8px;border:1px solid #c9a34a;
+ background:#10233e;color:white
+}
+.container{max-width:850px;margin:55px auto;padding:0 18px}
+.profile{
+ background:#0b2039f5;border:1px solid #c9a34a;
+ border-radius:18px;padding:30px;box-shadow:0 10px 35px #0006
+}
+h1{text-align:center;color:#f0ce7c}
+.subtitle{text-align:center;color:#cbd5e1}
+.info{line-height:2.5;color:#e2e8f0;margin-top:25px}
+.info strong{color:#f0ce7c}
+.tag{
+ display:inline-block;background:#273b56;color:#f0ce7c;
+ padding:5px 12px;border-radius:20px
+}
+.btn{
+ display:inline-block;background:#d4ad58;color:#101c2e;
+ padding:12px 18px;border-radius:8px;font-weight:bold;margin:12px 5px 0 0
+}
+.empty{
+ text-align:center;background:#10233e;border:1px solid #52627b;
+ border-radius:14px;padding:40px 15px;line-height:2
+}
+footer{text-align:center;padding:25px;color:#aab5c5}
+@media(max-width:650px){
+ header{justify-content:center}
+ nav{justify-content:center}
+ .profile{padding:20px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">ANDYAR FINDER</div>
-<nav>
-<a href="index.html">خانه</a>
-<a href="services.html">خدمات</a>
-<a href="add-service.html">ثبت آگهی</a>
-<a href="my-services.html">آگهی‌های من</a>
-</nav>
+ <div class="logo">ANDYAR FINDER</div>
+ <nav>
+  <a href="index.html" data-t="home">خانه</a>
+  <a href="services.html" data-t="services">خدمات</a>
+  <a href="add-service.html" data-t="add">ثبت خدمات</a>
+  <a href="my-services.html" data-t="mine">خدمات من</a>
+ </nav>
+ <select id="language">
+  <option value="fa">دری</option>
+  <option value="ps">پښتو</option>
+  <option value="en">English</option>
+ </select>
 </header>
 
 <main class="container">
-<div id="content"></div>
-<a class="back" href="services.html">← بازگشت به خدمات</a>
+ <section class="profile" id="profile"></section>
 </main>
 
-<footer>© 2026 ANDYAR FINDER</footer>
+<footer>ANDYAR FINDER</footer>
 
 <script>
-const content=document.getElementById("content");
-const id=new URLSearchParams(location.search).get("id");
+const translations={
+ fa:{
+  home:"خانه",services:"خدمات",add:"ثبت خدمات",mine:"خدمات من",
+  title:"پروفایل متخصص",subtitle:"معلومات و راه‌های تماس",
+  name:"نام متخصص",service:"عنوان خدمت",category:"دسته‌بندی",
+  city:"شهر",phone:"شماره تماس",description:"درباره خدمت",
+  contact:"تماس با متخصص",back:"بازگشت به خدمات",
+  missing:"این پروفایل پیدا نشد.",
+  warning:"ممکن است آگهی حذف شده باشد."
+ },
+ ps:{
+  home:"کور",services:"خدمتونه",add:"خدمت ثبتول",mine:"زما خدمتونه",
+  title:"د متخصص پروفایل",subtitle:"معلومات او د اړیکې لارې",
+  name:"د متخصص نوم",service:"د خدمت عنوان",category:"برخه",
+  city:"ښار",phone:"د اړیکې شمېره",description:"د خدمت په اړه",
+  contact:"له متخصص سره اړیکه",back:"خدمتونو ته بېرته",
+  missing:"دا پروفایل ونه موندل شو.",
+  warning:"کېدای شي اعلان حذف شوی وي."
+ },
+ en:{
+  home:"Home",services:"Services",add:"Add Service",mine:"My Services",
+  title:"Professional Profile",subtitle:"Information and contact details",
+  name:"Professional Name",service:"Service Title",category:"Category",
+  city:"City",phone:"Phone Number",description:"About the Service",
+  contact:"Contact Professional",back:"Back to Services",
+  missing:"This profile could not be found.",
+  warning:"The listing may have been deleted."
+ }
+};
 
-let services=[];
-try{
-services=JSON.parse(localStorage.getItem("andyar_services")||"[]");
-if(!Array.isArray(services)) services=[];
-}catch(e){services=[];}
+let lang=localStorage.getItem("andyar_language")||"fa";
+if(!translations[lang])lang="fa";
 
-const index=Number(id);
-
-if(id===null || !Number.isInteger(index) || index<0 || index>=services.length){
-content.innerHTML='<div class="message">این پروفایل پیدا نشد یا در این مرورگر ثبت نشده است.</div>';
-}else{
-const s=services[index]||{};
+const profile=document.getElementById("profile");
+const language=document.getElementById("language");
 
 function safe(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
-const phone=String(s.phone||"").replace(/[^\d+]/g,"");
-
-content.innerHTML=`
-<div class="profile">
-<div class="avatar">👨‍🔧</div>
-<h1>${safe(s.name||"متخصص")}</h1>
-<div class="info"><h3>عنوان خدمت</h3><p>${safe(s.title||"ثبت نشده")}</p></div>
-<div class="info"><h3>دسته‌بندی</h3><p>${safe(s.category||"ثبت نشده")}</p></div>
-<div class="info"><h3>شهر</h3><p>${safe(s.city||"ثبت نشده")}</p></div>
-<div class="info"><h3>توضیحات</h3><p>${safe(s.description||"توضیحی ثبت نشده است.")}</p></div>
-${phone?`<a class="phone" href="tel:${safe(phone)}">تماس با متخصص</a>`:"<p>شماره تماس ثبت نشده است.</p>"}
-</div>`;
+function getServices(){
+ try{
+  const data=JSON.parse(localStorage.getItem("andyar_services")||"[]");
+  return Array.isArray(data)?data:[];
+ }catch(e){return []}
 }
+
+function render(){
+ const t=translations[lang];
+ const id=Number(new URLSearchParams(location.search).get("id"));
+ const services=getServices();
+
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="en"?"ltr":"rtl";
+
+ document.querySelectorAll("[data-t]").forEach(el=>{
+  const key=el.dataset.t;
+  if(t[key])el.textContent=t[key];
+ });
+
+ language.value=lang;
+
+ if(!Number.isInteger(id)||id<0||id>=services.length){
+  profile.innerHTML=`
+   <div class="empty">
+    <h1>${safe(t.missing)}</h1>
+    <p>${safe(t.warning)}</p>
+    <a class="btn" href="services.html">${safe(t.back)}</a>
+   </div>`;
+  return;
+ }
+
+ const s=services[id];
+ const phone=String(s.phone||"").replace(/[^0-9+]/g,"");
+
+ profile.innerHTML=`
+  <h1>${safe(t.title)}</h1>
+  <p class="subtitle">${safe(t.subtitle)}</p>
+  <div class="info">
+   <div><strong>${safe(t.name)}:</strong> ${safe(s.name||"")}</div>
+   <div><strong>${safe(t.service)}:</strong> ${safe(s.title||"")}</div>
+   <div><strong>${safe(t.category)}:</strong>
+    <span class="tag">${safe(s.category||"")}</span>
+   </div>
+   <div><strong>${safe(t.city)}:</strong> ${safe(s.city||"")}</div>
+   <div><strong>${safe(t.description)}:</strong><br>${safe(s.description||"")}</div>
+   ${phone?`<div><strong>${safe(t.phone)}:</strong> <span dir="ltr">${safe(phone)}</span></div>`:""}
+  </div>
+  ${phone?`<a class="btn" href="tel:${safe(phone)}">${safe(t.contact)}</a>`:""}
+  <a class="btn" href="services.html">${safe(t.back)}</a>
+ `;
+}
+
+language.addEventListener("change",()=>{
+ lang=language.value;
+ localStorage.setItem("andyar_language",lang);
+ render();
+});
+
+render();
 </script>
-
 </body>
 </html>
