@@ -3,179 +3,278 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>خدمات و متخصصان | ANDYAR</title>
+<title>خدمات | ANDYAR FINDER</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Tahoma,Arial,sans-serif;background:#081321;color:white;line-height:1.8}
-header{background:#101f34;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:25px;color:#e9bd57;font-weight:bold}
-nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
-.hero{text-align:center;padding:65px 20px;background:linear-gradient(#071321d9,#071321d9),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1500') center/cover}
-.hero h1{color:#f0c65a;font-size:35px}
-.hero p{color:#d1dbea;margin-top:12px}
-.container{max-width:1150px;margin:auto;padding:45px 20px}
-.search{max-width:650px;margin:25px auto;display:flex;gap:8px}
-input,select{padding:13px;border-radius:8px;border:1px solid #344966;background:#14243a;color:white;min-width:0}
-input{flex:1}
-button{padding:12px 20px;border:0;border-radius:8px;background:#e9bd57;color:#101827;font-weight:bold;cursor:pointer}
-h2{text-align:center;color:#f0c65a;margin-bottom:25px}
-.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-.filters button{background:#192d48;color:white}
-.filters button.active{background:#e9bd57;color:#101827}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:#14243a;border:1px solid #2b405d;border-radius:13px;overflow:hidden}
-.card img{width:100%;height:165px;object-fit:cover}
-.info{padding:18px}
-.info h3{color:#f0c65a;margin-bottom:8px}
-.info p{font-size:14px;color:#c6d1e0;margin:5px 0}
-.tag{display:inline-block;background:#203c5d;color:#e8c66d;padding:3px 10px;border-radius:15px;font-size:12px;margin-bottom:8px}
-.contact{display:inline-block;margin-top:12px;background:#e9bd57;color:#101827;padding:8px 15px;border-radius:7px;text-decoration:none;font-weight:bold}
-.empty{text-align:center;color:#c6d1e0;padding:30px;display:none}
-footer{text-align:center;padding:25px;background:#101f34;color:#aebbd0;margin-top:40px}
-@media(max-width:600px){header{justify-content:center;gap:12px}.hero h1{font-size:27px}.search{flex-wrap:wrap}.search input{width:100%;flex:auto}}
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Tahoma,Arial,sans-serif;color:#fff;
+ background:linear-gradient(135deg,rgba(5,15,35,.94),rgba(8,25,48,.88)),
+ url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85') center/cover fixed;
+ min-height:100vh
+}
+header{
+ background:rgba(4,13,29,.88);border-bottom:1px solid #c9a34a;
+ padding:18px 6%;display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap
+}
+.logo{font-size:23px;font-weight:bold;color:#e6bd61}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+a{color:#f0ce7c;text-decoration:none}
+a:hover{color:white}
+select,input{
+ padding:13px;border-radius:9px;border:1px solid #c9a34a;
+ background:#10233e;color:white;font-size:14px;outline:none
+}
+select option{background:#10233e;color:white}
+.container{max-width:1150px;margin:45px auto;padding:0 18px}
+h1{text-align:center;color:#f0ce7c;font-size:32px}
+.subtitle{text-align:center;color:#d4dbe5;margin-bottom:30px}
+.filters{
+ display:grid;grid-template-columns:2fr 1fr 1fr;
+ gap:12px;background:rgba(8,22,43,.9);
+ padding:18px;border:1px solid #52627b;border-radius:14px
+}
+.filters input{width:100%}
+.filters select{width:100%}
+.results{margin:25px 0;color:#f0ce7c}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{
+ background:rgba(10,27,50,.94);border:1px solid #52627b;
+ border-radius:15px;padding:20px;box-shadow:0 8px 25px #0005;
+ transition:.2s
+}
+.card:hover{transform:translateY(-4px);border-color:#e6bd61}
+.card h3{color:#f0ce7c;margin-top:0}
+.info{color:#d9e0ea;line-height:2;font-size:14px}
+.tag{
+ display:inline-block;background:#273b56;color:#f0ce7c;
+ padding:5px 10px;border-radius:20px;font-size:12px;margin:3px
+}
+.phone{display:block;margin:12px 0;color:#9fe3b1;direction:ltr;text-align:right}
+.btn{
+ display:inline-block;background:#d4ad58;color:#101c2e;
+ padding:11px 17px;border-radius:8px;font-weight:bold;margin-top:10px
+}
+.empty{
+ text-align:center;padding:45px 15px;background:#10233e;
+ border:1px solid #52627b;border-radius:14px;line-height:2
+}
+.empty a{display:inline-block;margin-top:15px}
+footer{text-align:center;padding:25px;color:#aab5c5}
+@media(max-width:650px){
+ .filters{grid-template-columns:1fr}
+ h1{font-size:25px}
+ header{justify-content:center}
+ nav{justify-content:center}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">ANDYAR FINDER</div>
-<nav>
-<a href="index.html">خانه</a>
-<a href="services.html">خدمات</a>
-<a href="#providers">متخصصان</a>
-</nav>
+ <div class="logo">ANDYAR FINDER</div>
+ <nav>
+  <a href="index.html" data-t="home">خانه</a>
+  <a href="services.html" data-t="services">خدمات</a>
+  <a href="add-service.html" data-t="add">ثبت خدمات</a>
+  <a href="my-services.html" data-t="mine">خدمات من</a>
+ </nav>
+ <select id="language" aria-label="Language">
+  <option value="fa">دری</option>
+  <option value="ps">پښتو</option>
+  <option value="en">English</option>
+ </select>
 </header>
 
-<section class="hero">
-<h1>متخصص مورد نیازت را پیدا کن</h1>
-<p>خدمات مختلف را جستجو کن و با متخصصان ارتباط بگیر.</p>
-</section>
+<main class="container">
+ <h1 data-t="title">جستجوی خدمات و متخصصان</h1>
+ <p class="subtitle" data-t="subtitle">خدمات مورد نیاز خود را پیدا کنید</p>
 
-<main class="container" id="providers">
+ <section class="filters">
+  <input id="search" type="search" placeholder="نام، خدمت یا توضیحات..." data-ph="search">
+  <select id="category">
+   <option value="" data-t="allCategories">همه دسته‌بندی‌ها</option>
+  </select>
+  <select id="city">
+   <option value="" data-t="allCities">همه شهرها</option>
+  </select>
+ </section>
 
-<h2>جستجوی خدمات</h2>
-
-<div class="search">
-<input id="search" type="search" placeholder="نام متخصص یا خدمت را بنویس">
-<select id="city">
-<option value="">همه شهرها</option>
-<option value="کابل">کابل</option>
-<option value="هرات">هرات</option>
-<option value="مزار">مزار شریف</option>
-<option value="قندهار">قندهار</option>
-</select>
-<button onclick="filterServices()">جستجو</button>
-</div>
-
-<div class="filters">
-<button class="active" onclick="chooseCategory('all',this)">همه</button>
-<button onclick="chooseCategory('repair',this)">تعمیرات</button>
-<button onclick="chooseCategory('computer',this)">کمپیوتر</button>
-<button onclick="chooseCategory('design',this)">طراحی</button>
-<button onclick="chooseCategory('education',this)">آموزش</button>
-<button onclick="chooseCategory('construction',this)">ساختمان</button>
-</div>
-
-<h2>فهرست خدمات</h2>
-
-<div class="grid" id="serviceGrid">
-
-<div class="card" data-category="repair" data-city="کابل">
-<img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=700" alt="تعمیرات">
-<div class="info">
-<span class="tag">تعمیرات</span>
-<h3>خدمات برق‌کاری</h3>
-<p>شهر: کابل</p>
-<p>توضیحات: نمونه معرفی خدمات برق‌کاری.</p>
-</div>
-</div>
-
-<div class="card" data-category="computer" data-city="هرات">
-<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700" alt="کمپیوتر">
-<div class="info">
-<span class="tag">کمپیوتر</span>
-<h3>خدمات کمپیوتر</h3>
-<p>شهر: هرات</p>
-<p>توضیحات: نمونه معرفی خدمات کمپیوتر.</p>
-</div>
-</div>
-
-<div class="card" data-category="design" data-city="کابل">
-<img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=700" alt="طراحی">
-<div class="info">
-<span class="tag">طراحی</span>
-<h3>طراحی گرافیک</h3>
-<p>شهر: کابل</p>
-<p>توضیحات: نمونه معرفی خدمات طراحی.</p>
-</div>
-</div>
-
-<div class="card" data-category="education" data-city="مزار">
-<img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=700" alt="آموزش">
-<div class="info">
-<span class="tag">آموزش</span>
-<h3>آموزش زبان انگلیسی</h3>
-<p>شهر: مزار</p>
-<p>توضیحات: نمونه معرفی خدمات آموزشی.</p>
-</div>
-</div>
-
-<div class="card" data-category="construction" data-city="قندهار">
-<img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700" alt="ساختمان">
-<div class="info">
-<span class="tag">ساختمان</span>
-<h3>خدمات ساختمانی</h3>
-<p>شهر: قندهار</p>
-<p>توضیحات: نمونه معرفی خدمات ساختمانی.</p>
-</div>
-</div>
-
-</div>
-
-<div class="empty" id="empty">خدمتی با این مشخصات پیدا نشد.</div>
-
+ <div class="results" id="count"></div>
+ <section class="cards" id="cards"></section>
 </main>
 
-<footer>
-© 2026 ANDYAR FINDER
-</footer>
+<footer>ANDYAR FINDER</footer>
 
 <script>
-let selectedCategory="all";
+const translations={
+ fa:{
+  home:"خانه",services:"خدمات",add:"ثبت خدمات",mine:"خدمات من",
+  title:"جستجوی خدمات و متخصصان",
+  subtitle:"خدمات مورد نیاز خود را پیدا کنید",
+  search:"نام، خدمت یا توضیحات را جستجو کنید...",
+  allCategories:"همه دسته‌بندی‌ها",allCities:"همه شهرها",
+  count:"تعداد آگهی‌ها:",name:"نام",service:"خدمت",
+  city:"شهر",description:"توضیحات",profile:"مشاهده پروفایل",
+  empty:"هنوز هیچ خدمتی ثبت نشده است.",
+  addFirst:"اولین خدمت را ثبت کنید",
+  noResult:"نتیجه‌ای پیدا نشد.",
+  phone:"تماس"
+ },
+ ps:{
+  home:"کور",services:"خدمتونه",add:"خدمت ثبتول",mine:"زما خدمتونه",
+  title:"د خدمتونو او متخصصینو لټون",
+  subtitle:"خپل اړین خدمتونه پیدا کړئ",
+  search:"نوم، خدمت یا توضیحات ولټوئ...",
+  allCategories:"ټولې برخې",allCities:"ټول ښارونه",
+  count:"د اعلانونو شمېر:",name:"نوم",service:"خدمت",
+  city:"ښار",description:"توضیحات",profile:"پروفایل وګورئ",
+  empty:"تر اوسه کوم خدمت نه دی ثبت شوی.",
+  addFirst:"لومړی خدمت ثبت کړئ",
+  noResult:"پایله ونه موندل شوه.",
+  phone:"اړیکه"
+ },
+ en:{
+  home:"Home",services:"Services",add:"Add Service",mine:"My Services",
+  title:"Find Services & Professionals",
+  subtitle:"Find the service you need",
+  search:"Search name, service or description...",
+  allCategories:"All Categories",allCities:"All Cities",
+  count:"Total listings:",name:"Name",service:"Service",
+  city:"City",description:"Description",profile:"View Profile",
+  empty:"No services have been listed yet.",
+  addFirst:"Add the first service",
+  noResult:"No results found.",
+  phone:"Contact"
+ }
+};
 
-function chooseCategory(category,button){
-selectedCategory=category;
-document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-filterServices();
+let lang=localStorage.getItem("andyar_language")||"fa";
+if(!translations[lang])lang="fa";
+
+const search=document.getElementById("search");
+const category=document.getElementById("category");
+const city=document.getElementById("city");
+const cards=document.getElementById("cards");
+const count=document.getElementById("count");
+const language=document.getElementById("language");
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
-function filterServices(){
-const query=document.getElementById("search").value.trim().toLowerCase();
-const city=document.getElementById("city").value;
-const cards=document.querySelectorAll(".card");
-let count=0;
+function getServices(){
+ try{
+  const data=JSON.parse(localStorage.getItem("andyar_services")||"[]");
+  return Array.isArray(data)?data:[];
+ }catch(e){return []}
+}
 
-cards.forEach(card=>{
-const text=card.innerText.toLowerCase();
-const category=card.dataset.category;
-const cardCity=card.dataset.city;
+function translatePage(){
+ const t=translations[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="en"?"ltr":"rtl";
+ document.querySelectorAll("[data-t]").forEach(el=>{
+  const key=el.dataset.t;
+  if(t[key])el.textContent=t[key];
+ });
+ search.placeholder=t.search;
+ language.value=lang;
+}
 
-const matchText=text.includes(query);
-const matchCity=!city||cardCity===city;
-const matchCategory=selectedCategory==="all"||category===selectedCategory;
+function fillFilters(data){
+ const oldCategory=category.value;
+ const oldCity=city.value;
 
-card.style.display=matchText&&matchCity&&matchCategory?"block":"none";
+ category.innerHTML=`<option value="">${safe(translations[lang].allCategories)}</option>`;
+ city.innerHTML=`<option value="">${safe(translations[lang].allCities)}</option>`;
 
-if(matchText&&matchCity&&matchCategory)count++;
+ const categories=[...new Set(data.map(s=>s.category).filter(Boolean))];
+ const cities=[...new Set(data.map(s=>s.city).filter(Boolean))];
+
+ categories.forEach(value=>{
+  category.add(new Option(value,value));
+ });
+ cities.forEach(value=>{
+  city.add(new Option(value,value));
+ });
+
+ category.value=categories.includes(oldCategory)?oldCategory:"";
+ city.value=cities.includes(oldCity)?oldCity:"";
+}
+
+function render(){
+ const t=translations[lang];
+ const all=getServices();
+
+ if(all.length===0){
+  count.textContent="";
+  cards.innerHTML=`
+   <div class="empty">
+    <h3>${safe(t.empty)}</h3>
+    <a class="btn" href="add-service.html">${safe(t.addFirst)}</a>
+   </div>`;
+  return;
+ }
+
+ const items=all.map((s,index)=>({...s,originalIndex:index}));
+ const term=search.value.trim().toLowerCase();
+
+ const filtered=items.filter(s=>{
+  const text=[s.name,s.title,s.category,s.city,s.description]
+   .join(" ").toLowerCase();
+
+  return text.includes(term)
+   &&(!category.value||s.category===category.value)
+   &&(!city.value||s.city===city.value);
+ });
+
+ count.textContent=t.count+" "+filtered.length;
+
+ if(filtered.length===0){
+  cards.innerHTML=`<div class="empty">${safe(t.noResult)}</div>`;
+  return;
+ }
+
+ cards.innerHTML=filtered.map(s=>{
+  const phone=String(s.phone||"").replace(/[^0-9+]/g,"");
+  return `
+   <article class="card">
+    <h3>${safe(s.title||t.service)}</h3>
+    <div class="info">
+     <div>${safe(t.name)}: ${safe(s.name||"")}</div>
+     <div>${safe(t.service)}: <span class="tag">${safe(s.category||"")}</span></div>
+     <div>${safe(t.city)}: ${safe(s.city||"")}</div>
+     <div>${safe(t.description)}: ${safe(s.description||"")}</div>
+    </div>
+    ${phone?`<a class="phone" href="tel:${safe(phone)}">${safe(t.phone)}: ${safe(phone)}</a>`:""}
+    <a class="btn" href="profile.html?id=${s.originalIndex}">${safe(t.profile)}</a>
+   </article>`;
+ }).join("");
+}
+
+function update(){
+ translatePage();
+ fillFilters(getServices());
+ render();
+}
+
+language.addEventListener("change",()=>{
+ lang=language.value;
+ localStorage.setItem("andyar_language",lang);
+ update();
 });
 
-document.getElementById("empty").style.display=count===0?"block":"none";
-}
+search.addEventListener("input",render);
+category.addEventListener("change",render);
+city.addEventListener("change",render);
 
-document.getElementById("search").addEventListener("input",filterServices);
-document.getElementById("city").addEventListener("change",filterServices);
+const params=new URLSearchParams(location.search);
+search.value=params.get("search")||"";
+
+update();
 </script>
-
 </body>
 </html>
