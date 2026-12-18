@@ -2,98 +2,201 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>آگهی‌های من | ANDYAR FINDER</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدمات من | ANDYAR FINDER</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#081321;color:white;font-family:Tahoma,Arial;line-height:1.9}
-header{background:#101f34;padding:18px 6%;display:flex;justify-content:space-between;flex-wrap:wrap}
-.logo{color:#e9bd57;font-size:22px;font-weight:bold}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
-nav a:hover{color:#e9bd57}
-.container{max-width:1000px;margin:auto;padding:40px 18px}
-h1{text-align:center;color:#e9bd57}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:30px}
-.card{background:#14243a;border:1px solid #304663;border-radius:12px;padding:22px}
-.card h3{color:#e9bd57}
-.card p{color:#d0dbea;font-size:14px}
-button,.btn{display:inline-block;border:0;border-radius:7px;padding:9px 14px;margin:5px 3px;cursor:pointer;text-decoration:none;font-weight:bold}
-.btn{background:#e9bd57;color:#101827}
-.delete{background:#a83c45;color:white}
-.empty{text-align:center;color:#c4cede;padding:40px}
-footer{text-align:center;background:#101f34;padding:20px;color:#aebbd0;margin-top:40px}
+body{
+ margin:0;font-family:Tahoma,Arial;color:white;min-height:100vh;
+ background:linear-gradient(135deg,#06152df0,#102c49e8),
+ url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85') center/cover fixed;
+}
+header{
+ background:#061326eF;border-bottom:1px solid #c9a34a;
+ padding:18px 6%;display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap
+}
+.logo{font-size:23px;color:#e6bd61;font-weight:bold}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+a{color:#f0ce7c;text-decoration:none}
+a:hover{color:white}
+select{
+ padding:11px;border-radius:8px;border:1px solid #c9a34a;
+ background:#10233e;color:white
+}
+.container{max-width:1100px;margin:45px auto;padding:0 18px}
+h1{text-align:center;color:#f0ce7c}
+.subtitle{text-align:center;color:#d4dbe5;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{
+ background:#0b2039f2;border:1px solid #52627b;
+ border-radius:15px;padding:20px;box-shadow:0 8px 25px #0005
+}
+.card h3{color:#f0ce7c;margin-top:0}
+.info{color:#d9e0ea;line-height:2;font-size:14px}
+.tag{
+ display:inline-block;background:#273b56;color:#f0ce7c;
+ padding:5px 10px;border-radius:20px;font-size:12px;margin:3px
+}
+.btn{
+ display:inline-block;padding:10px 15px;border-radius:8px;
+ background:#d4ad58;color:#101c2e;font-weight:bold;margin:10px 4px 0 0;
+ border:0;cursor:pointer;font-size:13px
+}
+.delete{background:#a83b45;color:white}
+.empty{
+ text-align:center;background:#10233e;border:1px solid #52627b;
+ border-radius:14px;padding:40px 15px;line-height:2
+}
+footer{text-align:center;padding:25px;color:#aab5c5}
+@media(max-width:650px){
+ header{justify-content:center}
+ nav{justify-content:center}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">ANDYAR FINDER</div>
-<nav>
-<a href="index.html">خانه</a>
-<a href="services.html">خدمات</a>
-<a href="add-service.html">ثبت آگهی</a>
-<a href="my-services.html">آگهی‌های من</a>
-</nav>
+ <div class="logo">ANDYAR FINDER</div>
+ <nav>
+  <a href="index.html" data-t="home">خانه</a>
+  <a href="services.html" data-t="services">خدمات</a>
+  <a href="add-service.html" data-t="add">ثبت خدمات</a>
+  <a href="my-services.html" data-t="mine">خدمات من</a>
+ </nav>
+ <select id="language">
+  <option value="fa">دری</option>
+  <option value="ps">پښتو</option>
+  <option value="en">English</option>
+ </select>
 </header>
 
 <main class="container">
-<h1>آگهی‌های من</h1>
-<p style="text-align:center;color:#c4cede">آگهی‌هایی که در همین مرورگر ثبت کرده‌اید.</p>
-<div id="list" class="grid"></div>
+ <h1 data-t="title">خدمات ثبت‌شده من</h1>
+ <p class="subtitle" data-t="subtitle">آگهی‌های خود را مدیریت کنید</p>
+ <section class="cards" id="cards"></section>
 </main>
 
-<footer>© 2026 ANDYAR FINDER</footer>
+<footer>ANDYAR FINDER</footer>
 
 <script>
+const translations={
+ fa:{
+  home:"خانه",services:"خدمات",add:"ثبت خدمات",mine:"خدمات من",
+  title:"خدمات ثبت‌شده من",subtitle:"آگهی‌های خود را مدیریت کنید",
+  name:"نام",service:"خدمت",city:"شهر",description:"توضیحات",
+  profile:"مشاهده پروفایل",delete:"حذف آگهی",
+  empty:"هنوز هیچ خدمتی ثبت نکرده‌اید.",
+  addFirst:"ثبت اولین خدمت",confirm:"آیا از حذف این آگهی مطمئن هستید؟",
+  phone:"تماس"
+ },
+ ps:{
+  home:"کور",services:"خدمتونه",add:"خدمت ثبتول",mine:"زما خدمتونه",
+  title:"زما ثبت شوي خدمتونه",subtitle:"خپل اعلانونه اداره کړئ",
+  name:"نوم",service:"خدمت",city:"ښار",description:"توضیحات",
+  profile:"پروفایل وګورئ",delete:"اعلان حذف کړئ",
+  empty:"تر اوسه مو کوم خدمت نه دی ثبت کړی.",
+  addFirst:"لومړی خدمت ثبت کړئ",confirm:"ایا د دې اعلان حذف کول غواړئ؟",
+  phone:"اړیکه"
+ },
+ en:{
+  home:"Home",services:"Services",add:"Add Service",mine:"My Services",
+  title:"My Listed Services",subtitle:"Manage your listings",
+  name:"Name",service:"Service",city:"City",description:"Description",
+  profile:"View Profile",delete:"Delete Listing",
+  empty:"You have not listed any services yet.",
+  addFirst:"Add Your First Service",confirm:"Are you sure you want to delete this listing?",
+  phone:"Contact"
+ }
+};
+
+let lang=localStorage.getItem("andyar_language")||"fa";
+if(!translations[lang])lang="fa";
+
+const cards=document.getElementById("cards");
+const language=document.getElementById("language");
+
 function safe(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
-function loadServices(){
-let services=[];
-try{
-services=JSON.parse(localStorage.getItem("andyar_services")||"[]");
-if(!Array.isArray(services))services=[];
-}catch(e){services=[];}
-
-const list=document.getElementById("list");
-
-if(services.length===0){
-list.innerHTML='<div class="empty">هنوز هیچ آگهی ثبت نکرده‌اید.<br><a class="btn" href="add-service.html">ثبت اولین آگهی</a></div>';
-return;
+function getServices(){
+ try{
+  const data=JSON.parse(localStorage.getItem("andyar_services")||"[]");
+  return Array.isArray(data)?data:[];
+ }catch(e){return []}
 }
 
-list.innerHTML=services.map((s,i)=>`
-<div class="card">
-<h3>${safe(s.title||"بدون عنوان")}</h3>
-<p>نام: ${safe(s.name||"ثبت نشده")}</p>
-<p>دسته‌بندی: ${safe(s.category||"ثبت نشده")}</p>
-<p>شهر: ${safe(s.city||"ثبت نشده")}</p>
-<p>${safe(s.description||"بدون توضیحات")}</p>
-<a class="btn" href="profile.html?id=${i}">مشاهده پروفایل</a>
-<button class="delete" onclick="removeService(${i})">حذف آگهی</button>
-</div>
-`).join("");
+function saveServices(data){
+ localStorage.setItem("andyar_services",JSON.stringify(data));
+}
+
+function translatePage(){
+ const t=translations[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="en"?"ltr":"rtl";
+ document.querySelectorAll("[data-t]").forEach(el=>{
+  const key=el.dataset.t;
+  if(t[key])el.textContent=t[key];
+ });
+ language.value=lang;
+}
+
+function render(){
+ const t=translations[lang];
+ const services=getServices();
+
+ if(services.length===0){
+  cards.innerHTML=`
+   <div class="empty">
+    <h3>${safe(t.empty)}</h3>
+    <a class="btn" href="add-service.html">${safe(t.addFirst)}</a>
+   </div>`;
+  return;
+ }
+
+ cards.innerHTML=services.map((s,index)=>{
+  const phone=String(s.phone||"").replace(/[^0-9+]/g,"");
+  return `
+   <article class="card">
+    <h3>${safe(s.title||t.service)}</h3>
+    <div class="info">
+     <div>${safe(t.name)}: ${safe(s.name||"")}</div>
+     <div>${safe(t.service)}: <span class="tag">${safe(s.category||"")}</span></div>
+     <div>${safe(t.city)}: ${safe(s.city||"")}</div>
+     <div>${safe(t.description)}: ${safe(s.description||"")}</div>
+    </div>
+    ${phone?`<p dir="ltr">${safe(phone)}</p>`:""}
+    <a class="btn" href="profile.html?id=${index}">${safe(t.profile)}</a>
+    <button class="btn delete" onclick="removeService(${index})">${safe(t.delete)}</button>
+   </article>`;
+ }).join("");
 }
 
 function removeService(index){
-if(!confirm("آیا از حذف این آگهی مطمئن هستید؟"))return;
-
-let services=[];
-try{
-services=JSON.parse(localStorage.getItem("andyar_services")||"[]");
-if(!Array.isArray(services))services=[];
-}catch(e){services=[];}
-
-services.splice(index,1);
-localStorage.setItem("andyar_services",JSON.stringify(services));
-loadServices();
+ const t=translations[lang];
+ if(!confirm(t.confirm))return;
+ const services=getServices();
+ if(index<0||index>=services.length)return;
+ services.splice(index,1);
+ saveServices(services);
+ render();
 }
 
-loadServices();
+language.addEventListener("change",()=>{
+ lang=language.value;
+ localStorage.setItem("andyar_language",lang);
+ translatePage();
+ render();
+});
+
+translatePage();
+render();
 </script>
 
 </body>
