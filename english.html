@@ -4,53 +4,237 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANDYAR | English Academy</title>
+<title>English Learning | ANDYAR</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,Tahoma,sans-serif;background:#070b16;color:white;line-height:1.8}
-header{padding:18px 7%;background:#080d1b;border-bottom:1px solid #e9bd5544;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:27px;font-weight:900;color:#e9bd55;letter-spacing:2px}
-.logo span{color:white}
-header a{color:#e9bd55;text-decoration:none;font-weight:bold}
-.hero{text-align:center;padding:85px 7%;background:radial-gradient(ellipse at top,#164a80,#101a31 50%,#070b16)}
-.hero small{color:#e9bd55;letter-spacing:3px}
-h1{font-size:clamp(34px,5vw,55px);margin:12px 0}
-.hero p{color:#c5d0e2;max-width:650px;margin:auto}
-main{max-width:1050px;margin:auto;padding:65px 7%}
-h2{color:#e9bd55;margin-bottom:20px;font-size:27px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{background:linear-gradient(145deg,#172541,#0d1425);padding:25px;border:1px solid #d8ae4b44;border-radius:15px;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:#e9bd55}
-.card h3{color:#fff;margin-bottom:10px}
-.card p{color:#b8c5d9;font-size:14px}
-.number{font-size:27px;color:#e9bd55;font-weight:bold;margin-bottom:8px}
-.tip{margin-top:35px;padding:25px;border-left:3px solid #e9bd55;background:#111c32;border-radius:10px}
-footer{text-align:center;padding:30px;background:#050811;color:#aebbd0;font-size:13px}
-@media(max-width:600px){header{justify-content:center}.hero{padding:65px 6%}}
+body{font-family:Arial,sans-serif;background:#070d18;color:#f5f7fa;line-height:1.7}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;background:#0b1425;border-bottom:1px solid #263c59}
+.logo{font-size:27px;font-weight:bold;color:#e8bd52;letter-spacing:2px}
+header a{color:#e8bd52;text-decoration:none}
+.hero{text-align:center;padding:65px 20px;background:radial-gradient(circle at top,#173c69,#091426 70%)}
+.hero h1{font-size:42px;color:#f0c75e;margin-bottom:10px}
+.hero p{color:#d1d9e6;max-width:650px;margin:auto}
+.container{max-width:1100px;margin:35px auto;padding:0 18px}
+.section-title{color:#e8bd52;font-size:27px;margin:30px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:linear-gradient(145deg,#142944,#0d192b);border:1px solid #294566;border-radius:15px;padding:22px}
+.card h3{color:#eac45d;margin-bottom:10px}
+.card p{color:#d4dce8}
+.lesson{margin-bottom:20px}
+.example{background:#07111f;border-left:3px solid #e8bd52;padding:12px;margin-top:12px;border-radius:6px}
+.example p{margin:4px 0}
+button{background:#e8bd52;color:#101827;border:0;padding:11px 19px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:12px}
+button:hover{background:#ffda79}
+input{width:100%;padding:12px;border-radius:7px;border:1px solid #45617e;background:#091526;color:white;margin:8px 0}
+.answer{color:#e8bd52;margin-top:8px;font-weight:bold}
+footer{text-align:center;padding:25px;color:#aab7c8;background:#0b1425;margin-top:50px}
+.small{color:#aab7c8;font-size:14px}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">AND<span>YAR</span>.</div>
+<div class="logo">ANDYAR</div>
 <a href="index.html">← Back to Home</a>
 </header>
-<div class="hero">
-<small>ANDYAR LEARNING ACADEMY</small>
-<h1>English Language</h1>
-<p>Build your English skills step by step. Learn grammar, vocabulary, reading, writing and communication.</p>
-</div>
-<main>
-<h2>📘 Learning Programs</h2>
+
+<section class="hero">
+<h1>English Learning</h1>
+<p>Learn English step by step. Improve your grammar, vocabulary, speaking, reading and writing with simple lessons and practical exercises.</p>
+</section>
+
+<main class="container">
+
+<h2 class="section-title">01. English Grammar</h2>
 <div class="grid">
-<div class="card"><div class="number">01</div><h3>Beginner English</h3><p>Start with the alphabet, simple words, basic sentences and everyday expressions.</p></div>
-<div class="card"><div class="number">02</div><h3>English Grammar</h3><p>Learn nouns, pronouns, verbs, tenses, sentence structure and grammar rules.</p></div>
-<div class="card"><div class="number">03</div><h3>Vocabulary</h3><p>Build your vocabulary with useful words, meanings and practical examples.</p></div>
-<div class="card"><div class="number">04</div><h3>Speaking Skills</h3><p>Practice everyday conversations, pronunciation and clear communication.</p></div>
-<div class="card"><div class="number">05</div><h3>Reading & Writing</h3><p>Improve reading comprehension, spelling, paragraphs and writing skills.</p></div>
-<div class="card"><div class="number">06</div><h3>Advanced English</h3><p>Develop more advanced grammar, vocabulary and communication skills.</p></div>
+<div class="card lesson">
+<h3>Subject Pronouns</h3>
+<p>Subject pronouns are words used instead of people's names.</p>
+<div class="example">
+<p>I = من</p><p>You = تو / شما</p><p>He = او (مذکر)</p><p>She = او (مونث)</p><p>It = آن</p><p>We = ما</p><p>They = آنها</p>
 </div>
-<div class="tip"><h3 style="color:#e9bd55">💡 Learning Tip</h3><p style="color:#c5d0e2">Practice a little every day. Consistency is one of the best ways to improve your English.</p></div>
+</div>
+<div class="card lesson">
+<h3>Verb To Be</h3>
+<p>The verb "to be" has three main forms in the present tense:</p>
+<div class="example">
+<p>I am a student.</p><p>He is my friend.</p><p>They are happy.</p>
+</div>
+<p class="small">Am: I | Is: He, She, It | Are: You, We, They</p>
+</div>
+<div class="card lesson">
+<h3>Present Simple</h3>
+<p>We use the present simple for habits and facts.</p>
+<div class="example">
+<p>I study English every day.</p><p>She plays football.</p><p>They live in Kabul.</p>
+</div>
+</div>
+<div class="card lesson">
+<h3>Present Continuous</h3>
+<p>We use it for actions happening now.</p>
+<div class="example">
+<p>I am reading a book.</p><p>He is playing football.</p><p>They are studying.</p>
+</div>
+</div>
+<div class="card lesson">
+<h3>Past Simple</h3>
+<p>We use it for completed actions in the past.</p>
+<div class="example">
+<p>I visited my friend yesterday.</p><p>She watched a movie.</p><p>We went to school.</p>
+</div>
+</div>
+<div class="card lesson">
+<h3>Future Simple</h3>
+<p>Use will + the base form of the verb.</p>
+<div class="example">
+<p>I will learn English.</p><p>She will come tomorrow.</p><p>They will help us.</p>
+</div>
+</div>
+</div>
+
+<h2 class="section-title">02. Vocabulary</h2>
+<div class="grid">
+<div class="card">
+<h3>Daily Words</h3>
+<div class="example">
+<p>Beautiful = زیبا</p><p>Important = مهم</p><p>Knowledge = دانش</p><p>Success = موفقیت</p><p>Improve = بهتر ساختن</p><p>Opportunity = فرصت</p><p>Confident = با اعتماد به نفس</p><p>Challenge = چالش</p>
+</div>
+</div>
+<div class="card">
+<h3>School Words</h3>
+<div class="example">
+<p>Teacher = معلم</p><p>Student = شاگرد</p><p>Lesson = درس</p><p>Subject = مضمون</p><p>Homework = کارخانگی</p><p>Examination = امتحان</p><p>Notebook = کتابچه</p><p>Knowledge = دانش</p>
+</div>
+</div>
+<div class="card">
+<h3>Daily Activities</h3>
+<div class="example">
+<p>Wake up = بیدار شدن</p><p>Eat = غذا خوردن</p><p>Study = درس خواندن</p><p>Work = کار کردن</p><p>Travel = سفر کردن</p><p>Sleep = خوابیدن</p><p>Practice = تمرین کردن</p><p>Learn = یاد گرفتن</p>
+</div>
+</div>
+</div>
+
+<h2 class="section-title">03. Speaking Practice</h2>
+<div class="grid">
+<div class="card">
+<h3>Introducing Yourself</h3>
+<div class="example">
+<p>Hello! My name is Ahmad.</p>
+<p>I am a student.</p>
+<p>I live in Afghanistan.</p>
+<p>I am learning English.</p>
+<p>My dream is to become successful.</p>
+</div>
+</div>
+<div class="card">
+<h3>Daily Conversation</h3>
+<div class="example">
+<p><b>A:</b> How are you?</p>
+<p><b>B:</b> I am fine, thank you.</p>
+<p><b>A:</b> What are you doing?</p>
+<p><b>B:</b> I am studying English.</p>
+<p><b>A:</b> That is great!</p>
+</div>
+</div>
+<div class="card">
+<h3>Useful Questions</h3>
+<div class="example">
+<p>What is your name?</p>
+<p>Where do you live?</p>
+<p>How old are you?</p>
+<p>What do you do?</p>
+<p>What is your favorite subject?</p>
+</div>
+</div>
+</div>
+
+<h2 class="section-title">04. Reading Practice</h2>
+<div class="card">
+<h3>The Power of Education</h3>
+<p>Education is one of the most important things in life. It gives people knowledge and helps them build a better future. A good student studies every day, asks questions and never stops learning. Success requires patience, effort and determination.</p>
+<div class="example">
+<p><b>Questions:</b></p>
+<p>1. What does education give people?</p>
+<p>2. What does a good student do?</p>
+<p>3. What does success require?</p>
+</div>
+</div>
+
+<h2 class="section-title">05. Writing Practice</h2>
+<div class="grid">
+<div class="card">
+<h3>Write About Yourself</h3>
+<p>Write five sentences about your name, school, family, hobbies and dreams.</p>
+<div class="example">
+<p>My name is ______.</p>
+<p>I am a student.</p>
+<p>I live in ______.</p>
+<p>My favorite subject is ______.</p>
+<p>My dream is ______.</p>
+</div>
+</div>
+<div class="card">
+<h3>Sentence Building</h3>
+<p>Use these words to make English sentences:</p>
+<div class="example">
+<p>1. Knowledge</p><p>2. Beautiful</p><p>3. Improve</p><p>4. Future</p><p>5. Success</p>
+</div>
+</div>
+</div>
+
+<h2 class="section-title">06. English Quiz</h2>
+<div class="card">
+<h3>Test Your Knowledge</h3>
+<p>1. Choose the correct sentence:</p>
+<label><input type="radio" name="q1" value="a"> He are a student.</label>
+<label><input type="radio" name="q1" value="b"> He is a student.</label>
+<label><input type="radio" name="q1" value="c"> He am a student.</label>
+
+<p>2. What is the past form of "go"?</p>
+<label><input type="radio" name="q2" value="a"> Goed</label>
+<label><input type="radio" name="q2" value="b"> Going</label>
+<label><input type="radio" name="q2" value="c"> Went</label>
+
+<p>3. Choose the correct pronoun: Sara is a girl. ___ is kind.</p>
+<label><input type="radio" name="q3" value="a"> He</label>
+<label><input type="radio" name="q3" value="b"> She</label>
+<label><input type="radio" name="q3" value="c"> They</label>
+
+<p>4. What is the meaning of "Knowledge"?</p>
+<label><input type="radio" name="q4" value="a"> دانش</label>
+<label><input type="radio" name="q4" value="b"> خانه</label>
+<label><input type="radio" name="q4" value="c"> غذا</label>
+
+<button onclick="checkQuiz()">Check My Answers</button>
+<p id="result" class="answer"></p>
+</div>
+
+<h2 class="section-title">07. Learning Tips</h2>
+<div class="grid">
+<div class="card"><h3>Read Every Day</h3><p>Read a short English text daily to improve your reading skills.</p></div>
+<div class="card"><h3>Learn New Words</h3><p>Learn five new words every day and use them in sentences.</p></div>
+<div class="card"><h3>Practice Speaking</h3><p>Speak English aloud and practice simple conversations.</p></div>
+<div class="card"><h3>Never Give Up</h3><p>Make small progress every day. Consistency is the key to learning.</p></div>
+</div>
+
 </main>
-<footer>© 2026 ANDYAR | Learn Today. Lead Tomorrow.</footer>
+
+<footer>
+<p>© 2026 ANDYAR | Learn Today, Lead Tomorrow</p>
+<p class="small">Education • Knowledge • Success</p>
+</footer>
+
+<script>
+function checkQuiz(){
+const answers={q1:"b",q2:"c",q3:"b",q4:"a"};
+let score=0;
+for(let q in answers){
+const selected=document.querySelector('input[name="'+q+'"]:checked');
+if(selected && selected.value===answers[q]) score++;
+}
+document.getElementById("result").textContent=
+"You got "+score+" out of 4 correct answers.";
+}
+</script>
 </body>
 </html>
