@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ثبت خدمات | ANDYAR FINDER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#081321;color:white;line-height:1.8}
+header{background:#101f34;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:bold;color:#e9bd57}
+nav a{color:white;text-decoration:none;margin:8px}
+.hero{text-align:center;padding:45px 15px}
+.hero h1{color:#f0c65a}
+.hero p{color:#c4cede}
+.container{max-width:750px;margin:20px auto;padding:25px}
+.form{background:#14243a;border:1px solid #304663;border-radius:15px;padding:28px}
+label{display:block;margin:15px 0 6px;color:#e9bd57}
+input,select,textarea{width:100%;padding:13px;border:1px solid #3b5270;border-radius:8px;background:#0b192b;color:white;font-family:inherit;font-size:14px}
+textarea{height:110px;resize:vertical}
+button{width:100%;padding:14px;background:#e9bd57;color:#101827;border:0;border-radius:8px;font-size:16px;font-weight:bold;margin-top:22px;cursor:pointer}
+.note{background:#203651;padding:12px;border-radius:8px;color:#d4dfed;font-size:13px;margin-top:18px}
+footer{text-align:center;padding:25px;background:#101f34;color:#aebbd0;margin-top:40px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ANDYAR FINDER</div>
+<nav>
+<a href="index.html">خانه</a>
+<a href="services.html">خدمات</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>خدمات خود را معرفی کنید</h1>
+<p>مشخصات خود را وارد کنید تا دیگران بتوانند خدمات شما را بشناسند.</p>
+</section>
+
+<main class="container">
+<form class="form" id="serviceForm">
+
+<label for="name">نام شما یا نام تجارت</label>
+<input id="name" required maxlength="70" placeholder="مثلاً احمد">
+
+<label for="title">عنوان خدمت</label>
+<input id="title" required maxlength="90" placeholder="مثلاً تعمیرات کمپیوتر">
+
+<label for="category">دسته‌بندی خدمت</label>
+<select id="category" required>
+<option value="">انتخاب کنید</option>
+<option>تعمیرات</option>
+<option>کمپیوتر و تکنالوژی</option>
+<option>طراحی و گرافیک</option>
+<option>آموزش</option>
+<option>ساختمان</option>
+<option>حمل و نقل</option>
+<option>سایر خدمات</option>
+</select>
+
+<label for="city">شهر</label>
+<select id="city" required>
+<option value="">انتخاب کنید</option>
+<option>کابل</option>
+<option>هرات</option>
+<option>مزار شریف</option>
+<option>قندهار</option>
+<option>جلال‌آباد</option>
+<option>غزنی</option>
+<option>شهر دیگر</option>
+</select>
+
+<label for="phone">شماره تماس</label>
+<input id="phone" type="tel" required maxlength="20" placeholder="شماره تماس">
+
+<label for="description">توضیحات خدمات</label>
+<textarea id="description" required maxlength="600" placeholder="درباره خدمات خود توضیح دهید..."></textarea>
+
+<button type="submit">ثبت اطلاعات</button>
+
+<div class="note">
+اطلاعات این فرم فعلاً فقط در همین مرورگر ذخیره می‌شود و هنوز برای عموم منتشر نمی‌شود.
+</div>
+
+</form>
+</main>
+
+<footer>© 2026 ANDYAR FINDER</footer>
+
+<script>
+document.getElementById("serviceForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const service={
+name:document.getElementById("name").value.trim(),
+title:document.getElementById("title").value.trim(),
+category:document.getElementById("category").value,
+city:document.getElementById("city").value,
+phone:document.getElementById("phone").value.trim(),
+description:document.getElementById("description").value.trim(),
+date:new Date().toISOString()
+};
+
+if(Object.values(service).some(value=>!value)){
+alert("لطفاً تمام بخش‌ها را تکمیل کنید.");
+return;
+}
+
+try{
+const saved=JSON.parse(localStorage.getItem("andyar_services")||"[]");
+saved.push(service);
+localStorage.setItem("andyar_services",JSON.stringify(saved));
+alert("اطلاعات در همین دستگاه ذخیره شد.");
+this.reset();
+}catch(error){
+alert("ذخیره اطلاعات انجام نشد.");
+}
+});
+</script>
+
+</body>
+</html>
