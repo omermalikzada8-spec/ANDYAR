@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آگهی‌های ثبت‌شده | ANDYAR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#081321;color:white;line-height:1.8}
+header{background:#101f34;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:bold;color:#e9bd57}
+nav a{color:white;text-decoration:none;margin:8px}
+.container{max-width:1100px;margin:auto;padding:45px 20px}
+h1,h2{color:#f0c65a;text-align:center}
+.subtitle{text-align:center;color:#c4cede;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:#14243a;border:1px solid #304663;border-radius:13px;padding:22px}
+.card h3{color:#f0c65a}
+.card p{color:#d0dbea;font-size:14px}
+.tag{display:inline-block;background:#203c5d;color:#f0c65a;padding:3px 12px;border-radius:15px;font-size:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.actions a,.actions button{padding:9px 14px;border:0;border-radius:7px;text-decoration:none;font-weight:bold;cursor:pointer}
+.contact{background:#e9bd57;color:#101827}
+.delete{background:#8f303b;color:white}
+.empty{text-align:center;background:#14243a;padding:35px;border-radius:12px;color:#c4cede}
+.main-btn{display:inline-block;background:#e9bd57;color:#101827;padding:11px 18px;border-radius:7px;text-decoration:none;font-weight:bold;margin-bottom:25px}
+footer{text-align:center;padding:25px;background:#101f34;color:#aebbd0;margin-top:40px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ANDYAR FINDER</div>
+<nav>
+<a href="index.html">خانه</a>
+<a href="services.html">خدمات</a>
+<a href="add-service.html">ثبت آگهی</a>
+</nav>
+</header>
+
+<main class="container">
+<h1>آگهی‌های ثبت‌شده</h1>
+<p class="subtitle">مدیریت خدماتی که در این مرورگر ثبت کرده‌اید.</p>
+
+<center>
+<a class="main-btn" href="add-service.html">ثبت آگهی جدید</a>
+</center>
+
+<div class="grid" id="serviceList"></div>
+<div class="empty" id="empty" style="display:none">
+هنوز هیچ آگهی ثبت نشده است.
+</div>
+</main>
+
+<footer>© 2026 ANDYAR FINDER</footer>
+
+<script>
+function loadServices(){
+const list=document.getElementById("serviceList");
+const empty=document.getElementById("empty");
+
+let services=[];
+
+try{
+services=JSON.parse(localStorage.getItem("andyar_services")||"[]");
+}catch(e){
+services=[];
+}
+
+list.innerHTML="";
+
+if(!services.length){
+empty.style.display="block";
+return;
+}
+
+empty.style.display="none";
+
+services.forEach((service,index)=>{
+const card=document.createElement("article");
+card.className="card";
+
+const tag=document.createElement("span");
+tag.className="tag";
+tag.textContent=service.category;
+
+const title=document.createElement("h3");
+title.textContent=service.title;
+
+const name=document.createElement("p");
+name.textContent="نام: "+service.name;
+
+const city=document.createElement("p");
+city.textContent="شهر: "+service.city;
+
+const description=document.createElement("p");
+description.textContent=service.description;
+
+const actions=document.createElement("div");
+actions.className="actions";
+
+const contact=document.createElement("a");
+contact.className="contact";
+contact.textContent="تماس";
+contact.href="tel:"+service.phone;
+
+const remove=document.createElement("button");
+remove.className="delete";
+remove.textContent="حذف آگهی";
+remove.onclick=()=>{
+if(confirm("این آگهی حذف شود؟")){
+const updated=JSON.parse(localStorage.getItem("andyar_services")||"[]");
+updated.splice(index,1);
+localStorage.setItem("andyar_services",JSON.stringify(updated));
+loadServices();
+}
+};
+
+actions.append(contact,remove);
+card.append(tag,title,name,city,description,actions);
+list.appendChild(card);
+});
+}
+
+loadServices();
+</script>
+
+</body>
+</html>
