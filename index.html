@@ -4,51 +4,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANDYAR | Online Learning</title>
+<title>ANDYAR | Learn Beyond Limits</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,Tahoma,sans-serif;background:#f6f9ff;color:#172b4d;line-height:1.8}
-header{background:white;padding:16px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;box-shadow:0 3px 20px #142c4b12;position:sticky;top:0;z-index:10}
-.logo{font-size:29px;font-weight:900;color:#1264d8}
-nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-nav a{text-decoration:none;color:#344761;font-weight:bold;font-size:14px}
-nav a:hover{color:#1264d8}
-select{padding:10px;border:1px solid #d9e5f5;border-radius:9px;background:white;color:#1264d8;font-weight:bold;cursor:pointer}
-.hero{background:linear-gradient(135deg,#102b55,#1264c5);color:white;text-align:center;padding:100px 7%}
-.hero h1{font-size:clamp(30px,5vw,47px);margin-bottom:20px}
-.hero p{color:#dceaff;max-width:700px;margin:auto}
-.btn{display:inline-block;background:white;color:#1259b5;padding:13px 28px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:27px}
-section{padding:75px 7%}
-.section-title{text-align:center;margin-bottom:38px}
-.section-title h2{font-size:29px;color:#142e55}
-.section-title p{color:#78879b;margin-top:8px}
-.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:23px}
-.course{display:block;background:white;padding:30px 20px;border-radius:17px;text-align:center;border:1px solid #e8eff8;box-shadow:0 7px 25px #193b6610;transition:.3s;text-decoration:none;color:inherit}
-.course:hover{transform:translateY(-7px);box-shadow:0 14px 30px #193b6620}
-.icon{font-size:43px;margin-bottom:12px}
-.course h3{margin-bottom:10px;color:#19375f}
-.course p{color:#7a899e;font-size:14px}
-.about{background:#eaf3ff;text-align:center}
-.about p{max-width:750px;margin:auto;color:#526984}
-footer{background:#102748;color:white;text-align:center;padding:35px 15px}
-footer h2{color:#68b4ff}
-footer p{color:#c2d1e5;font-size:13px;margin-top:8px}
-@media(max-width:650px){
-header{justify-content:center}
-nav{justify-content:center;gap:13px}
-.hero{padding:70px 6%}
-section{padding:60px 6%}
-}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#e9bd55;--blue:#087cf0;--dark:#070b16;--navy:#101a31}
+body{font-family:Arial,Tahoma,sans-serif;background:var(--dark);color:#fff;line-height:1.8}
+header{display:flex;justify-content:space-between;align-items:center;padding:17px 7%;background:#080d1b;border-bottom:1px solid #d5a83c55;position:sticky;top:0;z-index:20;flex-wrap:wrap;gap:15px}
+.logo{font-size:30px;font-weight:900;letter-spacing:2px;color:var(--gold)}
+.logo span{color:#fff}
+nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav a{color:#eee;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:var(--gold)}
+select{background:#111b30;color:var(--gold);border:1px solid #b68b36;border-radius:8px;padding:9px}
+.hero{min-height:570px;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 7%;background:radial-gradient(ellipse at 50% 10%,#124a83 0%,#101a31 38%,#070b16 78%);position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #e9bd5525;border-radius:50%;width:430px;height:430px}
+.hero:after{width:600px;height:600px}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.tag{display:inline-block;color:var(--gold);border:1px solid #d7ad4d77;padding:6px 17px;border-radius:30px;font-size:12px;letter-spacing:2px;margin-bottom:22px}
+.hero h1{font-size:clamp(35px,6vw,64px);line-height:1.2;margin-bottom:22px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#c5d0e2;max-width:680px;margin:auto;font-size:17px}
+.btn{display:inline-block;margin-top:30px;padding:13px 30px;background:linear-gradient(120deg,#f4d47d,#c18a22);color:#10131b;text-decoration:none;font-weight:900;border-radius:8px;box-shadow:0 7px 25px #d9a83b30}
+.btn:hover{transform:translateY(-3px)}
+section{padding:85px 7%}
+.section-title{text-align:center;margin-bottom:42px}
+.section-title small{color:var(--gold);letter-spacing:3px;font-weight:bold}
+.section-title h2{font-size:clamp(27px,4vw,39px);margin:8px 0;color:white}
+.section-title p{color:#aebbd0}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:23px}
+.course{display:block;text-decoration:none;color:white;background:linear-gradient(145deg,#172541,#0d1425);border:1px solid #d8ae4b35;border-radius:16px;padding:30px 23px;transition:.3s;position:relative;overflow:hidden}
+.course:before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#087cf0,#e9bd55)}
+.course:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 14px 35px #0008}
+.icon{width:65px;height:65px;border-radius:15px;background:#087cf022;border:1px solid #087cf066;display:grid;place-items:center;font-size:31px;margin-bottom:20px}
+.course h3{font-size:20px;margin-bottom:9px;color:var(--gold)}
+.course p{font-size:14px;color:#b5c1d4}
+.more{display:inline-block;margin-top:18px;color:#65aaff;font-size:13px;font-weight:bold}
+.about{background:linear-gradient(120deg,#101b32,#080d19);text-align:center;border-top:1px solid #d8ae4b33;border-bottom:1px solid #d8ae4b33}
+.about p{max-width:760px;margin:auto;color:#c2ccdb;font-size:16px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:40px}
+.feature{padding:22px;background:#ffffff08;border:1px solid #ffffff12;border-radius:12px}
+.feature strong{display:block;color:var(--gold);font-size:18px}
+.feature span{font-size:13px;color:#b7c4d8}
+footer{text-align:center;padding:45px 15px;background:#050811}
+footer .logo{margin-bottom:10px}
+footer p{color:#8f9cb2;font-size:13px}
+@media(max-width:650px){header{justify-content:center}nav{justify-content:center;gap:13px}.hero{min-height:490px;padding:70px 6%}section{padding:65px 6%}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">ANDYAR.</div>
+<div class="logo">AND<span>YAR</span><span style="color:#e9bd55">.</span></div>
 <nav>
 <a href="#home" data-i="home">Home</a>
 <a href="#courses" data-i="courses">Courses</a>
-<a href="#about" data-i="about">About Us</a>
-<select id="language" aria-label="Select language">
+<a href="#about" data-i="about">About</a>
+<select id="language" aria-label="Language">
 <option value="en">🇬🇧 English</option>
 <option value="fa">🇦🇫 دری</option>
 <option value="ps">🇦🇫 پښتو</option>
@@ -57,118 +67,131 @@ section{padding:60px 6%}
 </header>
 
 <div class="hero" id="home">
-<h1 data-i="heroTitle">Learn Today, Lead Tomorrow</h1>
-<p data-i="heroText">Discover new skills, improve your knowledge and build a brighter future with ANDYAR.</p>
-<a href="#courses" class="btn" data-i="heroBtn">Explore Courses</a>
+<div class="hero-content">
+<div class="tag" data-i="tag">WELCOME TO ANDYAR</div>
+<h1 data-i="heroTitle">Your Future Begins <span>With Learning.</span></h1>
+<p data-i="heroText">Discover your potential, develop valuable skills and create new opportunities for your future.</p>
+<a href="#courses" class="btn" data-i="heroBtn">EXPLORE COURSES →</a>
+</div>
 </div>
 
 <section id="courses">
 <div class="section-title">
-<h2 data-i="courseTitle">Our Learning Programs</h2>
-<p data-i="courseText">Choose your favorite subject and start learning.</p>
+<small data-i="small">LEARN • GROW • SUCCEED</small>
+<h2 data-i="courseTitle">Explore Our Courses</h2>
+<p data-i="courseText">Choose a subject and start building your future today.</p>
 </div>
-
 <div class="courses">
 <a class="course" href="english.html">
-<div class="icon">🇬🇧</div>
-<h3 data-i="english">English Language</h3>
-<p data-i="englishText">Grammar, vocabulary and communication skills.</p>
+<div class="icon">🌐</div><h3 data-i="english">English Language</h3>
+<p data-i="englishText">Grammar, vocabulary and communication skills.</p><span class="more" data-i="more">Explore Course →</span>
 </a>
-
 <a class="course" href="computer.html">
-<div class="icon">💻</div>
-<h3 data-i="computer">Computer Skills</h3>
-<p data-i="computerText">Learn essential computer skills.</p>
+<div class="icon">💻</div><h3 data-i="computer">Computer Skills</h3>
+<p data-i="computerText">Learn essential computer skills.</p><span class="more" data-i="more">Explore Course →</span>
 </a>
-
 <a class="course" href="programming.html">
-<div class="icon">👨‍💻</div>
-<h3 data-i="coding">Programming</h3>
-<p data-i="codingText">Explore HTML, CSS and JavaScript.</p>
+<div class="icon">👨‍💻</div><h3 data-i="coding">Programming</h3>
+<p data-i="codingText">Explore HTML, CSS and JavaScript.</p><span class="more" data-i="more">Explore Course →</span>
 </a>
-
 <a class="course" href="graphic.html">
-<div class="icon">🎨</div>
-<h3 data-i="design">Graphic Design</h3>
-<p data-i="designText">Learn creativity and digital design.</p>
+<div class="icon">🎨</div><h3 data-i="design">Graphic Design</h3>
+<p data-i="designText">Learn creativity and digital design.</p><span class="more" data-i="more">Explore Course →</span>
 </a>
-
 <a class="course" href="photoshop.html">
-<div class="icon">🖌️</div>
-<h3 data-i="photoshop">Photoshop</h3>
-<p data-i="photoshopText">Edit photos and create designs.</p>
+<div class="icon">🖌️</div><h3 data-i="photoshop">Photoshop</h3>
+<p data-i="photoshopText">Edit photos and create designs.</p><span class="more" data-i="more">Explore Course →</span>
 </a>
-
 <a class="course" href="skills.html">
-<div class="icon">📚</div>
-<h3 data-i="other">Other Skills</h3>
-<p data-i="otherText">Discover new skills and opportunities.</p>
+<div class="icon">📚</div><h3 data-i="other">Other Skills</h3>
+<p data-i="otherText">Discover new skills and opportunities.</p><span class="more" data-i="more">Explore Course →</span>
 </a>
 </div>
 </section>
 
 <section class="about" id="about">
 <div class="section-title">
-<h2 data-i="aboutTitle">About ANDYAR</h2>
+<small data-i="aboutSmall">OUR MISSION</small>
+<h2 data-i="aboutTitle">Knowledge Creates Opportunity</h2>
 </div>
-<p data-i="aboutText">Our mission is to make learning accessible to everyone. Learn new skills and prepare for a brighter future.</p>
+<p data-i="aboutText">ANDYAR is a learning platform designed to help everyone discover knowledge, develop practical skills and build a brighter future.</p>
+<div class="features">
+<div class="feature"><strong>01</strong><span data-i="f1">Learn New Skills</span></div>
+<div class="feature"><strong>02</strong><span data-i="f2">Grow Your Knowledge</span></div>
+<div class="feature"><strong>03</strong><span data-i="f3">Build Your Future</span></div>
+</div>
 </section>
 
 <footer>
-<h2>ANDYAR.</h2>
-<p data-i="footerText">Learn, Grow and Build Your Future.</p>
-<p>© 2026 ANDYAR - All Rights Reserved</p>
+<div class="logo">AND<span>YAR</span>.</div>
+<p data-i="footer">Learn Today. Lead Tomorrow.</p>
+<p>© 2026 ANDYAR. All Rights Reserved.</p>
 </footer>
 
 <script>
-const translations = {
+const translations={
 en:{
-home:"Home",courses:"Courses",about:"About Us",
-heroTitle:"Learn Today, Lead Tomorrow",
-heroText:"Discover new skills, improve your knowledge and build a brighter future with ANDYAR.",
-heroBtn:"Explore Courses",courseTitle:"Our Learning Programs",
-courseText:"Choose your favorite subject and start learning.",
+home:"Home",courses:"Courses",about:"About",
+tag:"WELCOME TO ANDYAR",
+heroTitle:"Your Future Begins With Learning.",
+heroText:"Discover your potential, develop valuable skills and create new opportunities for your future.",
+heroBtn:"EXPLORE COURSES →",
+small:"LEARN • GROW • SUCCEED",
+courseTitle:"Explore Our Courses",
+courseText:"Choose a subject and start building your future today.",
 english:"English Language",englishText:"Grammar, vocabulary and communication skills.",
 computer:"Computer Skills",computerText:"Learn essential computer skills.",
 coding:"Programming",codingText:"Explore HTML, CSS and JavaScript.",
 design:"Graphic Design",designText:"Learn creativity and digital design.",
 photoshop:"Photoshop",photoshopText:"Edit photos and create designs.",
 other:"Other Skills",otherText:"Discover new skills and opportunities.",
-aboutTitle:"About ANDYAR",
-aboutText:"Our mission is to make learning accessible to everyone. Learn new skills and prepare for a brighter future.",
-footerText:"Learn, Grow and Build Your Future."
+more:"Explore Course →",
+aboutSmall:"OUR MISSION",aboutTitle:"Knowledge Creates Opportunity",
+aboutText:"ANDYAR is a learning platform designed to help everyone discover knowledge, develop practical skills and build a brighter future.",
+f1:"Learn New Skills",f2:"Grow Your Knowledge",f3:"Build Your Future",
+footer:"Learn Today. Lead Tomorrow."
 },
 fa:{
 home:"خانه",courses:"دوره‌ها",about:"درباره ما",
-heroTitle:"امروز یاد بگیر، فردا پیشرو باش",
-heroText:"با ANDYAR مهارت‌های جدید بیاموزید، دانش خود را افزایش دهید و آینده‌ای روشن بسازید.",
-heroBtn:"مشاهده دوره‌ها",courseTitle:"برنامه‌های آموزشی ما",
-courseText:"موضوع مورد علاقه خود را انتخاب کنید و یادگیری را آغاز کنید.",
+tag:"به اندیار خوش آمدید",
+heroTitle:"آینده تو با یادگیری آغاز می‌شود.",
+heroText:"استعدادهای خود را کشف کن، مهارت‌های ارزشمند بیاموز و فرصت‌های تازه برای آینده‌ات بساز.",
+heroBtn:"مشاهده دوره‌ها ←",
+small:"یاد بگیر • رشد کن • موفق شو",
+courseTitle:"دوره‌های آموزشی ما",
+courseText:"یک موضوع را انتخاب کن و ساختن آینده‌ات را آغاز کن.",
 english:"زبان انگلیسی",englishText:"گرامر، لغات و مهارت‌های مکالمه.",
-computer:"مهارت‌های کمپیوتر",computerText:"مهارت‌های ضروری کمپیوتر را بیاموزید.",
-coding:"برنامه‌نویسی",codingText:"با HTML، CSS و JavaScript آشنا شوید.",
-design:"گرافیک دیزاین",designText:"خلاقیت و طراحی دیجیتال را بیاموزید.",
-photoshop:"فتوشاپ",photoshopText:"عکس‌ها را ویرایش و طرح‌های زیبا بسازید.",
-other:"مهارت‌های دیگر",otherText:"مهارت‌ها و فرصت‌های جدید را کشف کنید.",
-aboutTitle:"درباره ANDYAR",
-aboutText:"هدف ما فراهم کردن فرصت یادگیری برای همه است. مهارت‌های جدید بیاموزید و برای آینده‌ای روشن آماده شوید.",
-footerText:"یاد بگیر، رشد کن و آینده‌ات را بساز."
+computer:"مهارت‌های کمپیوتر",computerText:"مهارت‌های ضروری کمپیوتر را بیاموز.",
+coding:"برنامه‌نویسی",codingText:"با HTML، CSS و JavaScript آشنا شو.",
+design:"گرافیک دیزاین",designText:"خلاقیت و طراحی دیجیتال را بیاموز.",
+photoshop:"فتوشاپ",photoshopText:"عکس‌ها را ویرایش و طرح‌های زیبا بساز.",
+other:"مهارت‌های دیگر",otherText:"مهارت‌ها و فرصت‌های جدید را کشف کن.",
+more:"مشاهده دوره ←",
+aboutSmall:"هدف ما",aboutTitle:"دانش، فرصت می‌آفریند",
+aboutText:"اندیار یک پلتفرم آموزشی است که به همه کمک می‌کند دانش خود را افزایش دهند، مهارت‌های عملی بیاموزند و آینده روشن‌تری بسازند.",
+f1:"یادگیری مهارت‌های جدید",f2:"افزایش دانش",f3:"ساختن آینده",
+footer:"امروز یاد بگیر، فردا پیشرو باش."
 },
 ps:{
 home:"کور",courses:"کورسونه",about:"زموږ په اړه",
-heroTitle:"نن زده کړه، سبا مخکښ شه",
-heroText:"د ANDYAR له لارې نوي مهارتونه زده کړئ، خپله پوهه زیاته کړئ او روښانه راتلونکی جوړ کړئ.",
-heroBtn:"کورسونه وګورئ",courseTitle:"زموږ ښوونیز پروګرامونه",
-courseText:"خپله خوښه موضوع وټاکئ او زده کړه پیل کړئ.",
+tag:"ANDYAR ته ښه راغلاست",
+heroTitle:"ستاسو راتلونکی له زده کړې پیلېږي.",
+heroText:"خپل استعدادونه ومومئ، ارزښتناک مهارتونه زده کړئ او د خپل راتلونکي لپاره نوي فرصتونه جوړ کړئ.",
+heroBtn:"کورسونه وګورئ ←",
+small:"زده کړه • پرمختګ • بریا",
+courseTitle:"زموږ ښوونیز کورسونه",
+courseText:"یوه موضوع وټاکئ او خپل راتلونکی جوړول پیل کړئ.",
 english:"انګلیسي ژبه",englishText:"ګرامر، لغتونه او د خبرو اترو مهارتونه.",
 computer:"د کمپیوټر مهارتونه",computerText:"د کمپیوټر اړین مهارتونه زده کړئ.",
 coding:"پروګرام جوړونه",codingText:"HTML، CSS او JavaScript زده کړئ.",
 design:"ګرافیک ډیزاین",designText:"خلاقیت او ډیجیټل ډیزاین زده کړئ.",
-photoshop:"فوتوشاپ",photoshopText:"انځورونه سم کړئ او ډیزاینونه جوړ کړئ.",
+photoshop:"فوتوشاپ",photoshopText:"انځورونه سم کړئ او ښکلي ډیزاینونه جوړ کړئ.",
 other:"نور مهارتونه",otherText:"نوي مهارتونه او فرصتونه ومومئ.",
-aboutTitle:"د ANDYAR په اړه",
-aboutText:"زموږ موخه ټولو ته د زده کړې فرصت برابرول دي. نوي مهارتونه زده کړئ او روښانه راتلونکي ته چمتو شئ.",
-footerText:"زده کړه، پرمختګ وکړه او خپل راتلونکی جوړ کړه."
+more:"کورس وګورئ ←",
+aboutSmall:"زموږ موخه",aboutTitle:"پوهه فرصتونه رامنځته کوي",
+aboutText:"ANDYAR یو ښوونیز پلیټفارم دی چې له ټولو سره د پوهې او عملي مهارتونو په زده کړه او د روښانه راتلونکي په جوړولو کې مرسته کوي.",
+f1:"نوي مهارتونه زده کړئ",f2:"خپله پوهه زیاته کړئ",f3:"خپل راتلونکی جوړ کړئ",
+footer:"نن زده کړه، سبا مخکښ شه."
 }
 };
 
@@ -180,9 +203,7 @@ if(t[key]) el.textContent=t[key];
 });
 document.documentElement.lang=lang;
 document.documentElement.dir=lang==="en"?"ltr":"rtl";
-document.title=lang==="en"?"ANDYAR | Online Learning":lang==="fa"?"ANDYAR | آموزش آنلاین":"ANDYAR | آنلاین زده کړه";
 }
-
 document.getElementById("language").addEventListener("change",function(){
 setLanguage(this.value);
 });
