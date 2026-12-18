@@ -3,281 +3,416 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ANDYAR | English Academy</title>
-<link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--gold:#e9bd61;--blue:#5aa9ff;--dark:#071321;--panel:#11243a;--muted:#b3c0d0}
-body{font-family:Inter,Arial,sans-serif;background:var(--dark);color:#f7f9fc;line-height:1.7}
+:root{
+  --bg:#07111f;--panel:#101f32;--panel2:#142941;
+  --blue:#2588ff;--gold:#e8bd65;--white:#f4f7fb;
+  --muted:#a9b8ca;--line:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.6;
+}
 a{text-decoration:none;color:inherit}
-nav{height:72px;padding:0 7%;background:#091626;border-bottom:1px solid #293d54;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-.logo{font-size:25px;font-weight:800;letter-spacing:3px;color:var(--gold)}
-.logo span{color:white}
-.navlinks{display:flex;gap:22px;font-size:13px}
+header{
+  position:sticky;top:0;z-index:10;background:rgba(7,17,31,.94);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:1200px;margin:auto;padding:15px 22px;
+  display:flex;justify-content:space-between;align-items:center;gap:15px;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:22px;flex-wrap:wrap}
+.navlinks a{font-size:14px;color:var(--muted)}
 .navlinks a:hover{color:var(--gold)}
-.hero{min-height:570px;display:flex;align-items:center;padding:70px 9%;background:linear-gradient(90deg,#06111ff2,#071321b8,#07132140),url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1900&q=85') center/cover}
-.hero-content{max-width:680px}
-.eyebrow{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:3px}
-h1{font-size:clamp(42px,6vw,76px);line-height:1.12;margin:22px 0}
+.hero{
+  min-height:490px;display:flex;align-items:center;
+  background:linear-gradient(90deg,rgba(5,14,27,.96),rgba(5,14,27,.72),rgba(5,14,27,.25)),
+  url("https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-inner{max-width:1200px;width:100%;margin:auto;padding:75px 22px}
+.tag{
+  display:inline-block;color:var(--gold);border:1px solid rgba(232,189,101,.45);
+  padding:6px 13px;border-radius:30px;font-size:12px;letter-spacing:2px;
+}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.08;margin:20px 0}
 h1 span{color:var(--gold)}
-.hero p{font-size:17px;color:#d6e0ed;max-width:580px}
-.btn{display:inline-block;background:var(--gold);color:#101827;padding:13px 22px;border-radius:6px;font-weight:800;font-size:13px;margin-top:24px}
-.btn:hover{filter:brightness(1.1)}
-.stats{display:flex;gap:35px;margin-top:42px;flex-wrap:wrap}
-.stats strong{display:block;color:var(--gold);font-size:23px}
-.stats small{color:#c1ccda}
-.section{max-width:1200px;margin:auto;padding:75px 24px}
-.section-head{margin-bottom:28px}
-.kicker{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:800}
-h2{font-size:clamp(27px,4vw,38px);margin-top:7px}
-.subtitle{color:var(--muted);font-size:14px;margin-top:7px}
-.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
-.level{background:linear-gradient(140deg,#193552,#0e1d30);border:1px solid #344e68;border-radius:12px;padding:20px}
-.level b{font-size:30px;color:var(--gold)}
-.level h3{font-size:15px}
-.level p{font-size:12px;color:var(--muted)}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
-.skill{border-radius:13px;overflow:hidden;background:#11243a;border:1px solid #2a4059;transition:.25s}
-.skill:hover{transform:translateY(-5px);border-color:var(--gold)}
-.skill img{width:100%;height:190px;object-fit:cover;display:block}
-.skill-body{padding:20px}
-.skill-body h3{color:var(--gold);font-size:19px}
-.skill-body p{color:#c3cedc;font-size:13px;margin:7px 0 13px}
-.skill-body a{color:var(--blue);font-size:13px;font-weight:700}
-.lesson-area{background:#0c1b2c;border-top:1px solid #263e56;border-bottom:1px solid #263e56}
-.lesson-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.lesson{padding:22px;background:#142940;border:1px solid #304a65;border-radius:11px}
-.tag{color:var(--gold);font-size:10px;letter-spacing:1px}
-.lesson h3{margin:8px 0}
-.lesson p{font-size:13px;color:var(--muted)}
-.lesson button{margin-top:15px;padding:9px 14px;background:#244564;color:white;border:0;border-radius:5px}
-.progress{padding:25px;border:1px solid #3b5875;border-radius:12px;background:linear-gradient(110deg,#183a59,#11243a)}
-.progressline{height:9px;background:#071321;border-radius:20px;margin-top:12px;overflow:hidden}
-.progressfill{height:100%;width:0;background:linear-gradient(90deg,#5aa9ff,#e9bd61)}
-.quiz{max-width:750px;background:#11243a;border:1px solid #334d68;padding:25px;border-radius:12px}
-.question{padding:15px 0;border-bottom:1px solid #34475c}
-.question label{display:block;background:#1a3048;padding:8px 10px;border-radius:5px;margin-top:7px;font-size:14px;cursor:pointer}
-.question input{accent-color:var(--gold);margin-right:8px}
-#result{color:var(--gold);margin-top:15px;font-weight:700}
-.cta{text-align:center;padding:85px 20px;background:linear-gradient(#071321c9,#071321e8),url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=85') center/cover}
-footer{padding:30px 8%;background:#040b13;color:#aab9cb;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
-footer strong{font-size:20px;color:var(--gold)}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:center;justify-content:center;padding:20px}
-.modal.show{display:flex}
-.modal-box{max-width:620px;width:100%;max-height:85vh;overflow:auto;background:#12263c;border:1px solid #637d97;border-radius:12px;padding:27px}
-.modal-box h2{color:var(--gold);margin:15px 0}
-.modal-box p{margin:10px 0;color:#e0e8f1}
-.close{float:right;background:#29435f;color:white;border:0;padding:7px 12px;border-radius:5px}
-@media(max-width:700px){nav{padding:0 5%}.navlinks{gap:11px;font-size:11px}.hero{padding:60px 7%;min-height:540px}.section{padding:55px 18px}.stats{gap:20px}}
+.hero p{max-width:590px;color:#d1dbea;font-size:17px}
+.btn{
+  display:inline-block;margin-top:18px;padding:12px 23px;border-radius:8px;
+  background:var(--blue);color:white;font-weight:bold;border:0;cursor:pointer;
+}
+.btn:hover{filter:brightness(1.13)}
+.btn.gold{background:var(--gold);color:#172235}
+section{max-width:1200px;margin:auto;padding:65px 22px}
+.section-head{text-align:center;margin-bottom:30px}
+.section-head small{color:var(--gold);letter-spacing:3px;font-weight:bold}
+.section-head h2{font-size:34px;margin:8px 0}
+.section-head p{color:var(--muted);margin:0}
+.levels{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.level{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:18px 8px;text-align:center;
+}
+.level strong{display:block;color:var(--gold);font-size:24px}
+.level span{font-size:12px;color:var(--muted)}
+.skills{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+}
+.skill{
+  overflow:hidden;background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;transition:.25s;
+}
+.skill:hover{transform:translateY(-6px);border-color:var(--blue)}
+.skill-img{height:205px;position:relative;background:#172b43;overflow:hidden}
+.skill-img img{width:100%;height:100%;object-fit:cover;display:block}
+.skill-img:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(7,17,31,.65),transparent 65%);
+  pointer-events:none;
+}
+.skill-content{padding:20px}
+.skill-content small{color:var(--gold);font-weight:bold;letter-spacing:1px}
+.skill-content h3{font-size:23px;margin:5px 0}
+.skill-content p{color:var(--muted);font-size:14px;min-height:48px}
+.skill-content button{
+  background:transparent;color:var(--gold);border:1px solid var(--gold);
+  border-radius:7px;padding:9px 15px;cursor:pointer;font-weight:bold;
+}
+.skill-content button:hover{background:var(--gold);color:#111}
+.progress-box,.quiz-box{
+  background:linear-gradient(135deg,#10243b,#0c192a);
+  border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:25px;
+}
+.progress-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.progress-track{height:11px;background:#26394e;border-radius:20px;overflow:hidden;margin-top:15px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--gold));transition:.4s}
+.quiz-box{text-align:center}
+.quiz-box h3{font-size:25px;margin-top:0}
+#question{font-size:18px}
+.answers{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.answers button{
+  background:var(--panel2);color:white;border:1px solid var(--line);
+  padding:11px 18px;border-radius:8px;cursor:pointer;
+}
+.answers button:hover{border-color:var(--gold)}
+#quizResult{color:var(--gold);font-weight:bold;min-height:25px}
+footer{border-top:1px solid var(--line);padding:35px 20px;text-align:center;color:var(--muted)}
+footer strong{color:var(--gold);font-size:21px}
+.modal{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);
+  z-index:30;align-items:center;justify-content:center;padding:18px;
+}
+.modal-box{
+  width:min(600px,100%);max-height:85vh;overflow:auto;
+  background:#102139;border:1px solid var(--line);border-radius:15px;padding:25px;
+}
+.modal-box h2{color:var(--gold);margin-top:0}
+.close{float:right;background:#263b55;color:white;border:0;border-radius:6px;padding:7px 12px;cursor:pointer}
+.lesson-list li{margin:12px 0;color:#d6e0ed}
+@media(max-width:850px){
+ .skills{grid-template-columns:repeat(2,1fr)}
+ .levels{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:560px){
+ .nav{align-items:flex-start;flex-direction:column}
+ .navlinks{gap:13px}
+ .skills{grid-template-columns:1fr}
+ .hero{min-height:420px}
+ section{padding:48px 16px}
+}
 </style>
 </head>
 <body>
 
-<nav>
-<a href="index.html" class="logo">AND<span>YAR</span></a>
-<div class="navlinks">
-<a href="#levels">Levels</a>
-<a href="#skills">Skills</a>
-<a href="#lessons">Lessons</a>
-<a href="#quiz">Quiz</a>
-<a href="index.html">Home</a>
-</div>
-</nav>
-
-<header class="hero">
-<div class="hero-content">
-<div class="eyebrow">ANDYAR INTERNATIONAL ENGLISH ACADEMY</div>
-<h1>Master English.<br>Build Your <span>Future.</span></h1>
-<p>Discover a smarter way to learn English. Develop your language skills through structured lessons, practical training and interactive exercises.</p>
-<a class="btn" href="#skills">EXPLORE ALL COURSES →</a>
-<div class="stats">
-<div><strong>6 Levels</strong><small>Beginner to Proficiency</small></div>
-<div><strong>6 Skills</strong><small>Complete English Training</small></div>
-<div><strong>24/7</strong><small>Learn at Your Pace</small></div>
-</div>
-</div>
+<header>
+  <nav class="nav">
+    <a class="logo" href="index.html">AND<span>YAR</span></a>
+    <div class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="#levels">Levels</a>
+      <a href="#skills">Courses</a>
+      <a href="#progress">My Progress</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+  </nav>
 </header>
 
-<section class="section" id="levels">
-<div class="section-head">
-<div class="kicker">YOUR LEARNING JOURNEY</div>
-<h2>International English Levels</h2>
-<p class="subtitle">A structured pathway based on the CEFR framework.</p>
+<div class="hero">
+  <div class="hero-inner">
+    <span class="tag">ANDYAR ENGLISH ACADEMY</span>
+    <h1>Build Your English.<br><span>Build Your Future.</span></h1>
+    <p>Improve your English step by step with practical lessons in grammar, vocabulary, reading, listening, speaking and writing.</p>
+    <a class="btn gold" href="#skills">Explore Lessons</a>
+  </div>
 </div>
-<div class="levels">
-<div class="level"><b>A1</b><h3>Beginner</h3><p>Basic words and simple expressions.</p></div>
-<div class="level"><b>A2</b><h3>Elementary</h3><p>Everyday conversations and situations.</p></div>
-<div class="level"><b>B1</b><h3>Intermediate</h3><p>Communicate about familiar topics.</p></div>
-<div class="level"><b>B2</b><h3>Upper Intermediate</h3><p>Express ideas clearly and confidently.</p></div>
-<div class="level"><b>C1</b><h3>Advanced</h3><p>Understand complex English.</p></div>
-<div class="level"><b>C2</b><h3>Proficiency</h3><p>Use English with precision and fluency.</p></div>
-</div>
+
+<section id="levels">
+  <div class="section-head">
+    <small>YOUR LEARNING JOURNEY</small>
+    <h2>English Levels</h2>
+    <p>Start from your level and keep improving.</p>
+  </div>
+  <div class="levels">
+    <div class="level"><strong>A1</strong><span>Beginner</span></div>
+    <div class="level"><strong>A2</strong><span>Elementary</span></div>
+    <div class="level"><strong>B1</strong><span>Intermediate</span></div>
+    <div class="level"><strong>B2</strong><span>Upper Intermediate</span></div>
+    <div class="level"><strong>C1</strong><span>Advanced</span></div>
+    <div class="level"><strong>C2</strong><span>Proficiency</span></div>
+  </div>
 </section>
 
-<section class="section" id="skills">
-<div class="section-head">
-<div class="kicker">EXPLORE YOUR LANGUAGE SKILLS</div>
-<h2>Learn Every Part of English</h2>
-<p class="subtitle">Each subject has its own learning environment.</p>
-</div>
-<div class="skills">
+<section id="skills">
+  <div class="section-head">
+    <small>MASTER EVERY SKILL</small>
+    <h2>Explore English Skills</h2>
+    <p>Six important areas to help you become confident in English.</p>
+  </div>
 
-<article class="skill">
-<img src="https://images.unsplash.com/photo-1455390582262-044c503614b8?auto=format&fit=crop&w=900&q=85" alt="Grammar books and writing">
-<div class="skill-body"><h3>Grammar</h3><p>Master sentence structures, tenses, verbs and the rules that make English clear.</p><a href="#lessons">Explore Grammar →</a></div>
-</article>
+  <div class="skills">
 
-<article class="skill">
-<img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85" alt="Vocabulary books">
-<div class="skill-body"><h3>Vocabulary</h3><p>Build a powerful vocabulary with useful words, meanings and example sentences.</p><a href="#lessons">Explore Vocabulary →</a></div>
-</article>
+    <article class="skill">
+      <div class="skill-img">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85"
+        alt="Grammar books and classroom"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80'">
+      </div>
+      <div class="skill-content">
+        <small>01 / LANGUAGE RULES</small>
+        <h3>Grammar</h3>
+        <p>Learn sentence structure, tenses, verbs and the rules of English.</p>
+        <button onclick="openLesson('Grammar')">Explore Grammar →</button>
+      </div>
+    </article>
 
-<article class="skill">
-<img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=85" alt="Reading books">
-<div class="skill-body"><h3>Reading</h3><p>Improve comprehension through stories, articles and informative reading passages.</p><a href="#lessons">Explore Reading →</a></div>
-</article>
+    <article class="skill">
+      <div class="skill-img">
+        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85"
+        alt="Vocabulary books and dictionary"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=900&q=80'">
+      </div>
+      <div class="skill-content">
+        <small>02 / WORD POWER</small>
+        <h3>Vocabulary</h3>
+        <p>Discover useful words, meanings, examples and everyday expressions.</p>
+        <button onclick="openLesson('Vocabulary')">Explore Vocabulary →</button>
+      </div>
+    </article>
 
-<article class="skill">
-<img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=85" alt="Headphones for listening">
-<div class="skill-body"><h3>Listening</h3><p>Develop listening comprehension and learn to understand spoken English.</p><a href="#lessons">Explore Listening →</a></div>
-</article>
+    <article class="skill">
+      <div class="skill-img">
+        <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=85"
+        alt="Open book for reading practice"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80'">
+      </div>
+      <div class="skill-content">
+        <small>03 / UNDERSTANDING TEXT</small>
+        <h3>Reading</h3>
+        <p>Improve comprehension with stories, articles and useful passages.</p>
+        <button onclick="openLesson('Reading')">Explore Reading →</button>
+      </div>
+    </article>
 
-<article class="skill">
-<img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85" alt="People speaking together">
-<div class="skill-body"><h3>Speaking</h3><p>Practise conversations, introductions, pronunciation and confident communication.</p><a href="#lessons">Explore Speaking →</a></div>
-</article>
+    <article class="skill">
+      <div class="skill-img">
+        <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=85"
+        alt="Headphones for listening practice"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80'">
+      </div>
+      <div class="skill-content">
+        <small>04 / TRAIN YOUR EARS</small>
+        <h3>Listening</h3>
+        <p>Understand spoken English, conversations and different accents.</p>
+        <button onclick="openLesson('Listening')">Explore Listening →</button>
+      </div>
+    </article>
 
-<article class="skill">
-<img src="https://images.unsplash.com/photo-1455390582262-044c503614b8?auto=format&fit=crop&w=900&q=85" alt="Writing in a notebook">
-<div class="skill-body"><h3>Writing</h3><p>Learn to write accurate sentences, paragraphs, emails and essays.</p><a href="#lessons">Explore Writing →</a></div>
-</article>
+    <article class="skill">
+      <div class="skill-img">
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85"
+        alt="People speaking together"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80'">
+      </div>
+      <div class="skill-content">
+        <small>05 / SPEAK WITH CONFIDENCE</small>
+        <h3>Speaking</h3>
+        <p>Practice conversations, pronunciation and confident communication.</p>
+        <button onclick="openLesson('Speaking')">Explore Speaking →</button>
+      </div>
+    </article>
 
-</div>
+    <article class="skill">
+      <div class="skill-img">
+        <img src="https://images.unsplash.com/photo-1455390582262-044c503614b8?auto=format&fit=crop&w=900&q=85"
+        alt="Pen and notebook for writing"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80'">
+      </div>
+      <div class="skill-content">
+        <small>06 / EXPRESS YOUR IDEAS</small>
+        <h3>Writing</h3>
+        <p>Develop your writing through sentences, paragraphs and essays.</p>
+        <button onclick="openLesson('Writing')">Explore Writing →</button>
+      </div>
+    </article>
+
+  </div>
 </section>
 
-<section class="lesson-area" id="lessons">
-<div class="section">
-<div class="section-head">
-<div class="kicker">START LEARNING</div>
-<h2>Featured English Lessons</h2>
-<p class="subtitle">Open a lesson and study with practical examples.</p>
-</div>
-<div class="lesson-grid">
-<div class="lesson"><span class="tag">A1 • GRAMMAR</span><h3>Subject Pronouns</h3><p>Learn I, you, he, she, it, we and they.</p><button onclick="openLesson('pronouns')">Start Lesson →</button></div>
-<div class="lesson"><span class="tag">A1 • GRAMMAR</span><h3>Verb To Be</h3><p>Understand am, is and are.</p><button onclick="openLesson('tobe')">Start Lesson →</button></div>
-<div class="lesson"><span class="tag">A1 • VOCABULARY</span><h3>Everyday Words</h3><p>Learn useful words for daily life.</p><button onclick="openLesson('words')">Start Lesson →</button></div>
-<div class="lesson"><span class="tag">A2 • GRAMMAR</span><h3>Present Simple</h3><p>Describe routines, habits and facts.</p><button onclick="openLesson('present')">Start Lesson →</button></div>
-<div class="lesson"><span class="tag">B1 • GRAMMAR</span><h3>Past Simple</h3><p>Talk about completed past actions.</p><button onclick="openLesson('past')">Start Lesson →</button></div>
-<div class="lesson"><span class="tag">B1 • WRITING</span><h3>Writing a Paragraph</h3><p>Organize ideas into clear paragraphs.</p><button onclick="openLesson('writing')">Start Lesson →</button></div>
-</div>
-</div>
+<section id="progress">
+  <div class="section-head">
+    <small>KEEP MOVING FORWARD</small>
+    <h2>Your Learning Progress</h2>
+    <p>Your completed lessons are saved in this browser.</p>
+  </div>
+  <div class="progress-box">
+    <div class="progress-top">
+      <strong>Completed lessons</strong>
+      <strong id="progressText">0 / 6</strong>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <p style="color:var(--muted);font-size:13px">Complete a skill lesson to increase your progress.</p>
+  </div>
 </section>
 
-<section class="section">
-<div class="progress">
-<div class="kicker">YOUR PERSONAL LEARNING SPACE</div>
-<h2>Learning Progress</h2>
-<p class="subtitle">Your completed lessons are saved in this browser.</p>
-<div class="progressline"><div class="progressfill" id="fill"></div></div>
-<p style="margin-top:10px;color:var(--gold)" id="progressText">0 of 6 lessons completed • 0%</p>
-</div>
-</section>
-
-<section class="section" id="quiz">
-<div class="section-head">
-<div class="kicker">TEST YOUR KNOWLEDGE</div>
-<h2>English Foundation Quiz</h2>
-<p class="subtitle">Choose the correct answer and check your result.</p>
-</div>
-<div class="quiz">
-<form id="quizForm">
-<div class="question"><b>1. She ___ a teacher.</b>
-<label><input type="radio" name="q1" value="a"> am</label>
-<label><input type="radio" name="q1" value="b"> is</label>
-<label><input type="radio" name="q1" value="c"> are</label></div>
-<div class="question"><b>2. What is the past form of GO?</b>
-<label><input type="radio" name="q2" value="a"> goed</label>
-<label><input type="radio" name="q2" value="b"> going</label>
-<label><input type="radio" name="q2" value="c"> went</label></div>
-<div class="question"><b>3. They ___ English every day.</b>
-<label><input type="radio" name="q3" value="a"> study</label>
-<label><input type="radio" name="q3" value="b"> studies</label>
-<label><input type="radio" name="q3" value="c"> studying</label></div>
-<div class="question"><b>4. What does BEAUTIFUL mean?</b>
-<label><input type="radio" name="q4" value="a"> مهم</label>
-<label><input type="radio" name="q4" value="b"> زیبا</label>
-<label><input type="radio" name="q4" value="c"> سریع</label></div>
-<button class="btn" type="submit">SUBMIT ANSWERS</button>
-</form>
-<p id="result"></p>
-</div>
-</section>
-
-<section class="cta">
-<div class="kicker">YOUR FUTURE STARTS WITH LEARNING</div>
-<h2>Learn Today. Lead Tomorrow.</h2>
-<p class="subtitle">Build knowledge, develop confidence and reach your goals.</p>
-<a href="#levels" class="btn">BEGIN YOUR JOURNEY →</a>
+<section id="quiz">
+  <div class="section-head">
+    <small>TEST YOUR KNOWLEDGE</small>
+    <h2>Quick English Quiz</h2>
+    <p>Choose the correct answer.</p>
+  </div>
+  <div class="quiz-box">
+    <h3>English Challenge</h3>
+    <p id="question">She _____ to school every day.</p>
+    <div class="answers" id="answers">
+      <button onclick="checkAnswer('go')">go</button>
+      <button onclick="checkAnswer('goes')">goes</button>
+      <button onclick="checkAnswer('going')">going</button>
+    </div>
+    <p id="quizResult"></p>
+    <button class="btn" onclick="nextQuestion()">Next Question</button>
+  </div>
 </section>
 
 <footer>
-<div><strong>ANDYAR</strong><p>Education • Knowledge • Success</p></div>
-<div><p>English Academy</p><p>Learn with purpose. Grow with confidence.</p></div>
-<div><p>© 2026 ANDYAR. All rights reserved.</p></div>
+  <strong>ANDYAR</strong>
+  <p>Learn today. Lead tomorrow.</p>
+  <p>© 2026 ANDYAR Academy. All rights reserved.</p>
 </footer>
 
-<div class="modal" id="modal">
-<div class="modal-box">
-<button class="close" onclick="closeLesson()">Close</button>
-<div id="lessonContent"></div>
-<button class="btn" onclick="completeLesson()">MARK AS COMPLETED ✓</button>
-</div>
+<div class="modal" id="lessonModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeLesson()">Close ✕</button>
+    <h2 id="modalTitle">Lesson</h2>
+    <p id="modalIntro" style="color:var(--muted)"></p>
+    <ul class="lesson-list" id="lessonList"></ul>
+    <button class="btn gold" onclick="completeLesson()">Mark as Completed ✓</button>
+  </div>
 </div>
 
 <script>
-const data={
-pronouns:{title:"Subject Pronouns",level:"A1 Grammar",body:"<p>Subject pronouns replace the names of people or things.</p><p><b>I</b> am a student.</p><p><b>You</b> are my friend.</p><p><b>He</b> is a teacher.</p><p><b>She</b> is happy.</p><p><b>It</b> is a book.</p><p><b>We</b> are students.</p><p><b>They</b> are friends.</p>"},
-tobe:{title:"Verb To Be",level:"A1 Grammar",body:"<p>The three present forms are am, is and are.</p><p>I <b>am</b> ready.</p><p>He <b>is</b> a student.</p><p>She <b>is</b> kind.</p><p>You <b>are</b> welcome.</p><p>We <b>are</b> learning.</p><p>They <b>are</b> friends.</p>"},
-words:{title:"Everyday Vocabulary",level:"A1 Vocabulary",body:"<p>Morning = صبح</p><p>Friend = دوست</p><p>Family = خانواده</p><p>Water = آب</p><p>School = مکتب</p><p>Knowledge = دانش</p><p>Beautiful = زیبا</p><p>Important = مهم</p><p>Success = موفقیت</p>"},
-present:{title:"Present Simple",level:"A2 Grammar",body:"<p>Use the present simple for routines, habits and facts.</p><p>I study every day.</p><p>She works at a school.</p><p>They play football.</p><p>With he, she and it, we usually add s or es to the verb.</p><p>Negative: She does not work.</p><p>Question: Does she work?</p>"},
-past:{title:"Past Simple",level:"B1 Grammar",body:"<p>Use the past simple for completed actions.</p><p>Work → Worked</p><p>Play → Played</p><p>Go → Went</p><p>See → Saw</p><p>Example: I visited my friend yesterday.</p><p>Negative: I did not visit my friend.</p>"},
-writing:{title:"Writing a Paragraph",level:"B1 Writing",body:"<p>A paragraph is a group of sentences about one main idea.</p><p><b>Topic sentence:</b> Introduces the main idea.</p><p><b>Supporting sentences:</b> Explain the idea with examples.</p><p><b>Concluding sentence:</b> Finishes the paragraph.</p><p>Example: Education helps people gain knowledge, develop useful skills and create better opportunities for the future.</p>"}
+const lessonData = {
+ Grammar:{
+  intro:"Build a strong foundation by learning English grammar step by step.",
+  lessons:["Parts of Speech","Present Simple Tense","Present Continuous Tense","Past Simple Tense","Future Tense","Making Questions"]
+ },
+ Vocabulary:{
+  intro:"Grow your vocabulary with useful words and expressions.",
+  lessons:["Common Daily Words","Family and Friends","School Vocabulary","Travel Expressions","Common Verbs","Useful Adjectives"]
+ },
+ Reading:{
+  intro:"Practice reading and understand the meaning of English texts.",
+  lessons:["Short Stories","Finding Main Ideas","Understanding Paragraphs","Reading for Details","Newspaper Articles","Reading Comprehension"]
+ },
+ Listening:{
+  intro:"Train your ears to understand spoken English.",
+  lessons:["Everyday Conversations","Numbers and Dates","Listening for Main Ideas","Understanding Questions","Different Accents","Short Audio Practice"]
+ },
+ Speaking:{
+  intro:"Practice speaking clearly and communicating with confidence.",
+  lessons:["Introducing Yourself","Asking Questions","Daily Conversations","Describing People","Giving Opinions","Pronunciation Practice"]
+ },
+ Writing:{
+  intro:"Learn to write clear and correct English.",
+  lessons:["Building Sentences","Writing Paragraphs","Using Punctuation","Writing Messages","Describing Experiences","Writing Short Essays"]
+ }
 };
-let current="";
-let done=JSON.parse(localStorage.getItem("andyarDone")||"[]");
+
+let currentSkill="";
+let completed=JSON.parse(localStorage.getItem("andyarCompleted")||"[]");
+
 function updateProgress(){
-let n=done.length;
-document.getElementById("fill").style.width=(n/6*100)+"%";
-document.getElementById("progressText").textContent=n+" of 6 lessons completed • "+Math.round(n/6*100)+"%";
+ const count=completed.length;
+ document.getElementById("progressText").textContent=count+" / 6";
+ document.getElementById("progressFill").style.width=(count/6*100)+"%";
 }
-function openLesson(id){
-current=id;
-let l=data[id];
-document.getElementById("lessonContent").innerHTML="<div class='kicker'>"+l.level+"</div><h2>"+l.title+"</h2>"+l.body;
-document.getElementById("modal").classList.add("show");
+function openLesson(skill){
+ currentSkill=skill;
+ const data=lessonData[skill];
+ document.getElementById("modalTitle").textContent=skill+" Lessons";
+ document.getElementById("modalIntro").textContent=data.intro;
+ document.getElementById("lessonList").innerHTML=data.lessons.map(x=>"<li>"+x+"</li>").join("");
+ document.getElementById("lessonModal").style.display="flex";
 }
-function closeLesson(){document.getElementById("modal").classList.remove("show")}
+function closeLesson(){
+ document.getElementById("lessonModal").style.display="none";
+}
 function completeLesson(){
-if(current&&!done.includes(current)){
-done.push(current);
-localStorage.setItem("andyarDone",JSON.stringify(done));
-updateProgress();
+ if(!completed.includes(currentSkill)){
+  completed.push(currentSkill);
+  localStorage.setItem("andyarCompleted",JSON.stringify(completed));
+ }
+ updateProgress();
+ closeLesson();
 }
-closeLesson();
-}
-document.getElementById("quizForm").addEventListener("submit",function(e){
-e.preventDefault();
-let answers={q1:"b",q2:"c",q3:"a",q4:"b"};
-let score=0;
-for(let q in answers){
-let a=document.querySelector('input[name="'+q+'"]:checked');
-if(a&&a.value===answers[q])score++;
-}
-document.getElementById("result").textContent="Your score: "+score+" / 4. "+(score===4?"Excellent work!":"Keep practising. You can improve!");
+document.getElementById("lessonModal").addEventListener("click",function(e){
+ if(e.target===this)closeLesson();
 });
 updateProgress();
+
+const questions=[
+ {q:"She _____ to school every day.",a:["go","goes","going"],correct:"goes"},
+ {q:"What is the past tense of 'eat'?",a:["eated","ate","eating"],correct:"ate"},
+ {q:"Choose the correct sentence.",a:["He are happy.","He am happy.","He is happy."],correct:"He is happy."},
+ {q:"What is the opposite of 'difficult'?",a:["Easy","Heavy","Late"],correct:"Easy"},
+ {q:"They _____ playing football now.",a:["is","are","am"],correct:"are"}
+];
+let questionIndex=0;
+let answered=false;
+
+function showQuestion(){
+ answered=false;
+ const q=questions[questionIndex];
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("quizResult").textContent="";
+ document.getElementById("answers").innerHTML="";
+ q.a.forEach(answer=>{
+  const button=document.createElement("button");
+  button.textContent=answer;
+  button.onclick=()=>checkAnswer(answer);
+  document.getElementById("answers").appendChild(button);
+ });
+}
+function checkAnswer(answer){
+ if(answered)return;
+ answered=true;
+ const correct=questions[questionIndex].correct;
+ document.getElementById("quizResult").textContent=
+ answer===correct?"Correct! Excellent work.":"Not quite. Correct answer: "+correct;
+}
+function nextQuestion(){
+ questionIndex=(questionIndex+1)%questions.length;
+ showQuestion();
+}
+showQuestion();
 </script>
 </body>
 </html>
