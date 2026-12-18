@@ -1,133 +1,56 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANDYAR | English Learning</title>
+<title>ANDYAR | English Academy</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,Tahoma,sans-serif;background:#f5f8ff;color:#193253;line-height:1.8}
-header{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 20px #0001}
-.logo{font-size:27px;font-weight:bold;color:#1264d8}
-header a{color:#1264d8;text-decoration:none;font-weight:bold}
-.hero{background:linear-gradient(135deg,#102b55,#1264c5);color:white;text-align:center;padding:65px 20px}
-.hero h1{font-size:38px;margin-bottom:10px}
-.hero p{color:#dceaff}
-main{max-width:1050px;margin:auto;padding:45px 20px}
-h2{text-align:center;margin-bottom:25px}
-.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px #0000000d;text-align:center}
-.card h3{color:#1264d8;margin-bottom:10px}
-.card p{color:#718096;font-size:14px}
-.lessons{margin-top:55px}
-.lesson{background:white;margin:14px 0;padding:20px;border-radius:12px;border:1px solid #e4ecf8}
-.lesson h3{color:#1264d8;margin-bottom:8px}
-.lesson p{color:#566b85}
-.exercise{background:#eaf3ff;padding:25px;border-radius:15px;margin-top:45px}
-.exercise button{background:#1264d8;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;margin-top:15px}
-#answer{margin-top:15px;font-weight:bold}
-footer{background:#102748;color:white;text-align:center;padding:25px;margin-top:40px}
-@media(max-width:600px){.hero h1{font-size:29px}header{padding:15px 5%}}
+body{font-family:Arial,Tahoma,sans-serif;background:#070b16;color:white;line-height:1.8}
+header{padding:18px 7%;background:#080d1b;border-bottom:1px solid #e9bd5544;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:27px;font-weight:900;color:#e9bd55;letter-spacing:2px}
+.logo span{color:white}
+header a{color:#e9bd55;text-decoration:none;font-weight:bold}
+.hero{text-align:center;padding:85px 7%;background:radial-gradient(ellipse at top,#164a80,#101a31 50%,#070b16)}
+.hero small{color:#e9bd55;letter-spacing:3px}
+h1{font-size:clamp(34px,5vw,55px);margin:12px 0}
+.hero p{color:#c5d0e2;max-width:650px;margin:auto}
+main{max-width:1050px;margin:auto;padding:65px 7%}
+h2{color:#e9bd55;margin-bottom:20px;font-size:27px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:linear-gradient(145deg,#172541,#0d1425);padding:25px;border:1px solid #d8ae4b44;border-radius:15px;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#e9bd55}
+.card h3{color:#fff;margin-bottom:10px}
+.card p{color:#b8c5d9;font-size:14px}
+.number{font-size:27px;color:#e9bd55;font-weight:bold;margin-bottom:8px}
+.tip{margin-top:35px;padding:25px;border-left:3px solid #e9bd55;background:#111c32;border-radius:10px}
+footer{text-align:center;padding:30px;background:#050811;color:#aebbd0;font-size:13px}
+@media(max-width:600px){header{justify-content:center}.hero{padding:65px 6%}}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">ANDYAR.</div>
-<a href="index.html">← Home</a>
+<div class="logo">AND<span>YAR</span>.</div>
+<a href="index.html">← Back to Home</a>
 </header>
-
 <div class="hero">
-<h1>English Learning Center</h1>
-<p>Learn English step by step. Build your future with ANDYAR.</p>
+<small>ANDYAR LEARNING ACADEMY</small>
+<h1>English Language</h1>
+<p>Build your English skills step by step. Learn grammar, vocabulary, reading, writing and communication.</p>
 </div>
-
 <main>
-
-<h2>Choose Your Level</h2>
-
-<div class="levels">
-<div class="card">
-<h3>Beginner</h3>
-<p>Learn basic words, simple grammar and everyday sentences.</p>
+<h2>📘 Learning Programs</h2>
+<div class="grid">
+<div class="card"><div class="number">01</div><h3>Beginner English</h3><p>Start with the alphabet, simple words, basic sentences and everyday expressions.</p></div>
+<div class="card"><div class="number">02</div><h3>English Grammar</h3><p>Learn nouns, pronouns, verbs, tenses, sentence structure and grammar rules.</p></div>
+<div class="card"><div class="number">03</div><h3>Vocabulary</h3><p>Build your vocabulary with useful words, meanings and practical examples.</p></div>
+<div class="card"><div class="number">04</div><h3>Speaking Skills</h3><p>Practice everyday conversations, pronunciation and clear communication.</p></div>
+<div class="card"><div class="number">05</div><h3>Reading & Writing</h3><p>Improve reading comprehension, spelling, paragraphs and writing skills.</p></div>
+<div class="card"><div class="number">06</div><h3>Advanced English</h3><p>Develop more advanced grammar, vocabulary and communication skills.</p></div>
 </div>
-<div class="card">
-<h3>Intermediate</h3>
-<p>Improve your reading, writing and communication skills.</p>
-</div>
-<div class="card">
-<h3>Advanced</h3>
-<p>Develop advanced grammar and fluent communication.</p>
-</div>
-</div>
-
-<div class="lessons">
-<h2>Learning Sections</h2>
-
-<div class="lesson">
-<h3>📘 Grammar</h3>
-<p>Learn English grammar, sentence structure and tenses.</p>
-</div>
-
-<div class="lesson">
-<h3>📚 Vocabulary</h3>
-<p>Build your English vocabulary with useful words and examples.</p>
-</div>
-
-<div class="lesson">
-<h3>🗣️ Speaking</h3>
-<p>Practice everyday conversations and pronunciation.</p>
-</div>
-
-<div class="lesson">
-<h3>📖 Reading</h3>
-<p>Read simple English passages and improve comprehension.</p>
-</div>
-
-<div class="lesson">
-<h3>✍️ Writing</h3>
-<p>Practice writing correct English sentences and paragraphs.</p>
-</div>
-</div>
-
-<div class="exercise">
-<h2>Quick English Quiz</h2>
-<p><strong>Choose the correct answer:</strong></p>
-<p>She ___ a student.</p>
-
-<label><input type="radio" name="q" value="a"> am</label><br>
-<label><input type="radio" name="q" value="b"> is</label><br>
-<label><input type="radio" name="q" value="c"> are</label><br>
-
-<button onclick="checkAnswer()">Check Answer</button>
-<div id="answer"></div>
-</div>
-
+<div class="tip"><h3 style="color:#e9bd55">💡 Learning Tip</h3><p style="color:#c5d0e2">Practice a little every day. Consistency is one of the best ways to improve your English.</p></div>
 </main>
-
-<footer>
-<h3>ANDYAR.</h3>
-<p>Learn Today, Lead Tomorrow.</p>
-<p>© 2026 ANDYAR</p>
-</footer>
-
-<script>
-function checkAnswer(){
-const selected=document.querySelector('input[name="q"]:checked');
-const result=document.getElementById("answer");
-if(!selected){
-result.textContent="Please select an answer.";
-}else if(selected.value==="b"){
-result.textContent="Correct! Excellent work.";
-result.style.color="green";
-}else{
-result.textContent="Incorrect. Try again!";
-result.style.color="red";
-}
-}
-</script>
-
+<footer>© 2026 ANDYAR | Learn Today. Lead Tomorrow.</footer>
 </body>
 </html>
