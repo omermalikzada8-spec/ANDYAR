@@ -6,26 +6,23 @@
 <title>پروفایل متخصص | ANDYAR FINDER</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial;background:#081321;color:white;line-height:1.9}
-header{background:#101f34;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:24px;font-weight:bold;color:#e9bd57}
-nav a{color:white;text-decoration:none;margin:8px}
-.container{max-width:850px;margin:40px auto;padding:20px}
-.profile{background:#14243a;border:1px solid #304663;border-radius:16px;overflow:hidden}
-.cover{height:180px;background:linear-gradient(120deg,#102c4b,#24577a,#b18a3c)}
-.avatar{width:110px;height:110px;border-radius:50%;background:#e9bd57;color:#101827;display:flex;align-items:center;justify-content:center;font-size:45px;font-weight:bold;border:5px solid #14243a;margin:-55px auto 15px;position:relative}
-.info{text-align:center;padding:0 25px 25px}
-.info h1{color:#f0c65a;font-size:27px}
-.tag{display:inline-block;background:#203c5d;color:#f0c65a;padding:4px 14px;border-radius:20px;font-size:13px}
-.details{padding:25px;border-top:1px solid #304663}
-.details h2{color:#f0c65a;font-size:20px;margin-top:0}
-.details p{color:#d0dbea}
-.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
-.btn{padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:bold}
-.call{background:#e9bd57;color:#101827}
-.back{background:#263d59;color:white}
-.status{text-align:center;color:#f0c65a;margin:20px}
-footer{text-align:center;padding:25px;background:#101f34;color:#aebbd0;margin-top:40px}
+body{margin:0;background:#081321;color:white;font-family:Tahoma,Arial;line-height:2}
+header{background:#101f34;padding:18px 6%;display:flex;justify-content:space-between;flex-wrap:wrap}
+.logo{color:#e9bd57;font-size:22px;font-weight:bold}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+nav a:hover{color:#e9bd57}
+.container{max-width:750px;margin:50px auto;padding:20px}
+.profile{background:#14243a;border:1px solid #304663;border-radius:15px;padding:30px}
+.avatar{text-align:center;font-size:65px}
+h1{text-align:center;color:#e9bd57}
+h3{color:#e9bd57}
+p{color:#d0dbea}
+.info{border-bottom:1px solid #304663;padding:12px 0}
+.phone{display:inline-block;background:#e9bd57;color:#101827;text-decoration:none;padding:10px 22px;border-radius:7px;font-weight:bold;margin-top:20px}
+.back{display:inline-block;color:#e9bd57;margin-top:20px;text-decoration:none}
+.message{text-align:center;color:#ffcc77;padding:30px}
+footer{text-align:center;padding:20px;background:#101f34;color:#aebbd0}
 </style>
 </head>
 <body>
@@ -36,59 +33,52 @@ footer{text-align:center;padding:25px;background:#101f34;color:#aebbd0;margin-to
 <a href="index.html">خانه</a>
 <a href="services.html">خدمات</a>
 <a href="add-service.html">ثبت آگهی</a>
+<a href="my-services.html">آگهی‌های من</a>
 </nav>
 </header>
 
 <main class="container">
-<div class="profile">
-<div class="cover"></div>
-<div class="avatar" id="avatar">A</div>
-
-<div class="info">
-<h1 id="name">پروفایل متخصص</h1>
-<span class="tag" id="category">دسته‌بندی خدمات</span>
-<p id="title">عنوان خدمت</p>
-<p id="city">شهر</p>
-</div>
-
-<div class="details">
-<h2>درباره خدمات</h2>
-<p id="description">توضیحات خدمات در این قسمت نمایش داده می‌شود.</p>
-
-<div class="buttons">
-<a id="phoneButton" class="btn call" href="#">تماس با متخصص</a>
-<a href="services.html" class="btn back">بازگشت به خدمات</a>
-</div>
-</div>
-</div>
-
-<p class="status" id="status"></p>
+<div id="content"></div>
+<a class="back" href="services.html">← بازگشت به خدمات</a>
 </main>
 
 <footer>© 2026 ANDYAR FINDER</footer>
 
 <script>
-const params=new URLSearchParams(location.search);
-const index=Number(params.get("id"));
+const content=document.getElementById("content");
+const id=new URLSearchParams(location.search).get("id");
 
 let services=[];
 try{
 services=JSON.parse(localStorage.getItem("andyar_services")||"[]");
-}catch(e){services=[]}
+if(!Array.isArray(services)) services=[];
+}catch(e){services=[];}
 
-const service=Number.isInteger(index)&&index>=0?services[index]:null;
+const index=Number(id);
 
-if(service){
-document.getElementById("name").textContent=service.name;
-document.getElementById("avatar").textContent=(service.name||"A").charAt(0);
-document.getElementById("category").textContent=service.category;
-document.getElementById("title").textContent=service.title;
-document.getElementById("city").textContent="شهر: "+service.city;
-document.getElementById("description").textContent=service.description;
-document.getElementById("phoneButton").href="tel:"+service.phone;
+if(id===null || !Number.isInteger(index) || index<0 || index>=services.length){
+content.innerHTML='<div class="message">این پروفایل پیدا نشد یا در این مرورگر ثبت نشده است.</div>';
 }else{
-document.querySelector(".profile").style.display="none";
-document.getElementById("status").textContent="پروفایل پیدا نشد یا این آگهی در مرورگر شما ذخیره نیست.";
+const s=services[index]||{};
+
+function safe(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+const phone=String(s.phone||"").replace(/[^\d+]/g,"");
+
+content.innerHTML=`
+<div class="profile">
+<div class="avatar">👨‍🔧</div>
+<h1>${safe(s.name||"متخصص")}</h1>
+<div class="info"><h3>عنوان خدمت</h3><p>${safe(s.title||"ثبت نشده")}</p></div>
+<div class="info"><h3>دسته‌بندی</h3><p>${safe(s.category||"ثبت نشده")}</p></div>
+<div class="info"><h3>شهر</h3><p>${safe(s.city||"ثبت نشده")}</p></div>
+<div class="info"><h3>توضیحات</h3><p>${safe(s.description||"توضیحی ثبت نشده است.")}</p></div>
+${phone?`<a class="phone" href="tel:${safe(phone)}">تماس با متخصص</a>`:"<p>شماره تماس ثبت نشده است.</p>"}
+</div>`;
 }
 </script>
 
