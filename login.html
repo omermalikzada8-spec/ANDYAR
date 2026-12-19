@@ -1,118 +1,270 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ورود کاربران | ANDYAR FINDER</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>ورود و ثبت‌نام | ANDYAR FINDER</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;font-family:Tahoma,Arial;color:white;
- display:flex;align-items:center;justify-content:center;padding:20px;
- background:linear-gradient(135deg,#06152df2,#102c49e8),
- url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85') center/cover;
+ margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;
+ color:white;background:
+ radial-gradient(ellipse at 15% 15%,#24466a 0%,transparent 40%),
+ radial-gradient(ellipse at 85% 85%,#49351c 0%,transparent 35%),
+ #071426;display:flex;flex-direction:column
 }
-.box{
- width:100%;max-width:430px;padding:30px;
- background:#0b2039f5;border:1px solid #c9a34a;
- border-radius:18px;box-shadow:0 10px 35px #0007
+header{
+ padding:18px 6%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #ffffff19
 }
-.logo{text-align:center;color:#e6bd61;font-size:25px;font-weight:bold}
-h2{text-align:center;color:#f0ce7c}
-.tabs{display:flex;gap:10px;margin:20px 0}
-.tabs button,.submit{
- flex:1;padding:12px;border:0;border-radius:8px;
- cursor:pointer;font-weight:bold;background:#263d59;color:white
+.logo{font-size:23px;font-weight:bold;color:white;text-decoration:none}
+.logo span{color:#e9bd69}
+header a.home{color:#d5e0ed;text-decoration:none;font-size:13px}
+main{
+ flex:1;display:flex;align-items:center;justify-content:center;
+ padding:35px 15px
 }
-.tabs button.active,.submit{background:#d4ad58;color:#101c2e}
+.container{
+ width:100%;max-width:440px;padding:30px;
+ background:linear-gradient(145deg,#142e49ee,#0a1b2eee);
+ border:1px solid #ffffff20;border-radius:23px;
+ box-shadow:0 25px 80px #0007
+}
+.brand{text-align:center;margin-bottom:22px}
+.brand .symbol{font-size:38px;color:#e9bd69}
+.brand h1{font-size:24px;margin:5px 0}
+.brand p{color:#aebed0;font-size:12px;margin:5px}
+.tabs{
+ display:grid;grid-template-columns:1fr 1fr;
+ background:#071426;border-radius:12px;padding:5px;gap:5px;
+ margin-bottom:22px
+}
+.tabs button{
+ border:0;padding:12px;border-radius:9px;
+ background:transparent;color:#b8c7d8;
+ font-family:inherit;cursor:pointer;font-size:14px
+}
+.tabs button.active{
+ background:linear-gradient(100deg,#c9953f,#f1d18a);
+ color:#132238;font-weight:bold
+}
+.field{margin-bottom:17px}
+label{display:block;font-size:13px;color:#dce6f1;margin-bottom:7px}
 input{
- width:100%;padding:13px;margin:9px 0;
- border:1px solid #52627b;border-radius:8px;
- background:#10233e;color:white;font-size:15px
+ width:100%;padding:14px;border:1px solid #ffffff25;
+ border-radius:10px;background:#07182a;color:white;
+ font:14px Tahoma;outline:none
 }
-input::placeholder{color:#aab5c5}
-.submit{width:100%;margin-top:15px;font-size:15px}
-.message{text-align:center;color:#a8e6b5;margin-top:15px}
-.back{text-align:center;margin-top:22px}
-a{color:#f0ce7c;text-decoration:none}
-.note{color:#b9c4d3;font-size:12px;line-height:1.8;text-align:center;margin-top:18px}
+input:focus{border-color:#e9bd69;box-shadow:0 0 0 3px #e9bd6919}
+input::placeholder{color:#778da5}
+.password-wrap{position:relative}
+.password-wrap input{padding-left:65px}
+.show{
+ position:absolute;left:10px;top:50%;transform:translateY(-50%);
+ background:none;border:0;color:#e9bd69;cursor:pointer;font-family:inherit
+}
+.submit{
+ width:100%;padding:14px;border:0;border-radius:10px;
+ background:linear-gradient(100deg,#c9953f,#f1d18a);
+ color:#132238;font-size:15px;font-weight:bold;
+ font-family:inherit;cursor:pointer;margin-top:7px
+}
+.submit:hover{filter:brightness(1.1)}
+.submit:disabled{opacity:.6;cursor:wait}
+.forgot{text-align:left;margin:12px 0}
+.forgot button{
+ border:0;background:none;color:#e9bd69;
+ cursor:pointer;font-family:inherit;font-size:12px
+}
+.status{
+ min-height:45px;margin-top:14px;padding:9px;
+ border-radius:9px;text-align:center;font-size:12px;
+ color:#dce6f1;overflow-wrap:anywhere
+}
+.status:empty{display:none}
+.note{
+ text-align:center;color:#92a6bb;font-size:11px;
+ margin-top:15px;line-height:2
+}
+footer{text-align:center;padding:18px;color:#8195aa;font-size:11px}
 </style>
 </head>
 <body>
 
-<div class="box">
- <div class="logo">ANDYAR FINDER</div>
- <h2 id="heading">ورود به حساب</h2>
+<header>
+<a href="index.html" class="logo">ANDYAR <span>FINDER</span></a>
+<a href="index.html" class="home">← بازگشت به خانه</a>
+</header>
 
- <div class="tabs">
-  <button id="loginTab" class="active" onclick="showForm('login')">ورود</button>
-  <button id="registerTab" onclick="showForm('register')">ثبت‌نام</button>
- </div>
-
- <form id="userForm">
-  <div id="nameField" style="display:none">
-   <input id="name" type="text" placeholder="نام کامل">
-  </div>
-
-  <input id="phone" type="tel" inputmode="tel"
-   placeholder="شماره تماس" pattern="[0-9+]{7,16}" maxlength="16" required>
-
-  <input id="password" type="password"
-   placeholder="رمز عبور" minlength="6" required>
-
-  <button class="submit" id="submitBtn" type="submit">ورود</button>
- </form>
-
- <div class="message" id="message"></div>
-
- <p class="note">
-  این نسخه فقط ظاهر صفحه را آماده می‌کند. اطلاعات ورود واقعی
-  و حساب مشترک هنوز فعال نیست.
- </p>
-
- <div class="back">
-  <a href="index.html">بازگشت به صفحه اصلی</a>
- </div>
+<main>
+<section class="container">
+<div class="brand">
+<div class="symbol">✦</div>
+<h1>به ANDYAR FINDER خوش آمدید</h1>
+<p>حساب خود را بسازید و به دنیای خدمات افغانستان بپیوندید.</p>
 </div>
 
+<div class="tabs">
+<button type="button" id="loginTab" class="active">ورود</button>
+<button type="button" id="signupTab">ثبت‌نام</button>
+</div>
+
+<form id="authForm">
+<div class="field" id="nameField" hidden>
+<label for="name">نام کامل</label>
+<input id="name" type="text" maxlength="80" placeholder="نام خود را وارد کنید">
+</div>
+
+<div class="field">
+<label for="email">آدرس ایمیل</label>
+<input id="email" type="email" required autocomplete="email"
+placeholder="example@gmail.com">
+</div>
+
+<div class="field">
+<label for="password">رمز عبور</label>
+<div class="password-wrap">
+<input id="password" type="password" required minlength="6"
+autocomplete="current-password" placeholder="حداقل ۶ حرف یا عدد">
+<button type="button" class="show" id="showPassword">نمایش</button>
+</div>
+</div>
+
+<div class="forgot" id="forgotBox">
+<button type="button" id="forgotBtn">رمز عبور را فراموش کرده‌اید؟</button>
+</div>
+
+<button class="submit" id="submitBtn" type="submit">ورود به حساب ✦</button>
+<div class="status" id="status" role="status"></div>
+</form>
+
+<p class="note">
+اطلاعات حساب شما با سیستم امن Supabase مدیریت می‌شود.
+<br>ANDYAR FINDER | Afghanistan
+</p>
+</section>
+</main>
+
+<footer>© 2026 ANDYAR FINDER. All rights reserved.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
 <script>
+const form=document.getElementById("authForm");
+const loginTab=document.getElementById("loginTab");
+const signupTab=document.getElementById("signupTab");
+const nameField=document.getElementById("nameField");
+const nameInput=document.getElementById("name");
+const emailInput=document.getElementById("email");
+const passwordInput=document.getElementById("password");
+const submitBtn=document.getElementById("submitBtn");
+const statusBox=document.getElementById("status");
+const forgotBox=document.getElementById("forgotBox");
+
 let mode="login";
 
-const form=document.getElementById("userForm");
-const heading=document.getElementById("heading");
-const nameField=document.getElementById("nameField");
-const submitBtn=document.getElementById("submitBtn");
-const message=document.getElementById("message");
-
-function showForm(type){
- mode=type;
- message.textContent="";
-
- const login=type==="login";
- heading.textContent=login?"ورود به حساب":"ساخت حساب جدید";
- nameField.style.display=login?"none":"block";
- document.getElementById("name").required=!login;
- submitBtn.textContent=login?"ورود":"ثبت‌نام";
-
- document.getElementById("loginTab").classList.toggle("active",login);
- document.getElementById("registerTab").classList.toggle("active",!login);
+function message(text,type="info"){
+ statusBox.textContent=text;
+ statusBox.style.color=type==="error"?"#ff9999":
+ type==="success"?"#8ee2ae":"#dce6f1";
 }
 
-document.getElementById("phone").addEventListener("input",function(){
- this.value=this.value.replace(/[^0-9+]/g,"").slice(0,16);
+function setMode(next){
+ mode=next;
+ const signup=mode==="signup";
+ loginTab.classList.toggle("active",!signup);
+ signupTab.classList.toggle("active",signup);
+ nameField.hidden=!signup;
+ nameInput.required=signup;
+ forgotBox.hidden=signup;
+ submitBtn.textContent=signup?"ساخت حساب کاربری ✦":"ورود به حساب ✦";
+ passwordInput.autocomplete=signup?"new-password":"current-password";
+ message("");
+}
+
+loginTab.addEventListener("click",()=>setMode("login"));
+signupTab.addEventListener("click",()=>setMode("signup"));
+
+document.getElementById("showPassword").addEventListener("click",function(){
+ const visible=passwordInput.type==="text";
+ passwordInput.type=visible?"password":"text";
+ this.textContent=visible?"نمایش":"پنهان";
 });
 
-form.addEventListener("submit",function(e){
+form.addEventListener("submit",async function(e){
  e.preventDefault();
- message.textContent="";
-
  if(!form.reportValidity())return;
 
- message.textContent=mode==="login"
- ? "سیستم ورود واقعی هنوز وصل نشده است."
- : "سیستم ثبت‌نام واقعی هنوز وصل نشده است.";
+ submitBtn.disabled=true;
+ message("لطفاً صبر کنید...");
+
+ try{
+  const email=emailInput.value.trim().toLowerCase();
+  const password=passwordInput.value;
+
+  if(mode==="signup"){
+   const fullName=nameInput.value.trim();
+   if(!fullName)throw new Error("نام کامل خود را وارد کنید.");
+
+   const {data,error}=await supabaseClient.auth.signUp({
+    email:email,
+    password:password,
+    options:{data:{full_name:fullName}}
+   });
+
+   if(error)throw error;
+
+   if(data.session){
+    message("حساب شما ساخته شد. در حال انتقال...","success");
+    setTimeout(()=>location.href="index.html",1300);
+   }else{
+    message("ثبت‌نام انجام شد. ایمیل خود را باز کنید و لینک تأیید حساب را بزنید.","success");
+   }
+
+  }else{
+   const {data,error}=await supabaseClient.auth.signInWithPassword({
+    email:email,
+    password:password
+   });
+
+   if(error)throw error;
+
+   if(data.session){
+    message("ورود موفق بود! در حال انتقال...","success");
+    setTimeout(()=>location.href="index.html",1000);
+   }
+  }
+
+ }catch(error){
+  console.error(error);
+  message(error.message||"مشکلی رخ داد. دوباره تلاش کنید.","error");
+ }finally{
+  submitBtn.disabled=false;
+ }
+});
+
+document.getElementById("forgotBtn").addEventListener("click",async()=>{
+ const email=emailInput.value.trim().toLowerCase();
+
+ if(!email){
+  message("ابتدا آدرس ایمیل خود را وارد کنید.","error");
+  emailInput.focus();
+  return;
+ }
+
+ try{
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+   redirectTo:"https://omermalikzada8-spec.github.io/ANDYAR/login.html"
+  });
+  if(error)throw error;
+  message("اگر این ایمیل ثبت شده باشد، لینک بازیابی رمز برایش ارسال می‌شود.","success");
+ }catch(error){
+  message(error.message,"error");
+ }
 });
 </script>
-
 </body>
 </html>
