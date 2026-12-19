@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>ANDYAR Connection Test</title>
+</head>
+<body style="font-family:Arial;text-align:center;padding:40px">
+
+<h2>آزمایش اتصال ANDYAR FINDER</h2>
+<p id="result">در حال اتصال...</p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<script>
+async function testConnection() {
+  const result = document.getElementById("result");
+
+  const { data, error } = await supabaseClient
+    .from("services")
+    .select("id,title")
+    .limit(5);
+
+  if (error) {
+    result.innerText = "Connection Error: " + error.message;
+  } else {
+    result.innerText = "اتصال موفق شد! تعداد نتایج: " + data.length;
+  }
+}
+
+testConnection();
+</script>
+
+</body>
+</html>
