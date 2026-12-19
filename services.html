@@ -1,157 +1,204 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>خدمات | ANDYAR FINDER</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>خدمات و متخصصان | ANDYAR FINDER</title>
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;font-family:Tahoma,Arial,sans-serif;color:#fff;
- background:linear-gradient(135deg,rgba(5,15,35,.94),rgba(8,25,48,.88)),
- url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85') center/cover fixed;
+ background:radial-gradient(ellipse at top right,#1c3b5c,#071426 65%);
  min-height:100vh
 }
 header{
- background:rgba(4,13,29,.88);border-bottom:1px solid #c9a34a;
- padding:18px 6%;display:flex;justify-content:space-between;
- align-items:center;gap:15px;flex-wrap:wrap
+ background:#071426ed;border-bottom:1px solid #d8ad5b55;
+ padding:17px 6%;display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap;
+ position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)
 }
-.logo{font-size:23px;font-weight:bold;color:#e6bd61}
+.logo{font-size:23px;font-weight:bold;color:#fff;text-decoration:none}
+.logo span{color:#e8bd68}
 nav{display:flex;gap:18px;flex-wrap:wrap}
-a{color:#f0ce7c;text-decoration:none}
-a:hover{color:white}
+nav a{color:#d5e0ed;text-decoration:none;font-size:13px}
+nav a:hover{color:#e8bd68}
 select,input{
- padding:13px;border-radius:9px;border:1px solid #c9a34a;
- background:#10233e;color:white;font-size:14px;outline:none
+ padding:13px;border-radius:10px;border:1px solid #ffffff25;
+ background:#102943;color:white;font-size:14px;outline:none
 }
-select option{background:#10233e;color:white}
-.container{max-width:1150px;margin:45px auto;padding:0 18px}
-h1{text-align:center;color:#f0ce7c;font-size:32px}
-.subtitle{text-align:center;color:#d4dbe5;margin-bottom:30px}
+select option{background:#102943;color:white}
+.container{max-width:1200px;margin:45px auto;padding:0 18px}
+.hero{text-align:center;margin-bottom:30px}
+.hero small{color:#e8bd68;font-weight:bold;letter-spacing:2px}
+h1{color:#fff;font-size:34px;margin:8px 0}
+.subtitle{color:#aebed0;margin:0}
 .filters{
- display:grid;grid-template-columns:2fr 1fr 1fr;
- gap:12px;background:rgba(8,22,43,.9);
- padding:18px;border:1px solid #52627b;border-radius:14px
+ display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;
+ background:#102943b8;padding:18px;border:1px solid #ffffff20;
+ border-radius:17px;box-shadow:0 15px 40px #0003
 }
-.filters input{width:100%}
-.filters select{width:100%}
-.results{margin:25px 0;color:#f0ce7c}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.filters input,.filters select{width:100%}
+.filters input:focus,.filters select:focus{
+ border-color:#e8bd68;box-shadow:0 0 0 3px #e8bd681c
+}
+.toolbar{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap;margin:24px 0 15px
+}
+.results{color:#e8bd68;font-size:14px}
+.add-btn{
+ display:inline-block;background:linear-gradient(100deg,#c9953f,#f1d18a);
+ color:#142033;padding:11px 17px;border-radius:9px;
+ text-decoration:none;font-weight:bold;font-size:13px
+}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:18px
+}
 .card{
- background:rgba(10,27,50,.94);border:1px solid #52627b;
- border-radius:15px;padding:20px;box-shadow:0 8px 25px #0005;
- transition:.2s
+ background:linear-gradient(145deg,#142f4b,#0b1c30);
+ border:1px solid #ffffff1d;border-radius:17px;padding:22px;
+ box-shadow:0 10px 30px #0004;transition:.2s;
+ overflow-wrap:anywhere
 }
-.card:hover{transform:translateY(-4px);border-color:#e6bd61}
-.card h3{color:#f0ce7c;margin-top:0}
-.info{color:#d9e0ea;line-height:2;font-size:14px}
+.card:hover{transform:translateY(-4px);border-color:#e8bd68}
+.card h3{color:#f0ce7c;margin:0 0 13px;font-size:19px}
+.info{color:#d9e2ed;line-height:2.1;font-size:13px}
 .tag{
- display:inline-block;background:#273b56;color:#f0ce7c;
- padding:5px 10px;border-radius:20px;font-size:12px;margin:3px
+ display:inline-block;background:#273f5d;color:#f0ce7c;
+ padding:4px 10px;border-radius:20px;font-size:11px;margin:3px
 }
-.phone{display:block;margin:12px 0;color:#9fe3b1;direction:ltr;text-align:right}
+.location{color:#a9c5df}
+.phone{
+ display:inline-block;margin-top:13px;color:#9fe3b1;
+ direction:ltr;text-decoration:none;font-size:13px
+}
 .btn{
- display:inline-block;background:#d4ad58;color:#101c2e;
- padding:11px 17px;border-radius:8px;font-weight:bold;margin-top:10px
+ display:block;text-align:center;background:#d4ad58;color:#101c2e;
+ padding:11px 14px;border-radius:9px;font-weight:bold;
+ margin-top:15px;text-decoration:none;font-size:13px
 }
+.btn:hover{background:#f1d18a}
 .empty{
- text-align:center;padding:45px 15px;background:#10233e;
- border:1px solid #52627b;border-radius:14px;line-height:2
+ grid-column:1/-1;text-align:center;padding:45px 15px;
+ background:#102943;border:1px solid #ffffff20;
+ border-radius:16px;line-height:2;color:#d9e2ed
 }
-.empty a{display:inline-block;margin-top:15px}
-footer{text-align:center;padding:25px;color:#aab5c5}
-@media(max-width:650px){
+.empty h3{color:#e8bd68}
+footer{text-align:center;padding:28px;color:#8195aa;font-size:12px}
+@media(max-width:700px){
  .filters{grid-template-columns:1fr}
- h1{font-size:25px}
+ h1{font-size:26px}
  header{justify-content:center}
- nav{justify-content:center}
+ nav{justify-content:center;gap:12px}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">ANDYAR FINDER</div>
- <nav>
-  <a href="index.html" data-t="home">خانه</a>
-  <a href="services.html" data-t="services">خدمات</a>
-  <a href="add-service.html" data-t="add">ثبت خدمات</a>
-  <a href="my-services.html" data-t="mine">خدمات من</a>
-  <a href="login.html">ورود / ثبت‌نام</a>
-  
- </nav>
- <select id="language" aria-label="Language">
-  <option value="fa">دری</option>
-  <option value="ps">پښتو</option>
-  <option value="en">English</option>
- </select>
+<a href="index.html" class="logo">ANDYAR <span>FINDER</span></a>
+<nav>
+<a href="index.html" data-t="home">خانه</a>
+<a href="services.html" data-t="services">خدمات</a>
+<a href="add-service.html" data-t="add">ثبت خدمات</a>
+<a href="my-services.html" data-t="mine">خدمات من</a>
+<a href="login.html" data-t="login">ورود / ثبت‌نام</a>
+</nav>
+<select id="language" aria-label="Language">
+<option value="fa">دری</option>
+<option value="ps">پښتو</option>
+<option value="en">English</option>
+</select>
 </header>
 
 <main class="container">
- <h1 data-t="title">جستجوی خدمات و متخصصان</h1>
- <p class="subtitle" data-t="subtitle">خدمات مورد نیاز خود را پیدا کنید</p>
+<section class="hero">
+<small>✦ ANDYAR FINDER ✦</small>
+<h1 data-t="title">جستجوی خدمات و متخصصان</h1>
+<p class="subtitle" data-t="subtitle">متخصص مورد نیاز خود را در افغانستان پیدا کنید</p>
+</section>
 
- <section class="filters">
-  <input id="search" type="search" placeholder="نام، خدمت یا توضیحات..." data-ph="search">
-  <select id="category">
-   <option value="" data-t="allCategories">همه دسته‌بندی‌ها</option>
-  </select>
-  <select id="city">
-   <option value="" data-t="allCities">همه شهرها</option>
-  </select>
- </section>
+<section class="filters">
+<input id="search" type="search"
+placeholder="نام، خدمت یا توضیحات را جستجو کنید...">
+<select id="category">
+<option value="" data-t="allCategories">همه دسته‌بندی‌ها</option>
+</select>
+<select id="city">
+<option value="" data-t="allCities">همه شهرها</option>
+</select>
+</section>
 
- <div class="results" id="count"></div>
- <section class="cards" id="cards"></section>
+<div class="toolbar">
+<div class="results" id="count">در حال دریافت آگهی‌ها...</div>
+<a href="add-service.html" class="add-btn" data-t="addButton">+ ثبت خدمت جدید</a>
+</div>
+
+<section class="cards" id="cards"></section>
 </main>
 
-<footer>ANDYAR FINDER</footer>
+<footer>© 2026 ANDYAR FINDER | Afghanistan</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 
 <script>
 const translations={
- fa:{
-  home:"خانه",services:"خدمات",add:"ثبت خدمات",mine:"خدمات من",
-  title:"جستجوی خدمات و متخصصان",
-  subtitle:"خدمات مورد نیاز خود را پیدا کنید",
-  search:"نام، خدمت یا توضیحات را جستجو کنید...",
-  allCategories:"همه دسته‌بندی‌ها",allCities:"همه شهرها",
-  count:"تعداد آگهی‌ها:",name:"نام",service:"خدمت",
-  city:"شهر",description:"توضیحات",profile:"مشاهده پروفایل",
-  empty:"هنوز هیچ خدمتی ثبت نشده است.",
-  addFirst:"اولین خدمت را ثبت کنید",
-  noResult:"نتیجه‌ای پیدا نشد.",
-  phone:"تماس"
- },
- ps:{
-  home:"کور",services:"خدمتونه",add:"خدمت ثبتول",mine:"زما خدمتونه",
-  title:"د خدمتونو او متخصصینو لټون",
-  subtitle:"خپل اړین خدمتونه پیدا کړئ",
-  search:"نوم، خدمت یا توضیحات ولټوئ...",
-  allCategories:"ټولې برخې",allCities:"ټول ښارونه",
-  count:"د اعلانونو شمېر:",name:"نوم",service:"خدمت",
-  city:"ښار",description:"توضیحات",profile:"پروفایل وګورئ",
-  empty:"تر اوسه کوم خدمت نه دی ثبت شوی.",
-  addFirst:"لومړی خدمت ثبت کړئ",
-  noResult:"پایله ونه موندل شوه.",
-  phone:"اړیکه"
- },
- en:{
-  home:"Home",services:"Services",add:"Add Service",mine:"My Services",
-  title:"Find Services & Professionals",
-  subtitle:"Find the service you need",
-  search:"Search name, service or description...",
-  allCategories:"All Categories",allCities:"All Cities",
-  count:"Total listings:",name:"Name",service:"Service",
-  city:"City",description:"Description",profile:"View Profile",
-  empty:"No services have been listed yet.",
-  addFirst:"Add the first service",
-  noResult:"No results found.",
-  phone:"Contact"
- }
+fa:{
+home:"خانه",services:"خدمات",add:"ثبت خدمات",mine:"خدمات من",
+login:"ورود / ثبت‌نام",
+title:"جستجوی خدمات و متخصصان",
+subtitle:"متخصص مورد نیاز خود را در افغانستان پیدا کنید",
+search:"نام، خدمت یا توضیحات را جستجو کنید...",
+allCategories:"همه دسته‌بندی‌ها",allCities:"همه شهرها",
+count:"تعداد آگهی‌ها:",name:"نام",service:"تخصص",
+city:"شهر",description:"توضیحات",profile:"مشاهده پروفایل",
+empty:"هنوز هیچ خدمتی ثبت نشده است.",
+addFirst:"اولین خدمت را ثبت کنید",
+noResult:"نتیجه‌ای پیدا نشد.",
+phone:"تماس",addButton:"+ ثبت خدمت جدید",
+loading:"در حال دریافت آگهی‌ها...",
+error:"دریافت اطلاعات با مشکل روبه‌رو شد: "
+},
+ps:{
+home:"کور",services:"خدمتونه",add:"خدمت ثبتول",mine:"زما خدمتونه",
+login:"ننوتل / نوملیکنه",
+title:"د خدمتونو او متخصصینو لټون",
+subtitle:"په افغانستان کې خپل اړین متخصص پیدا کړئ",
+search:"نوم، خدمت یا توضیحات ولټوئ...",
+allCategories:"ټولې برخې",allCities:"ټول ښارونه",
+count:"د اعلانونو شمېر:",name:"نوم",service:"تخصص",
+city:"ښار",description:"توضیحات",profile:"پروفایل وګورئ",
+empty:"تر اوسه کوم خدمت نه دی ثبت شوی.",
+addFirst:"لومړی خدمت ثبت کړئ",
+noResult:"پایله ونه موندل شوه.",
+phone:"اړیکه",addButton:"+ نوی خدمت ثبت کړئ",
+loading:"اعلانونه ترلاسه کېږي...",
+error:"د معلوماتو ستونزه: "
+},
+en:{
+home:"Home",services:"Services",add:"Add Service",
+mine:"My Services",login:"Login / Sign Up",
+title:"Find Services & Professionals",
+subtitle:"Find the professional you need in Afghanistan",
+search:"Search name, service or description...",
+allCategories:"All Categories",allCities:"All Cities",
+count:"Total listings:",name:"Name",service:"Profession",
+city:"City",description:"Description",profile:"View Profile",
+empty:"No services have been listed yet.",
+addFirst:"Add the first service",
+noResult:"No results found.",
+phone:"Contact",addButton:"+ Add New Service",
+loading:"Loading listings...",
+error:"Could not load data: "
+}
 };
 
-let lang=localStorage.getItem("andyar_language")||"fa";
+let lang="fa";
+try{lang=localStorage.getItem("andyar_language")||"fa"}catch(e){}
 if(!translations[lang])lang="fa";
 
 const search=document.getElementById("search");
@@ -161,47 +208,41 @@ const cards=document.getElementById("cards");
 const count=document.getElementById("count");
 const language=document.getElementById("language");
 
+let allServices=[];
+
 function safe(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
-function getServices(){
- try{
-  const data=JSON.parse(localStorage.getItem("andyar_services")||"[]");
-  return Array.isArray(data)?data:[];
- }catch(e){return []}
-}
-
 function translatePage(){
  const t=translations[lang];
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==="en"?"ltr":"rtl";
+
  document.querySelectorAll("[data-t]").forEach(el=>{
   const key=el.dataset.t;
   if(t[key])el.textContent=t[key];
  });
+
  search.placeholder=t.search;
  language.value=lang;
 }
 
-function fillFilters(data){
+function fillFilters(){
+ const t=translations[lang];
  const oldCategory=category.value;
  const oldCity=city.value;
 
- category.innerHTML=`<option value="">${safe(translations[lang].allCategories)}</option>`;
- city.innerHTML=`<option value="">${safe(translations[lang].allCities)}</option>`;
+ category.innerHTML=`<option value="">${safe(t.allCategories)}</option>`;
+ city.innerHTML=`<option value="">${safe(t.allCities)}</option>`;
 
- const categories=[...new Set(data.map(s=>s.category).filter(Boolean))];
- const cities=[...new Set(data.map(s=>s.city).filter(Boolean))];
+ const categories=[...new Set(allServices.map(s=>s.category).filter(Boolean))];
+ const cities=[...new Set(allServices.map(s=>s.city).filter(Boolean))];
 
- categories.forEach(value=>{
-  category.add(new Option(value,value));
- });
- cities.forEach(value=>{
-  city.add(new Option(value,value));
- });
+ categories.forEach(v=>category.add(new Option(v,v)));
+ cities.forEach(v=>city.add(new Option(v,v)));
 
  category.value=categories.includes(oldCategory)?oldCategory:"";
  city.value=cities.includes(oldCity)?oldCity:"";
@@ -209,22 +250,9 @@ function fillFilters(data){
 
 function render(){
  const t=translations[lang];
- const all=getServices();
-
- if(all.length===0){
-  count.textContent="";
-  cards.innerHTML=`
-   <div class="empty">
-    <h3>${safe(t.empty)}</h3>
-    <a class="btn" href="add-service.html">${safe(t.addFirst)}</a>
-   </div>`;
-  return;
- }
-
- const items=all.map((s,index)=>({...s,originalIndex:index}));
  const term=search.value.trim().toLowerCase();
 
- const filtered=items.filter(s=>{
+ const filtered=allServices.filter(s=>{
   const text=[s.name,s.title,s.category,s.city,s.description]
    .join(" ").toLowerCase();
 
@@ -236,37 +264,74 @@ function render(){
  count.textContent=t.count+" "+filtered.length;
 
  if(filtered.length===0){
-  cards.innerHTML=`<div class="empty">${safe(t.noResult)}</div>`;
+  cards.innerHTML=`
+   <div class="empty">
+    <h3>${safe(allServices.length===0?t.empty:t.noResult)}</h3>
+    ${allServices.length===0?
+    `<a class="add-btn" href="add-service.html">${safe(t.addFirst)}</a>`:""}
+   </div>`;
   return;
  }
 
  cards.innerHTML=filtered.map(s=>{
   const phone=String(s.phone||"").replace(/[^0-9+]/g,"");
+  const description=s.description||"";
   return `
    <article class="card">
     <h3>${safe(s.title||t.service)}</h3>
     <div class="info">
      <div>${safe(t.name)}: ${safe(s.name||"")}</div>
-     <div>${safe(t.service)}: <span class="tag">${safe(s.category||"")}</span></div>
-     <div>${safe(t.city)}: ${safe(s.city||"")}</div>
-     <div>${safe(t.description)}: ${safe(s.description||"")}</div>
+     <div>${safe(t.service)}:
+      <span class="tag">${safe(s.category||"")}</span>
+     </div>
+     <div class="location">${safe(t.city)}: ${safe(s.city||"")}</div>
+     ${description?
+     `<div>${safe(t.description)}: ${safe(description)}</div>`:""}
     </div>
-    ${phone?`<a class="phone" href="tel:${safe(phone)}">${safe(t.phone)}: ${safe(phone)}</a>`:""}
-    <a class="btn" href="profile.html?id=${s.originalIndex}">${safe(t.profile)}</a>
+    ${phone?
+     `<a class="phone" href="tel:${safe(phone)}">${safe(t.phone)}: ${safe(phone)}</a>`:""}
+    <a class="btn" href="profile.html?id=${encodeURIComponent(s.id)}">
+     ${safe(t.profile)}
+    </a>
    </article>`;
  }).join("");
 }
 
-function update(){
- translatePage();
- fillFilters(getServices());
- render();
+async function loadServices(){
+ const t=translations[lang];
+ cards.innerHTML=`<div class="empty">${safe(t.loading)}</div>`;
+ count.textContent="";
+
+ try{
+  const {data,error}=await supabaseClient
+   .from("services")
+   .select("id,name,title,category,city,phone,description,created_at")
+   .order("created_at",{ascending:false});
+
+  if(error)throw error;
+
+  allServices=data||[];
+  fillFilters();
+  render();
+
+ }catch(error){
+  console.error(error);
+  count.textContent="";
+  cards.innerHTML=`
+   <div class="empty">
+    <h3>${safe(t.error)}</h3>
+    <p>${safe(error.message)}</p>
+    <button class="add-btn" onclick="loadServices()">تلاش دوباره</button>
+   </div>`;
+ }
 }
 
 language.addEventListener("change",()=>{
  lang=language.value;
- localStorage.setItem("andyar_language",lang);
- update();
+ try{localStorage.setItem("andyar_language",lang)}catch(e){}
+ translatePage();
+ fillFilters();
+ render();
 });
 
 search.addEventListener("input",render);
@@ -276,7 +341,8 @@ city.addEventListener("change",render);
 const params=new URLSearchParams(location.search);
 search.value=params.get("search")||"";
 
-update();
+translatePage();
+loadServices();
 </script>
 </body>
 </html>
