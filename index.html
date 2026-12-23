@@ -4,322 +4,313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANDYAR FINDER</title>
+<meta name="theme-color" content="#071321">
+<title>ANDYAR FINDER | Afghanistan</title>
 
 <style>
 :root{
---navy:#071321;
---navy2:#0c2036;
---panel:#102943;
---gold:#e8bd62;
---gold2:#f5d995;
---white:#f7f8fc;
---muted:#aebbd0;
---line:rgba(255,255,255,.11);
+--bg:#071321;
+--bg2:#0d2035;
+--panel:#142e49;
+--gold:#e9bf68;
+--gold2:#f8dfa2;
+--white:#f7f9fc;
+--muted:#b4c1d1;
+--line:#ffffff18;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
 font-family:Arial,Tahoma,sans-serif;
-background:var(--navy);
+background:var(--bg);
 color:var(--white);
 line-height:1.7;
 overflow-x:hidden;
 }
 a{text-decoration:none;color:inherit}
-
 header{
-min-height:88px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:13px 7%;
+position:sticky;top:0;z-index:50;
+background:#071321ed;
+backdrop-filter:blur(18px);
 border-bottom:1px solid var(--line);
-background:rgba(7,19,33,.94);
-backdrop-filter:blur(16px);
-position:sticky;
-top:0;
-z-index:20;
-gap:18px;
-flex-wrap:wrap;
 }
-.logo{display:flex;align-items:center}
+.header{
+width:90%;max-width:1250px;
+min-height:85px;margin:auto;
+display:flex;align-items:center;
+justify-content:space-between;
+gap:20px;flex-wrap:wrap;padding:10px 0;
+}
 .logo img{
-height:64px;
-width:auto;
-max-width:215px;
-object-fit:contain;
+height:60px;width:auto;
+max-width:210px;object-fit:contain;
 display:block;
 }
 nav{
-display:flex;
-align-items:center;
-gap:25px;
-flex-wrap:wrap;
+display:flex;align-items:center;
+justify-content:flex-end;
+gap:22px;flex-wrap:wrap;
 }
 nav a{
-font-size:14px;
-color:#d7dfeb;
-transition:color .2s;
+font-size:13px;font-weight:700;
+color:#d8e0eb;transition:.2s;
 }
 nav a:hover{color:var(--gold2)}
 .nav-btn{
+padding:11px 18px;
+border-radius:10px;
 background:linear-gradient(135deg,var(--gold2),var(--gold));
-color:#111b29;
-padding:11px 19px;
-border-radius:9px;
+color:#142033;
 font-weight:800;
 }
 .language{
-background:#112a43;
-color:white;
-border:1px solid #e8bd6270;
-padding:10px 13px;
-border-radius:9px;
+background:#142e49;color:white;
+border:1px solid #e9bf6870;
+border-radius:10px;
+padding:9px 12px;
+font:inherit;font-size:12px;
 cursor:pointer;
-font:inherit;
-font-size:13px;
 }
-
 .hero{
 min-height:650px;
-padding:105px 8%;
-display:flex;
-align-items:center;
+display:flex;align-items:center;
+position:relative;isolation:isolate;
+overflow:hidden;padding:90px 0;
 background:
-radial-gradient(ellipse at 78% 25%,rgba(232,189,98,.17),transparent 31%),
-radial-gradient(ellipse at 15% 90%,rgba(45,105,150,.22),transparent 38%),
-linear-gradient(125deg,#071321 15%,#102b47 100%);
-position:relative;
-overflow:hidden;
-isolation:isolate;
+radial-gradient(ellipse at 80% 15%,#e9bf6828,transparent 30%),
+radial-gradient(ellipse at 10% 90%,#3477a52b,transparent 38%),
+linear-gradient(125deg,#071321,#102d4a);
 }
 .hero:before{
-content:"";
-position:absolute;
-inset:0;
+content:"";position:absolute;inset:0;z-index:-1;
 background-image:
-linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-background-size:48px 48px;
-mask-image:linear-gradient(to right,black,transparent 85%);
-z-index:-1;
+linear-gradient(#ffffff08 1px,transparent 1px),
+linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+background-size:52px 52px;
+mask-image:linear-gradient(90deg,#000,transparent 90%);
 }
 .hero:after{
 content:"AFGHANISTAN";
-position:absolute;
-right:-18px;
-bottom:8px;
-font-size:clamp(58px,12vw,158px);
-font-weight:900;
-letter-spacing:5px;
-color:#ffffff08;
-pointer-events:none;
+position:absolute;right:-15px;bottom:0;
+z-index:-1;color:#ffffff08;
+font-size:clamp(55px,12vw,155px);
+font-weight:900;letter-spacing:5px;
 white-space:nowrap;
-z-index:-1;
 }
-.hero-content{max-width:790px;position:relative;z-index:1}
+.container{
+width:86%;max-width:1160px;
+margin:auto;
+}
+.hero-content{max-width:800px}
 .tag{
-display:inline-flex;
-border:1px solid #e8bd6270;
-background:#e8bd6210;
+display:inline-block;
+border:1px solid #e9bf6870;
+background:#e9bf6812;
 color:var(--gold2);
 padding:8px 16px;
-border-radius:30px;
-font-size:12px;
-letter-spacing:1.4px;
-margin-bottom:27px;
+border-radius:40px;
+font-size:11px;font-weight:800;
+letter-spacing:1px;
+margin-bottom:25px;
 }
 h1{
-font-size:clamp(40px,6.2vw,76px);
-line-height:1.12;
-letter-spacing:-1.8px;
-margin-bottom:25px;
-font-weight:850;
+font-size:clamp(42px,6.3vw,76px);
+line-height:1.15;
+letter-spacing:-1.7px;
+margin-bottom:23px;
 }
 h1 span{color:var(--gold2)}
 .hero p{
-color:#c2cede;
+max-width:620px;
+color:#c4d0de;
 font-size:17px;
-max-width:610px;
-margin-bottom:36px;
-line-height:1.9;
+line-height:1.95;
+margin-bottom:32px;
 }
 .actions{display:flex;gap:14px;flex-wrap:wrap}
 .btn{
 display:inline-flex;
-align-items:center;
-justify-content:center;
-padding:14px 24px;
-border-radius:10px;
-font-weight:750;
-transition:transform .2s,box-shadow .2s;
+align-items:center;justify-content:center;
+min-height:50px;padding:12px 23px;
+border-radius:11px;
+font-size:13px;font-weight:800;
+transition:.25s;
 }
-.btn:hover{transform:translateY(-3px)}
+.btn:hover{transform:translateY(-4px)}
 .primary{
 background:linear-gradient(135deg,var(--gold2),var(--gold));
-color:#101a29;
+color:#142033;
+box-shadow:0 12px 30px #e9bf6825;
 }
 .secondary{
 border:1px solid #ffffff55;
-color:white;
-background:#ffffff08;
+background:#ffffff08;color:white;
 }
-
 .trust{
-padding:28px 8%;
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:22px;
-background:#0b1b2e;
+background:#0a1a2b;
 border-block:1px solid var(--line);
 }
-.trust div{
-color:#bdc9d9;
-font-size:13px;
-padding:5px 16px;
-border-left:1px solid #ffffff16;
+.trust-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+padding:27px 0;
 }
-.trust div:first-child{border-left:0}
+.trust-item{
+padding:8px 20px;
+border-inline-start:1px solid var(--line);
+}
+.trust-item:first-child{border-inline-start:0}
 .trust strong{
-color:var(--gold2);
-font-size:19px;
-display:block;
-margin-bottom:3px;
+display:block;color:var(--gold2);
+font-size:18px;
 }
-
+.trust span{font-size:12px;color:var(--muted)}
 .section{
-padding:94px 8%;
+padding:95px 0;
 background:linear-gradient(180deg,#09182a,#071321);
 }
-.section-head{text-align:center;margin-bottom:52px}
+.section-head{
+text-align:center;
+max-width:720px;
+margin:0 auto 48px;
+}
 .eyebrow{
 color:var(--gold);
 font-size:11px;
+font-weight:900;
 letter-spacing:3px;
-font-weight:800;
 }
 h2{
-font-size:clamp(29px,4vw,43px);
-margin:13px 0 10px;
+font-size:clamp(29px,4vw,44px);
+line-height:1.3;margin:12px 0;
 }
-.section-head p{color:var(--muted);font-size:15px}
-
-.grid{
+.section-head p{color:var(--muted);font-size:14px}
+.cards{
 display:grid;
 grid-template-columns:repeat(3,minmax(0,1fr));
-gap:22px;
+gap:21px;
 }
-.service-card{
+.card{
 position:relative;
 overflow:hidden;
-background:linear-gradient(145deg,rgba(20,47,73,.96),rgba(10,27,46,.98));
+min-height:235px;
+padding:30px;
 border:1px solid var(--line);
-padding:32px 30px;
-border-radius:17px;
+border-radius:19px;
+background:linear-gradient(145deg,#15334f,#0b1d31);
 transition:.25s;
-min-height:225px;
 }
-.service-card:hover{
+.card:after{
+content:"";
+position:absolute;
+width:150px;height:150px;
+top:-85px;inset-inline-end:-70px;
+border-radius:50%;
+background:#e9bf680c;
+}
+.card:hover{
 transform:translateY(-7px);
-border-color:#e8bd6280;
-box-shadow:0 18px 38px #0005;
+border-color:#e9bf6875;
+box-shadow:0 22px 55px #0005;
 }
 .symbol{
-width:54px;
-height:54px;
-display:grid;
-place-items:center;
-background:#e8bd6220;
-border:1px solid #e8bd6255;
-color:var(--gold2);
+width:53px;height:53px;
+display:grid;place-items:center;
 border-radius:15px;
-font-size:25px;
-margin-bottom:21px;
-}
-.service-card h3{font-size:19px;margin-bottom:9px}
-.service-card p{
-font-size:14px;
-color:var(--muted);
-line-height:1.8;
-}
-.service-card a{
-display:inline-block;
-margin-top:20px;
+border:1px solid #e9bf6855;
+background:#e9bf6818;
 color:var(--gold2);
-font-size:13px;
-font-weight:800;
-border-bottom:1px solid #e8bd6270;
-padding-bottom:3px;
+font-size:24px;
+margin-bottom:19px;
 }
-
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{
+font-size:13px;
+line-height:1.9;
+color:var(--muted);
+}
+.card a{
+display:inline-block;
+margin-top:18px;
+padding-bottom:3px;
+border-bottom:1px solid #e9bf6870;
+color:var(--gold2);
+font-size:12px;font-weight:800;
+}
 .banner{
-margin:0 8% 90px;
-padding:54px 58px;
-border-radius:20px;
+width:86%;max-width:1160px;
+margin:0 auto 85px;
+padding:48px 52px;
+border:1px solid #e9bf6855;
+border-radius:22px;
 background:
-radial-gradient(circle at 90% 10%,#e8bd6226,transparent 35%),
+radial-gradient(circle at 90% 10%,#e9bf6825,transparent 35%),
 linear-gradient(115deg,#142f4b,#203d59);
-border:1px solid #e8bd6255;
 display:flex;
-justify-content:space-between;
 align-items:center;
+justify-content:space-between;
 gap:25px;
 }
-.banner h2{margin:0 0 10px}
-.banner p{color:#c4cfde;max-width:580px}
-
+.banner h2{margin:0 0 9px;font-size:clamp(25px,3vw,35px)}
+.banner p{color:#c4cfde;font-size:14px;max-width:580px}
 footer{
-padding:38px 8%;
+padding:35px 7%;
 border-top:1px solid var(--line);
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:20px;
-flex-wrap:wrap;
-color:var(--muted);
-font-size:13px;
 background:#06111e;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;flex-wrap:wrap;
+color:var(--muted);font-size:12px;
 }
-footer .logo img{height:52px}
+footer .logo img{height:48px}
 
-body.rtl{direction:rtl}
-body.rtl .hero:after{right:auto;left:-18px}
-body.rtl .trust div{
-border-left:0;
-border-right:1px solid #ffffff16;
+/* RTL: Dari and Pashto */
+body.rtl{
+direction:rtl;
+font-family:Tahoma,Arial,sans-serif;
 }
-body.rtl .trust div:first-child{border-right:0}
+body.rtl .hero:after{right:auto;left:-15px}
+body.rtl .hero:before{
+mask-image:linear-gradient(270deg,#000,transparent 90%);
+}
+body.rtl h1{letter-spacing:0;line-height:1.5}
+body.rtl .hero p{line-height:2.1}
+body.rtl .tag,
+body.rtl .eyebrow{letter-spacing:0}
+body.rtl .banner{text-align:right}
 
 @media(max-width:900px){
-header{padding:12px 5%}
-nav{gap:14px}
-.hero{min-height:570px;padding:80px 7%}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.trust{grid-template-columns:repeat(2,1fr)}
-.banner{margin:0 5% 65px;padding:35px}
+.header{justify-content:center}
+.container{width:88%}
+.hero{min-height:560px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.trust-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.trust-item:nth-child(3){border-inline-start:0}
+.banner{width:88%;padding:35px}
 }
 @media(max-width:620px){
-header{justify-content:center}
-.logo img{height:54px}
-nav{justify-content:center;gap:10px 15px}
-nav a{font-size:12px}
+.header{gap:10px}
+.logo img{height:50px}
+nav{justify-content:center;gap:10px 14px}
+nav a{font-size:11px}
 nav a:not(.nav-btn){display:none}
-.nav-btn{padding:9px 13px}
-.hero{min-height:540px;padding:72px 7%}
-.hero p{font-size:15px}
-.grid{grid-template-columns:1fr}
-.section{padding:70px 6%}
-.trust{padding:22px 6%;gap:12px}
-.trust div{padding:5px 10px}
-.trust strong{font-size:16px}
-.banner{
-display:block;
-margin:0 5% 55px;
-padding:28px;
+.language{padding:8px}
+.hero{min-height:530px;padding:65px 0}
+.hero h1{font-size:clamp(37px,10vw,53px)}
+.hero p{font-size:14px}
+.actions{display:grid;grid-template-columns:1fr}
+.btn{width:100%}
+.section{padding:70px 0}
+.cards{grid-template-columns:1fr;gap:15px}
+.card{min-height:0;padding:25px}
+.banner{display:block;padding:27px;margin-bottom:55px}
+.banner .btn{margin-top:20px}
+footer{justify-content:center;text-align:center;padding:28px 6%}
 }
-.banner .btn{margin-top:22px}
-footer{justify-content:center;text-align:center;padding:30px 6%}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*:before,*:after{transition:none!important}
 }
 </style>
 </head>
@@ -327,6 +318,7 @@ footer{justify-content:center;text-align:center;padding:30px 6%}
 <body>
 
 <header>
+<div class="header">
 <a href="index.html" class="logo">
 <img src="logo.png" alt="ANDYAR FINDER">
 </a>
@@ -344,80 +336,117 @@ footer{justify-content:center;text-align:center;padding:30px 6%}
 <option value="ps">پښتو</option>
 </select>
 </nav>
+</div>
 </header>
 
 <main>
 
 <section class="hero">
+<div class="container">
 <div class="hero-content">
-<div class="tag" data-i="tag">A NEW WAY TO CONNECT IN AFGHANISTAN</div>
 
-<h1 data-i="headline">Find The Right<br><span>Professional.</span><br>Build Your Future.</h1>
+<div class="tag" data-i="tag">
+A NEW WAY TO CONNECT IN AFGHANISTAN
+</div>
 
-<p data-i="intro">Discover skilled professionals, trusted services and talented people across Afghanistan. One platform, endless possibilities.</p>
+<h1 data-i="headline">
+Find The Right<br>
+<span>Professional.</span><br>
+Build Your Future.
+</h1>
+
+<p data-i="intro">
+Discover skilled professionals, trusted services and talented people across Afghanistan. One platform, endless possibilities.
+</p>
 
 <div class="actions">
 <a href="services.html" class="btn primary" data-i="explore">Explore Professionals</a>
 <a href="add-service.html" class="btn secondary" data-i="register">Register Your Service</a>
 </div>
+
+</div>
 </div>
 </section>
 
 <section class="trust">
-<div><strong data-i="one">One Platform</strong><span data-i="oneText">Many professional services</span></div>
-<div><strong data-i="nation">Nationwide</strong><span data-i="nationText">Across Afghanistan</span></div>
-<div><strong data-i="network">Open Network</strong><span data-i="networkText">Connect and discover</span></div>
-<div><strong data-i="opportunity">Your Opportunity</strong><span data-i="opportunityText">Showcase your skills</span></div>
+<div class="container trust-grid">
+
+<div class="trust-item">
+<strong data-i="one">One Platform</strong>
+<span data-i="oneText">Many professional services</span>
+</div>
+
+<div class="trust-item">
+<strong data-i="nation">Nationwide</strong>
+<span data-i="nationText">Across Afghanistan</span>
+</div>
+
+<div class="trust-item">
+<strong data-i="network">Open Network</strong>
+<span data-i="networkText">Connect and discover</span>
+</div>
+
+<div class="trust-item">
+<strong data-i="opportunity">Your Opportunity</strong>
+<span data-i="opportunityText">Showcase your skills</span>
+</div>
+
+</div>
 </section>
 
 <section class="section">
+<div class="container">
+
 <div class="section-head">
 <div class="eyebrow" data-i="eyebrow">EXPLORE OUR NETWORK</div>
 <h2 data-i="sectionTitle">Find Services That Matter</h2>
 <p data-i="sectionIntro">Discover professionals in different fields and connect directly.</p>
 </div>
 
-<div class="grid">
-<div class="service-card">
+<div class="cards">
+
+<article class="card">
 <div class="symbol">⌂</div>
 <h3 data-i="construction">Construction</h3>
 <p data-i="constructionText">Engineers, builders, repair and technical services.</p>
 <a href="services.html" data-i="view">Explore services</a>
-</div>
+</article>
 
-<div class="service-card">
+<article class="card">
 <div class="symbol">✧</div>
 <h3 data-i="technology">Technology</h3>
 <p data-i="technologyText">IT specialists, computer services and digital experts.</p>
 <a href="services.html" data-i="view">Explore services</a>
-</div>
+</article>
 
-<div class="service-card">
+<article class="card">
 <div class="symbol">◇</div>
 <h3 data-i="business">Business</h3>
 <p data-i="businessText">Business support, consultants and professional services.</p>
 <a href="services.html" data-i="view">Explore services</a>
-</div>
+</article>
 
-<div class="service-card">
+<article class="card">
 <div class="symbol">⚙</div>
 <h3 data-i="repairs">Repairs</h3>
 <p data-i="repairsText">Find skilled people for maintenance and repairs.</p>
 <a href="services.html" data-i="view">Explore services</a>
-</div>
+</article>
 
-<div class="service-card">
+<article class="card">
 <div class="symbol">✎</div>
 <h3 data-i="education">Education</h3>
 <p data-i="educationText">Teachers, tutors and educational professionals.</p>
 <a href="services.html" data-i="view">Explore services</a>
-</div>
+</article>
 
-<div class="service-card">
+<article class="card">
 <div class="symbol">＋</div>
 <h3 data-i="more">More Services</h3>
 <p data-i="moreText">Explore many other skills and professional categories.</p>
 <a href="services.html" data-i="all">Explore all</a>
+</article>
+
 </div>
 </div>
 </section>
@@ -442,16 +471,26 @@ footer{justify-content:center;text-align:center;padding:30px 6%}
 
 <script>
 const translations={
+
 en:{
-home:"Home",services:"Find Services",skills:"Skills",login:"Login",join:"Join Network",
+home:"Home",
+services:"Find Services",
+skills:"Skills",
+login:"Login",
+join:"Join Network",
 tag:"A NEW WAY TO CONNECT IN AFGHANISTAN",
 headline:'Find The Right<br><span>Professional.</span><br>Build Your Future.',
 intro:"Discover skilled professionals, trusted services and talented people across Afghanistan. One platform, endless possibilities.",
-explore:"Explore Professionals",register:"Register Your Service",
-one:"One Platform",oneText:"Many professional services",
-nation:"Nationwide",nationText:"Across Afghanistan",
-network:"Open Network",networkText:"Connect and discover",
-opportunity:"Your Opportunity",opportunityText:"Showcase your skills",
+explore:"Explore Professionals",
+register:"Register Your Service",
+one:"One Platform",
+oneText:"Many professional services",
+nation:"Nationwide",
+nationText:"Across Afghanistan",
+network:"Open Network",
+networkText:"Connect and discover",
+opportunity:"Your Opportunity",
+opportunityText:"Showcase your skills",
 eyebrow:"EXPLORE OUR NETWORK",
 sectionTitle:"Find Services That Matter",
 sectionIntro:"Discover professionals in different fields and connect directly.",
@@ -467,76 +506,98 @@ education:"Education",
 educationText:"Teachers, tutors and educational professionals.",
 more:"More Services",
 moreText:"Explore many other skills and professional categories.",
-view:"Explore services",all:"Explore all",
+view:"Explore services",
+all:"Explore all",
 bannerTitle:"Your Skills Deserve To Be Seen.",
 bannerText:"Join ANDYAR FINDER and introduce your services to Afghanistan.",
 member:"Become a Member",
 footerText:"Connecting Afghanistan with professional opportunities."
 },
+
 fa:{
-home:"صفحه اصلی",services:"یافتن خدمات",skills:"مهارت‌ها",
-login:"ورود",join:"عضویت",
-tag:"راهی نو برای ارتباط در افغانستان",
+home:"صفحه اصلی",
+services:"یافتن خدمات",
+skills:"مهارت‌ها",
+login:"ورود",
+join:"عضویت در شبکه",
+tag:"راهی نو برای ارتباط و فرصت در افغانستان",
 headline:'متخصص مورد نظر خود را<br><span>پیدا کنید.</span><br>آینده خود را بسازید.',
-intro:"متخصصان ماهر و خدمات معتبر را در سراسر افغانستان پیدا کنید. همه در یک پلتفرم.",
-explore:"مشاهده متخصصان",register:"ثبت خدمات شما",
-one:"یک پلتفرم",oneText:"خدمات حرفه‌ای گوناگون",
-nation:"سراسری",nationText:"در سراسر افغانستان",
-network:"شبکه آزاد",networkText:"ارتباط و کشف فرصت‌ها",
-opportunity:"فرصت شما",opportunityText:"مهارت‌های خود را معرفی کنید",
+intro:"متخصصان ماهر، خدمات قابل اعتماد و افراد بااستعداد را در سراسر افغانستان پیدا کنید؛ همه در یک پلتفرم.",
+explore:"مشاهده متخصصان",
+register:"ثبت خدمات شما",
+one:"یک پلتفرم",
+oneText:"خدمات حرفه‌ای گوناگون",
+nation:"سراسری",
+nationText:"در سراسر افغانستان",
+network:"شبکه آزاد",
+networkText:"ارتباط و کشف فرصت‌ها",
+opportunity:"فرصت شما",
+opportunityText:"مهارت‌های خود را معرفی کنید",
 eyebrow:"شبکه ما را کشف کنید",
 sectionTitle:"خدمات مورد نیاز خود را پیدا کنید",
 sectionIntro:"متخصصان رشته‌های مختلف را پیدا کنید و مستقیم ارتباط بگیرید.",
 construction:"ساختمان و ساختمانی",
 constructionText:"انجینیران، ساختمان‌سازان و خدمات تخنیکی.",
 technology:"تکنالوژی",
-technologyText:"متخصصان آی‌تی و خدمات کمپیوتر.",
+technologyText:"متخصصان آی‌تی، خدمات کمپیوتر و افراد مسلکی دیجیتال.",
 business:"تجارت",
-businessText:"مشاوره و خدمات حرفه‌ای تجارتی.",
+businessText:"مشاوره، پشتیبانی و خدمات حرفه‌ای تجارتی.",
 repairs:"ترمیمات",
-repairsText:"افراد ماهر برای ترمیم و نگهداری.",
+repairsText:"افراد ماهر برای ترمیم، مراقبت و نگهداری.",
 education:"آموزش",
-educationText:"معلمان و متخصصان آموزشی.",
+educationText:"معلمان، استادان خصوصی و متخصصان آموزشی.",
 more:"خدمات بیشتر",
-moreText:"مهارت‌ها و بخش‌های حرفه‌ای دیگر را ببینید.",
-view:"مشاهده خدمات",all:"مشاهده همه",
-bannerTitle:"مهارت‌های شما شایسته دیده شدن است.",
-bannerText:"به اندیار فایندر بپیوندید و خدمات خود را معرفی کنید.",
-member:"عضویت در پلتفرم",
-footerText:"ارتباط افغانستان با فرصت‌های حرفه‌ای."
+moreText:"مهارت‌ها و بخش‌های حرفه‌ای دیگر را نیز کشف کنید.",
+view:"مشاهده خدمات",
+all:"مشاهده همه",
+bannerTitle:"مهارت‌های شما شایسته دیده‌شدن است.",
+bannerText:"به اندیار فایندر بپیوندید و خدمات خود را در سراسر افغانستان معرفی کنید.",
+member:"عضویت در شبکه",
+footerText:"پیوند افغانستان با فرصت‌های حرفه‌ای."
 },
+
 ps:{
-home:"کور",services:"خدمتونه موندل",
-skills:"مهارتونه",login:"ننوتل",join:"ګډون",
-tag:"په افغانستان کې د اړیکو نوې لاره",
+home:"کور پاڼه",
+services:"خدمتونه ومومئ",
+skills:"مهارتونه",
+login:"ننوتل",
+join:"شبکې سره یوځای شئ",
+tag:"په افغانستان کې د اړیکو او فرصتونو نوې لاره",
 headline:'خپل مناسب<br><span>متخصص ومومئ.</span><br>خپل راتلونکی جوړ کړئ.',
-intro:"په ټول افغانستان کې ماهر کسان او باوري خدمتونه ومومئ. هر څه په یوه پلاتفورم کې.",
-explore:"متخصصان ومومئ",register:"خپل خدمت ثبت کړئ",
-one:"یو پلاتفورم",oneText:"ډېر مسلکي خدمتونه",
-nation:"په ټول هېواد کې",nationText:"د افغانستان په ګوټ ګوټ کې",
-network:"پرانیستې شبکه",networkText:"اړیکې او فرصتونه",
-opportunity:"ستاسو فرصت",opportunityText:"خپل مهارتونه معرفي کړئ",
+intro:"په ټول افغانستان کې ماهر کسان، باوري خدمتونه او وړتیا لرونکي خلک ومومئ؛ هر څه په یوه پلاتفورم کې.",
+explore:"متخصصان ومومئ",
+register:"خپل خدمت ثبت کړئ",
+one:"یو پلاتفورم",
+oneText:"ډېر مسلکي خدمتونه",
+nation:"په ټول هېواد کې",
+nationText:"د افغانستان په ګوټ ګوټ کې",
+network:"پرانیستې شبکه",
+networkText:"اړیکې او فرصتونه",
+opportunity:"ستاسو فرصت",
+opportunityText:"خپل مهارتونه معرفي کړئ",
 eyebrow:"زموږ شبکه وپلټئ",
 sectionTitle:"اړین خدمتونه ومومئ",
-sectionIntro:"د بېلابېلو برخو متخصصان ومومئ او مستقیمه اړیکه ونیسئ.",
+sectionIntro:"د بېلابېلو برخو متخصصان ومومئ او مستقیمه اړیکه ورسره ونیسئ.",
 construction:"ساختماني چارې",
 constructionText:"انجنیران، ودانیز کارونه او تخنیکي خدمتونه.",
 technology:"ټکنالوژي",
 technologyText:"د کمپیوټر او معلوماتي ټکنالوژۍ متخصصان.",
 business:"سوداګري",
-businessText:"سوداګریزې مشورې او مسلکي خدمتونه.",
+businessText:"سوداګریزې مشورې، ملاتړ او مسلکي خدمتونه.",
 repairs:"ترمیمات",
 repairsText:"د ترمیم او ساتنې لپاره ماهر کسان ومومئ.",
 education:"زده کړه",
-educationText:"ښوونکي او د زده کړې متخصصان.",
+educationText:"ښوونکي، خصوصي استادان او د زده کړې متخصصان.",
 more:"نور خدمتونه",
-moreText:"نور مهارتونه او مسلکي برخې وګورئ.",
-view:"خدمتونه وګورئ",all:"ټول وګورئ",
+moreText:"نور مهارتونه او مسلکي برخې هم وپلټئ.",
+view:"خدمتونه وګورئ",
+all:"ټول وګورئ",
 bannerTitle:"ستاسو مهارتونه د لیدلو وړ دي.",
-bannerText:"ANDYAR FINDER سره یوځای شئ او خپل خدمتونه معرفي کړئ.",
-member:"غړیتوب ترلاسه کړئ",
+bannerText:"له ANDYAR FINDER سره یوځای شئ او خپل خدمتونه په افغانستان کې معرفي کړئ.",
+member:"شبکې کې غړیتوب",
 footerText:"افغانستان له مسلکي فرصتونو سره نښلوو."
 }
+
 };
 
 const selector=document.getElementById("language");
@@ -546,17 +607,31 @@ const words=translations[lang]||translations.en;
 
 document.querySelectorAll("[data-i]").forEach(el=>{
 const key=el.dataset.i;
-if(words[key])el.innerHTML=words[key];
+if(Object.prototype.hasOwnProperty.call(words,key)){
+el.innerHTML=words[key];
+}
 });
 
 document.documentElement.lang=lang;
+document.documentElement.dir=lang==="en"?"ltr":"rtl";
 document.body.classList.toggle("rtl",lang!=="en");
 selector.value=lang;
+
+try{
 localStorage.setItem("andyar-language",lang);
+}catch(e){}
 }
 
-selector.addEventListener("change",()=>setLanguage(selector.value));
-setLanguage(localStorage.getItem("andyar-language")||"en");
+selector.addEventListener("change",()=>{
+setLanguage(selector.value);
+});
+
+let savedLanguage="en";
+try{
+savedLanguage=localStorage.getItem("andyar-language")||"en";
+}catch(e){}
+
+setLanguage(savedLanguage);
 </script>
 
 </body>
